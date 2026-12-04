@@ -106,3 +106,8 @@ reason = "`elliptic` 6.6.1 has no fix. It comes from the Node `crypto` polyfill 
 [[IgnoredVulns]]
 id = "GHSA-wrw7-89jp-8q8g"
 reason = "Alias of RUSTSEC-2024-0429 (glib, Tauri GTK, Linux only)."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-01-29
+reason = "`chrono` is unmaintained, not exploitable. It is in `Cargo.lock` only as an optional dependency of `serde_with` (from `tauri-utils`). No target builds it: `cargo tree -i chrono --target all` prints nothing."

@@ -7,3 +7,8 @@ useDefault = true
 description = "Keyboard shortcuts in the action registry, such as key: \"mod+shift+enter\""
 regexTarget = "line"
 regexes = ['''key:\s*"(mod|shift|alt|ctrl|meta)\+''']
+
+[[allowlists]]
+description = "Keyboard shortcuts of a control, such as aria-keyshortcuts=\"Shift+ArrowLeft Shift+ArrowRight\""
+regexTarget = "line"
+regexes = ['''aria-keyshortcuts="[A-Za-z+ ]+"''']
