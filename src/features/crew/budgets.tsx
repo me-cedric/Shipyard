@@ -252,12 +252,6 @@ export function BudgetsPage() {
 		<Fragment key={name}>
 			<Row>
 				<span className="flex-1">{name}</span>
-				{/* The meter of a monthly limit is a function of today: it stays with its limit. */}
-				{meter ? (
-					<span className="w-40">
-						<SpendMeter usd={monthUsd} budget={value} label={m.budget} />
-					</span>
-				) : null}
 				<span className="font-semibold">{money(value)}</span>
 				{then ? (
 					<Select
@@ -270,6 +264,11 @@ export function BudgetsPage() {
 						reason={gate.reason}
 						onValueChange={(v) => void rules.setThen(then, v as Then)}
 					/>
+				) : meter ? (
+					// The meter of a monthly limit is a function of today: it stays with its limit, in the slot.
+					<span className="w-40">
+						<SpendMeter usd={monthUsd} budget={value} label={m.budget} />
+					</span>
 				) : (
 					// An empty slot keeps the limits of all rows in one column.
 					<span aria-hidden="true" className="w-40" />

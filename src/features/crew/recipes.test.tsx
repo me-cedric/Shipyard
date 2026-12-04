@@ -32,9 +32,9 @@ async function openStep(user: ReturnType<typeof userEvent.setup>, name: string) 
 
 /** Goes back to the recipe and opens its text. */
 async function openText(user: ReturnType<typeof userEvent.setup>, id: string) {
-	// The page of a step has its own title; the way back is the link "Recipes".
+	// The page of a step has its own title; the way back is the link with the name of the recipe.
 	if (!screen.queryByRole("heading", { level: 1, name: "Crew" }))
-		await user.click(screen.getByRole("link", { name: "Recipes" }));
+		await user.click(screen.getByRole("link", { name: id.charAt(0).toUpperCase() + id.slice(1) }));
 	await user.click(await screen.findByRole("button", { name: "Edit as text" }));
 	return (await screen.findByRole("textbox", { name: id })) as HTMLTextAreaElement;
 }
@@ -56,7 +56,7 @@ describe("Workflows: the form", () => {
 
 	it("a change of effort on the page of a step shows in the text", async () => {
 		const user = await open("spike");
-		await openStep(user, "Grill");
+		await openStep(user, "Ask questions");
 		const who = within(screen.getByRole("region", { name: "Who" }));
 		await user.click(who.getByRole("combobox", { name: "Effort" }));
 		await user.click(await screen.findByRole("option", { name: "Max" }));
@@ -64,7 +64,7 @@ describe("Workflows: the form", () => {
 		await waitFor(() => expect(editor.value).toContain("effort: max"));
 		expect(editor.value.startsWith("# A spike")).toBe(true);
 		await user.click(screen.getByRole("button", { name: "Show the steps" }));
-		await waitFor(() => expect(stepNames()).toEqual(["Grill", "Investigate", "Report"]));
+		await waitFor(() => expect(stepNames()).toEqual(["Ask questions", "Investigate", "Report"]));
 	});
 
 	it("adds a step, moves it up and saves it", async () => {
@@ -72,8 +72,10 @@ describe("Workflows: the form", () => {
 		await user.click(await screen.findByRole("button", { name: "Add a step" }));
 		await openStep(user, "Step 4");
 		await user.click(screen.getByRole("button", { name: "Move up" }));
-		await user.click(screen.getByRole("link", { name: "Recipes" }));
-		await waitFor(() => expect(stepNames()).toEqual(["Grill", "Investigate", "Step 4", "Report"]));
+		await user.click(screen.getByRole("link", { name: "Spike" }));
+		await waitFor(() =>
+			expect(stepNames()).toEqual(["Ask questions", "Investigate", "Step 4", "Report"]),
+		);
 		const save = screen.getByRole("button", { name: "Save" });
 		await waitFor(() => expect(save).toBeEnabled());
 		await user.click(save);
@@ -83,7 +85,7 @@ describe("Workflows: the form", () => {
 	it("removes a step from the chain, and the budget of the recipe is under the steps", async () => {
 		const user = await open("spike");
 		await user.click(await screen.findByRole("button", { name: "Remove Investigate" }));
-		await waitFor(() => expect(stepNames()).toEqual(["Grill", "Report"]));
+		await waitFor(() => expect(stepNames()).toEqual(["Ask questions", "Report"]));
 		const budget = screen.getByRole("switch", { name: "Budget of the recipe" });
 		expect(budget).not.toBeChecked();
 		await user.click(budget);
@@ -107,13 +109,13 @@ describe("Workflows: the form", () => {
 
 	it("the form has no turn limit", async () => {
 		const user = await open("spike");
-		await openStep(user, "Grill");
+		await openStep(user, "Ask questions");
 		expect(screen.queryByRole("switch", { name: "Most turns" })).not.toBeInTheDocument();
 	});
 
 	it("the budget is off with no budget_usd and writes it when on", async () => {
 		const user = await open("feature");
-		await openStep(user, "Grill");
+		await openStep(user, "Ask questions");
 		const budget = await screen.findByRole("switch", { name: "Budget of the recipe" });
 		expect(budget).not.toBeChecked();
 		await user.click(budget);
@@ -123,7 +125,7 @@ describe("Workflows: the form", () => {
 
 	it("the page of a step shows each field in its card, with no More and no id field", async () => {
 		const user = await open("spike");
-		await openStep(user, "Grill");
+		await openStep(user, "Ask questions");
 		for (const name of ["Who", "Limits", "People", "How it works"])
 			expect(screen.getByRole("region", { name })).toBeInTheDocument();
 		expect(screen.queryByRole("button", { name: "More" })).toBeNull();
@@ -140,8 +142,7 @@ describe("Workflows: the form", () => {
 		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
 		router = mountApp("/crew/recipes?recipe=feature&step=build");
 		expect(await screen.findByRole("heading", { level: 1, name: "Build" })).toBeInTheDocument();
-		expect(screen.getByText("Step 3 of the Feature recipe")).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Recipes" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Feature" })).toHaveAttribute(
 			"href",
 			"/crew/recipes?recipe=feature",
 		);

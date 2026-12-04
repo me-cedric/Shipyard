@@ -15,7 +15,7 @@ describe("Crew / Spend / How agents do: Processor and Memory", () => {
 		const cpu = await screen.findByRole("progressbar", { name: "Processor use" });
 		// Two processes are at work in the demo: 20 % and 1.1 GB each.
 		expect(cpu).toHaveAttribute("aria-valuenow", "40");
-		expect(screen.getByText("Processor, 40 %")).toBeVisible();
+		expect(screen.getByText("Processor, 40%")).toBeVisible();
 		const memory = screen.getByRole("progressbar", { name: "Memory use" });
 		expect(memory).toHaveAttribute("aria-valuenow", String(2.2e9));
 		expect(memory).toHaveAttribute("aria-valuemax", String(16e9));
@@ -29,7 +29,7 @@ describe("Crew / Spend / How agents do: Processor and Memory", () => {
 		const router = mountApp("/crew/spend?page=how");
 		const cpu = await screen.findByRole("progressbar", { name: "Processor use" });
 		expect(cpu).toHaveAttribute("aria-valuenow", "0");
-		expect(screen.getByText("Processor, 0 %")).toBeVisible();
+		expect(screen.getByText("Processor, 0%")).toBeVisible();
 		await idle(router);
 	});
 });

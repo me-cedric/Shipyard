@@ -164,7 +164,7 @@ export function Documents() {
 							</Button>
 						</Row>
 						<Row>
-							<span className="text-n-10">{k.export}</span>
+							<span className="text-n-10">{k.projectReports}</span>
 							<span className="ml-auto">
 								<PageExport page="documents" />
 							</span>

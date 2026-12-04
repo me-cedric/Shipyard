@@ -231,7 +231,7 @@ export function People() {
 								<Link to="/plan/timeline" search={{ page: "dates" } as never} {...props} />
 							)}
 						>
-							<span className="flex-1 font-semibold">{p.people.daysOff}</span>
+							<span className="flex-1 font-semibold">{p.calendar}</span>
 							<ChevronRightIcon size={20} />
 						</Row>
 						<Row

@@ -54,6 +54,8 @@ export function RunnersGroup() {
 						>
 							{t.personal.setup.install}
 						</ConfirmButton>
+					) : r.auth === "signedOut" ? (
+						<StatePill state="fix">{t.settings.signIn.signedOut}</StatePill>
 					) : (
 						<StatePill state="ready" />
 					)}

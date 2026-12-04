@@ -411,6 +411,7 @@ export function CommitBox({ changes, compact }: { changes: ChangesData; compact?
 		<>
 			<Select
 				label={t.code.kind}
+				caption
 				items={COMMIT_TYPES.map((c) => ({ value: c, label: t.code.kinds[c] }))}
 				value={kind}
 				onValueChange={setKind}

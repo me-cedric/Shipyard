@@ -51,7 +51,9 @@ function LoadBars() {
 	return (
 		<>
 			<div className="flex flex-col gap-1.5">
-				<span className="font-semibold">{format(l.processor, { percent: cpu })}</span>
+				<span className="font-semibold">
+					{format(l.processor, { percent: percent(cpu, lang) })}
+				</span>
 				<Progress value={cpu} max={100} label={l.processorBar} />
 			</div>
 			<div className="flex flex-col gap-1.5">

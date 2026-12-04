@@ -468,7 +468,7 @@ const scenes: Scene[] = [
 				.getByRole("button", { name: /^Read / })
 				.first()
 				.click();
-			await p.getByRole("region", { name: "Text of the version" }).waitFor();
+			await p.getByRole("article", { name: "Text of the version" }).waitFor();
 		},
 	},
 	{

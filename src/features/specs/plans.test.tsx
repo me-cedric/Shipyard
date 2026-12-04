@@ -27,7 +27,7 @@ describe("Library / Test plans", () => {
 		const user = userEvent.setup();
 		await renderSpecs(<TestPlans />);
 		const reqs = within(await screen.findByRole("region", { name: "Requirements" }));
-		expect(await reqs.findByRole("button", { name: /Keep a session.*Tested/ })).toBeVisible();
+		expect(await reqs.findByRole("button", { name: /Keep a session.*Pass/ })).toBeVisible();
 		expect(reqs.getByRole("button", { name: /Login.*Fail/ })).toBeVisible();
 		expect(reqs.getByRole("button", { name: /Sign out.*No test yet/ })).toBeVisible();
 		await user.click(reqs.getByRole("button", { name: /Keep a session/ }));
@@ -59,7 +59,7 @@ describe("Library / Test plans", () => {
 
 	it("flags a citation that no spec holds", async () => {
 		await renderSpecs(<TestPlans />);
-		const broken = await screen.findByRole("list", { name: "Broken citations" });
+		const broken = await screen.findByRole("list", { name: "Broken links" });
 		expect(within(broken).getByRole("button", { name: /spec:auth#REQ-009.*Broken/ })).toBeVisible();
 	});
 
@@ -69,7 +69,7 @@ describe("Library / Test plans", () => {
 		await screen.findByRole("article", { name: "Login" });
 		expect(screen.queryByRole("textbox", { name: "Login" })).toBeNull();
 		// The findings of the saved file stay beside the page.
-		expect(screen.getByRole("list", { name: "Broken citations" })).toBeVisible();
+		expect(screen.getByRole("list", { name: "Broken links" })).toBeVisible();
 		await user.click(screen.getByRole("button", { name: "Text" }));
 		expect(await screen.findByRole("textbox", { name: "Login" })).toHaveValue(
 			files()[PLAN]?.text ?? "",

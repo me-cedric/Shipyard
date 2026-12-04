@@ -26,7 +26,7 @@ const NO_BRICK = "-";
 export type FlowError = { id: string; field: FlowField; message: string };
 
 /** Allow and deny as tinted chips. Another action stays neutral. */
-const TINT: Record<string, "success" | "you"> = { allow: "success", deny: "you" };
+const TINT: Record<string, "success" | "danger"> = { allow: "success", deny: "danger" };
 const CELL = "px-3 py-1 align-middle";
 
 /** The columns in order. The extra ones show when `labels` names them. */

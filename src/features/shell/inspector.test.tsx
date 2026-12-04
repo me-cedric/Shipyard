@@ -61,8 +61,8 @@ describe("inspector (shell REQ-006)", () => {
 		const view = await open(user, "adr:0004");
 		const aside = await inspector();
 		expect(aside).toHaveClass("fixed");
-		expect(await view.findByText("This item is in the project.")).toBeVisible();
-		expect(view.getByText("Decision")).toBeVisible();
+		expect(await view.findByText("Decision")).toBeVisible();
+		expect(view.queryByText("This item is in the project.")).toBeNull();
 		expect(view.getByRole("region", { name: "Linked to" })).toBeVisible();
 		expect(view.getByRole("button", { name: "Open" })).toBeVisible();
 		expect(view.getByRole("button", { name: "Explain with an agent" })).toBeVisible();

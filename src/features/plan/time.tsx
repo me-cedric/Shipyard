@@ -195,7 +195,7 @@ export function PlanTime() {
 				id: "ticket",
 				header: e.ticket,
 				meta: { width: "6rem" },
-				cell: ({ row }) => <span className="font-mono text-11">{row.original.ticket}</span>,
+				cell: ({ row }) => <span className="font-mono">{row.original.ticket}</span>,
 			},
 			{
 				id: "note",

@@ -165,13 +165,7 @@ function SpecCard({ spec }: { spec: Spec }) {
 								>
 									<Tick done={verdict === "pass"} failed={verdict === "fail"} />
 									<span className="min-w-0 flex-[1_1_240px]">{r.title}</span>
-									{verdict === "pass" ? (
-										<Badge variant="success">{p.tested}</Badge>
-									) : verdict ? (
-										<VerdictBadge v={verdict} />
-									) : (
-										<Badge>{p.noTest}</Badge>
-									)}
+									{verdict ? <VerdictBadge v={verdict} /> : <Badge>{p.noTest}</Badge>}
 								</button>
 							</li>
 						);

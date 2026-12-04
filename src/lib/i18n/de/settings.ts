@@ -129,7 +129,7 @@ export const settingsDe: typeof settingsEn = {
 	ledger: {
 		title: "Befunde im Zeitverlauf",
 		added: "+{count} neu",
-		resolved: "-{count} behoben",
+		resolved: "{count} behoben",
 	},
 	setup: {
 		token: {

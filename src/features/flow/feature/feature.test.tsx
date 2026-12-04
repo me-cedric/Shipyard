@@ -330,9 +330,8 @@ describe("Feature page events (REQ-015)", () => {
 			data: [{ ...build, who: { name: "build", agent: true } }],
 		});
 		const router = mountApp("/flow/feature/wi%3AACME-2");
-		const people = await screen.findByRole("region", { name: "People" });
-		expect(within(people).getByText("Builder")).toBeInTheDocument();
-		expect(people.querySelector("[data-avatar], .rounded-full")).toBeNull();
+		expect((await screen.findAllByText("Builder")).length).toBeGreaterThan(0);
+		expect(screen.queryByRole("region", { name: "People" })).toBeNull();
 		await idle(router);
 	});
 	it("names the state of the checks of the pull request on Checks", async () => {

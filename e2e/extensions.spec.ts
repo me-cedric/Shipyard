@@ -74,16 +74,16 @@ test("reviews a plugin, accepts some items and applies them", async ({ page }) =
 test("deploys to a child project on a branch and never pushes", async ({ page }) => {
 	await openSettings(page, "Plugins and rule packs");
 	const select = page.getByRole("checkbox", { name: "Select API gateway" });
-	// Every cloned child project is chosen until a person picks: "Deploy to 1", then "Send" with none.
+	// Every cloned child project is chosen until a person picks: "Send to 1", then "Send" with none.
 	const deploy = page
 		.getByRole("region", { name: "Send to the child projects" })
-		.getByRole("button", { name: /^(Send|Deploy to)/ });
-	await expect(deploy).toHaveText("Deploy to 1");
+		.getByRole("button", { name: /^Send/ });
+	await expect(deploy).toHaveText("Send to 1");
 	await select.click();
 	await expect(deploy).toBeDisabled();
 	await expect(deploy).toHaveText("Send");
 	await select.click();
-	await expect(deploy).toHaveText("Deploy to 1");
+	await expect(deploy).toHaveText("Send to 1");
 	await deploy.click();
 	await expect(
 		page.getByText("api-gateway Branch shipyard/extensions-1 Commit 3f2a9c1"),

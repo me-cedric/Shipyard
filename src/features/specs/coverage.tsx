@@ -180,11 +180,11 @@ function CoveragePage() {
 				))}
 			</fieldset>
 			<ErrorNotice error={failure} />
-			<div className="grid grid-cols-1 items-start gap-6 md:grid-cols-3">
+			<div className="gap-6 md:columns-3">
 				{STATES.filter((v) => filter === "all" || filter === v).map((v) => {
 					const rows = reqs.filter((r) => stateOf(r) === v);
 					return (
-						<Card key={v} className="py-2">
+						<Card key={v} className="mb-6 break-inside-avoid py-2">
 							<section aria-label={label(v)}>
 								<h2 className="flex items-center gap-2.5 px-6 pt-3.5 pb-1.5 text-20 font-semibold text-n-12">
 									{label(v)}

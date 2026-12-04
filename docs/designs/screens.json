@@ -434,7 +434,7 @@
     {
       "id": "SCR-041",
       "slug": "crew",
-      "title": "Crew: the people as cards with their current work, role, days a week, skills and Over by or Has room; the agent roles as cards with their work; the spend on open work; the recipes; the Agents on switch; a person card opens the member page; Live and Add a person are in the More menu (design picture 004, /crew/crew)",
+      "title": "Crew: the people as cards with their current work, role, days a week, skills and the days of too much work or Has room; the agent roles as cards with their work; the spend on open work; the recipes; the Agents on switch; a person card opens the member page; Live and Add a person are in the More menu (design picture 004, /crew/crew)",
       "artifacts": [
         "spec:app-redesign",
         "adr:0023"

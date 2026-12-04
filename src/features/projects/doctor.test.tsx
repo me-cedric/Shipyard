@@ -51,10 +51,10 @@ describe("Settings / Health / tools and ledger", () => {
 		// Reading the ledger records the change.
 		await waitFor(() => expect(mockState().doctor.ledger.length).toBe(before + 1));
 		await waitFor(async () =>
-			expect((await within(ledger).findAllByText("-1 fixed"))[0]).toBeInTheDocument(),
+			expect((await within(ledger).findAllByText("1 fixed"))[0]).toBeInTheDocument(),
 		);
 		// The pills follow the date in a row, and no visible total is drawn.
-		const row = within(ledger).getAllByText("-1 fixed")[0]?.parentElement as HTMLElement;
+		const row = within(ledger).getAllByText("1 fixed")[0]?.parentElement as HTMLElement;
 		expect(row.firstElementChild?.tagName).toBe("TIME");
 		expect(within(row).getByText(/^\d+$/)).toHaveClass("sr-only");
 	});

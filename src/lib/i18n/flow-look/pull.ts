@@ -12,7 +12,7 @@ export const pullEn = {
 	fixPrompt:
 		'Fix pull request #{number} "{title}" ({source} to {target}). Failing checks: {failing}. Open comments: {open}.',
 	none: "none",
-	solved: "Solved",
+	solved: "Resolve",
 	send: "Send",
 	commitsOne: "1 commit, all files",
 	commitsMany: "{count} commits, all files",
@@ -49,7 +49,7 @@ export const pullFr: typeof pullEn = {
 	fixPrompt:
 		"Corrige la pull request #{number} « {title} » ({source} vers {target}). Contrôles en échec : {failing}. Commentaires ouverts : {open}.",
 	none: "aucun",
-	solved: "Résolu",
+	solved: "Résoudre",
 	send: "Envoyer",
 	commitsOne: "1 commit, tous les fichiers",
 	commitsMany: "{count} commits, tous les fichiers",
@@ -86,7 +86,7 @@ export const pullDe: typeof pullEn = {
 	fixPrompt:
 		"Behebe den Pull Request #{number} „{title}“ ({source} nach {target}). Fehlgeschlagene Prüfungen: {failing}. Offene Kommentare: {open}.",
 	none: "keine",
-	solved: "Gelöst",
+	solved: "Lösen",
 	send: "Senden",
 	commitsOne: "1 Commit, alle Dateien",
 	commitsMany: "{count} Commits, alle Dateien",
@@ -123,7 +123,7 @@ export const pullEs: typeof pullEn = {
 	fixPrompt:
 		"Corrige la pull request #{number} «{title}» ({source} a {target}). Comprobaciones fallidas: {failing}. Comentarios abiertos: {open}.",
 	none: "ninguno",
-	solved: "Resuelto",
+	solved: "Resolver",
 	send: "Enviar",
 	commitsOne: "1 commit, todos los archivos",
 	commitsMany: "{count} commits, todos los archivos",

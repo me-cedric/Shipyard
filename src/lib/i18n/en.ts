@@ -110,7 +110,6 @@ export const en = {
 		linked: "Linked to",
 		copyRef: "Copy the reference",
 		state: {
-			resolved: "This item is in the project.",
 			unresolved: "The project has no item with this name yet.",
 			broken: "This link points to an item that is gone.",
 		},
@@ -569,7 +568,7 @@ export const en = {
 			deleted: "Deleted",
 			renamed: "Renamed",
 			typechange: "Type changed",
-			untracked: "Untracked",
+			untracked: "New file",
 			conflicted: "Conflicted",
 		},
 		binary: "Binary file",

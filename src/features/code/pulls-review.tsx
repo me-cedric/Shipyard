@@ -77,9 +77,6 @@ function ReviewForm({ d }: { d: PullDetail }) {
 				]}
 			/>
 			<div className="flex flex-col gap-2">
-				<span aria-hidden="true" className="font-semibold text-n-12">
-					{x.message}
-				</span>
 				<Textarea
 					label={x.message}
 					className="min-h-28"

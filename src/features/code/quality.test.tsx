@@ -137,10 +137,10 @@ describe("Flow / Health for every role (spec:app-redesign#REQ-023)", () => {
 				<RouterProvider router={router as never} />
 			</Providers>,
 		);
-		expect(await tile("Lint")).toBeInTheDocument();
+		expect(await tile("Code style")).toBeInTheDocument();
 		expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/gates? needs? a fix/);
 		const reason = "Your role, Tester, cannot start agents.";
-		const run = within(await tile("Lint")).getByRole("button", { name: "Run Lint" });
+		const run = within(await tile("Code style")).getByRole("button", { name: "Run Code style" });
 		expect(run).toBeDisabled();
 		expect(run).toHaveAccessibleDescription(reason);
 		expect(screen.getByRole("button", { name: "Edit" })).toBeDisabled();
@@ -174,7 +174,7 @@ describe("Flow / Health", () => {
 			within(g)
 				.getAllByRole("heading", { level: 3 })
 				.map((h) => h.textContent);
-		expect(tilesOf(checks)).toEqual(expect.arrayContaining(["Lint", "Tests"]));
+		expect(tilesOf(checks)).toEqual(expect.arrayContaining(["Code style", "Tests"]));
 		expect(tilesOf(checks)).toHaveLength(4);
 		expect(tilesOf(scanners)).toEqual(expect.arrayContaining(["secrets", "dependencies"]));
 		expect(tilesOf(scanners)).toHaveLength(4);
@@ -188,7 +188,7 @@ describe("Flow / Health", () => {
 		// The card of the commands has its title and Edit, and the command shows on no tile.
 		const commandsCard = screen.getByRole("region", { name: "Commands of the gates" });
 		expect(within(commandsCard).getByRole("button", { name: "Edit" })).toBeVisible();
-		expect(within(await tile("Lint")).queryByText("pnpm run lint")).toBeNull();
+		expect(within(await tile("Code style")).queryByText("pnpm run lint")).toBeNull();
 		// The last report of a gate shows its duration in the panel of the gate.
 		await userEvent.click(within(await tile("Tests")).getByRole("button", { name: "Open Tests" }));
 		expect(await screen.findByText(/5.2 s/)).toBeVisible();
@@ -247,10 +247,10 @@ describe("Flow / Health", () => {
 		const user = userEvent.setup();
 		await open();
 		const router = mountApp("/flow/health");
-		await user.click(await screen.findByRole("button", { name: "Run Lint" }));
+		await user.click(await screen.findByRole("button", { name: "Run Code style" }));
 		expect(screen.getAllByRole("img", { name: "Pass" })).toHaveLength(1);
-		await user.click(screen.getByRole("button", { name: "Run Lint (pnpm run lint)?" }));
-		await user.click(await screen.findByRole("button", { name: "Open Lint" }));
+		await user.click(screen.getByRole("button", { name: "Run Code style (pnpm run lint)?" }));
+		await user.click(await screen.findByRole("button", { name: "Open Code style" }));
 		await waitFor(() => expect(screen.getByText(/1.8 s/)).toBeInTheDocument());
 		expect(screen.getAllByRole("img", { name: "Pass" })).toHaveLength(2);
 		await idle(router);
@@ -379,7 +379,7 @@ describe("Flow / Health", () => {
 		const user = userEvent.setup();
 		await open();
 		const router = mountApp("/flow/health");
-		await user.click(await screen.findByRole("button", { name: "About Lint" }));
+		await user.click(await screen.findByRole("button", { name: "About Code style" }));
 		expect(await screen.findByText(/Biome/)).toBeInTheDocument();
 		await user.keyboard("{Escape}");
 		await user.click(screen.getByRole("button", { name: "About secrets" }));
@@ -396,19 +396,19 @@ describe("Flow / Health", () => {
 		);
 		await open();
 		const router = mountApp("/flow/health");
-		await user.click(await screen.findByRole("button", { name: "Run Lint" }));
-		await user.click(screen.getByRole("button", { name: "Run Lint (pnpm run lint)?" }));
-		const lint = await tile("Lint");
+		await user.click(await screen.findByRole("button", { name: "Run Code style" }));
+		await user.click(screen.getByRole("button", { name: "Run Code style (pnpm run lint)?" }));
+		const lint = await tile("Code style");
 		expect(await within(lint).findByRole("img", { name: "Running" })).toBeInTheDocument();
 		expect(within(lint).getByText(/^00:0\d$/)).toBeInTheDocument();
-		expect(within(lint).getByRole("button", { name: "Output of Lint" })).toBeInTheDocument();
-		expect(within(lint).getByRole("button", { name: "Run Lint" })).toBeDisabled();
+		expect(within(lint).getByRole("button", { name: "Output of Code style" })).toBeInTheDocument();
+		expect(within(lint).getByRole("button", { name: "Run Code style" })).toBeDisabled();
 		end(null);
 		await waitFor(() => expect(within(lint).queryByRole("img", { name: "Running" })).toBeNull());
-		await user.click(within(lint).getByRole("button", { name: "Open Lint" }));
+		await user.click(within(lint).getByRole("button", { name: "Open Code style" }));
 		expect(
-			within(await screen.findByRole("region", { name: "Lint" })).getByRole("button", {
-				name: "Run Lint",
+			within(await screen.findByRole("region", { name: "Code style" })).getByRole("button", {
+				name: "Run Code style",
 			}),
 		).toBeEnabled();
 		vi.restoreAllMocks();
@@ -420,10 +420,10 @@ describe("Flow / Health", () => {
 		await open();
 		const router = mountApp("/flow/health");
 		const write = vi.spyOn(commands, "terminalWrite");
-		await user.click(await screen.findByRole("button", { name: "Run Lint" }));
-		await user.click(screen.getByRole("button", { name: "Run Lint (pnpm run lint)?" }));
-		await user.click(await screen.findByRole("button", { name: "Open Lint" }));
-		await user.click(await screen.findByRole("button", { name: "Open Lint in terminal" }));
+		await user.click(await screen.findByRole("button", { name: "Run Code style" }));
+		await user.click(screen.getByRole("button", { name: "Run Code style (pnpm run lint)?" }));
+		await user.click(await screen.findByRole("button", { name: "Open Code style" }));
+		await user.click(await screen.findByRole("button", { name: "Open Code style in terminal" }));
 		await waitFor(() => expect(write).toHaveBeenCalledWith(expect.any(String), "pnpm run lint\r"));
 		write.mockRestore();
 		// A scanner that runs a program offers the terminal too.

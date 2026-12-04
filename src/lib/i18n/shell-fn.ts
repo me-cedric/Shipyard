@@ -14,7 +14,7 @@ export const shellFnEn = {
 		noResume: "{name} has no session to open again",
 	},
 	load: {
-		processor: "Processor, {percent} %",
+		processor: "Processor, {percent}",
 		memory: "Memory, {value}",
 		processorBar: "Processor use",
 		memoryBar: "Memory use",
@@ -40,12 +40,12 @@ export const shellFnEn = {
 		small: "Fast",
 	},
 	notify: {
-		budget: "A budget reaches {percent} %",
+		budget: "A budget reaches {percent}%",
 		sound: "Sound",
 		channel: "Release channel",
 		stable: "Stable",
 		preview: "Preview",
-		budgetTitle: "A budget reached {percent} %",
+		budgetTitle: "A budget reached {percent}%",
 		budgetBody: "{name}: {spent} of {budget}",
 		allTools: "All AI tools",
 	},
@@ -88,7 +88,7 @@ export const shellFnFr: typeof shellFnEn = {
 		noResume: "{name} n'a pas de session à rouvrir",
 	},
 	load: {
-		processor: "Processeur, {percent} %",
+		processor: "Processeur, {percent}",
 		memory: "Mémoire, {value}",
 		processorBar: "Usage du processeur",
 		memoryBar: "Usage de la mémoire",

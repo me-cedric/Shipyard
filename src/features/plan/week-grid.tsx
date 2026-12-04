@@ -92,7 +92,7 @@ export function WeekGrid({
 							<tr key={ticket} className="h-17 border-t border-n-6">
 								<th scope="row" className="text-left font-semibold">
 									<span className="flex items-center gap-2.5 pr-2.5">
-										<span className="max-w-60 truncate" title={ticket || undefined}>
+										<span className="w-24 shrink-0 truncate" title={ticket || undefined}>
 											{name}
 										</span>
 										<Input

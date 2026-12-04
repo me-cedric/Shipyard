@@ -210,7 +210,11 @@ export function DataTable<T extends RowData>({
 					renderItem={(e) => {
 						if (e.kind === "group")
 							return (
-								<div role="row" className="flex h-row items-center border-b bg-n-2 px-3">
+								<div
+									role="row"
+									style={height ? { height } : undefined}
+									className="flex h-row items-center border-b bg-n-2 px-3"
+								>
 									<div role="cell">
 										<h2 className="text-12 font-medium text-n-11">
 											{format(t.count, { name: groupLabel?.(e.id) ?? e.id, count: e.count })}

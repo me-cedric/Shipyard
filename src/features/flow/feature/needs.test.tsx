@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { commands, unwrap } from "@/lib/ipc";
 import { DEMO_FOLDER, mockState } from "@/lib/ipc/mock";
+import { openHappened } from "@/test/happened";
 import { mountApp } from "@/test/mount";
 
 // The one question of the approvals (`spec:app-redesign#REQ-013`) and the card of a stopped run
@@ -22,18 +23,6 @@ const OPEN_PR = "Open a pull request for ACME-2";
 const MOVE = "Move ACME-2 to In Progress";
 
 afterEach(() => vi.restoreAllMocks());
-
-const openHappened = async (user: ReturnType<typeof userEvent.setup>) => {
-	// "What happened" is in the More menu of the page, next to the title.
-	const title = await waitFor(() => {
-		const h = document.querySelector("[data-run-title]");
-		if (!h) throw new Error("no page title");
-		return h;
-	});
-	const row = title.parentElement as HTMLElement;
-	await user.click(within(row).getByRole("button", { name: "More" }));
-	await user.click(await screen.findByRole("menuitem", { name: "What happened" }));
-};
 
 describe("One question for the approvals of one run (REQ-013)", () => {
 	async function ready() {
@@ -308,7 +297,7 @@ describe("One main action for a stopped run (REQ-014)", () => {
 		expect(card.getByText("Paused by a person")).toBeVisible();
 		expect(card.getByRole("button", { name: "Stop it" })).toBeVisible();
 		// The message to the agent is behind "What happened".
-		await openHappened(user);
+		await openHappened(user, () => !!card.queryByRole("textbox", { name: "Message to the agent" }));
 		await user.type(card.getByRole("textbox", { name: "Message to the agent" }), "go on");
 		await user.click(card.getByRole("button", { name: "Resume" }));
 		await waitFor(() => expect(resume).toHaveBeenCalledWith(run.id, 0, 0, "go on"));

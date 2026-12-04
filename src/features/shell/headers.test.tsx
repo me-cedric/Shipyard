@@ -17,7 +17,7 @@ function hosted(space: SpaceId, tab: string) {
 	return place === "flow" || place === "crew" ? ({ place, slug } as const) : undefined;
 }
 
-/** The page that wave 6 gives to an old tab: its title, and the section that has its icon. The title of each scope of Setup is "Setup" (look pass 2). */
+/** The page that wave 6 gives to an old tab: its title, and the section that has its icon. The title of each scope of Setup is "Setup" (look pass 2); a page behind a back link has its own name. */
 const MOVED: Record<string, readonly [string, SectionSpace, string]> = {
 	"code/changes": ["\\d+ files? to commit", "code", "now"],
 	"code/pull-requests": [en.ui.place.code, "code", "now"],
@@ -26,7 +26,7 @@ const MOVED: Record<string, readonly [string, SectionSpace, string]> = {
 	"settings/me": [en.ui.place.setup, "setup", "me"],
 	"settings/agents-rules": [en.ui.place.setup, "setup", "computer"],
 	"settings/extensions": [en.ui.place.setup, "setup", "project"],
-	"settings/health": [en.ui.place.setup, "setup", "project"],
+	"settings/health": [en.settings.pages.projectHealth, "setup", "project"],
 };
 
 /** The title of a hosted or moved tab. The agents map of before is the live view of Crew. */

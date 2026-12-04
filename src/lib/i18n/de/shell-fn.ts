@@ -15,7 +15,7 @@ export const shellFnDe: typeof shellFnEn = {
 		noResume: "{name} hat keine Sitzung zum Wiederöffnen",
 	},
 	load: {
-		processor: "Prozessor, {percent} %",
+		processor: "Prozessor, {percent}",
 		memory: "Speicher, {value}",
 		processorBar: "Prozessorauslastung",
 		memoryBar: "Speicherauslastung",

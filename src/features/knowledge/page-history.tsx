@@ -10,6 +10,7 @@ import { Card } from "@/ui/molecules/card";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Row } from "@/ui/molecules/row";
 import { Dialog } from "@/ui/organisms/dialog";
+import { MarkdownView } from "@/ui/organisms/markdown-view";
 
 /** The earlier versions of one page: read one, restore one. A restore writes the text and commits nothing (`spec:library-functions#REQ-002`). */
 function HistoryDialog({ path, onClose }: { path: string; onClose: () => void }) {
@@ -35,6 +36,7 @@ function HistoryDialog({ path, onClose }: { path: string; onClose: () => void })
 						</span>
 						<Button
 							className="min-h-control"
+							variant={sha === c.sha ? "primary" : undefined}
 							aria-pressed={sha === c.sha}
 							aria-label={format(h.read, { summary: c.summary })}
 							onClick={() => setSha(c.sha)}
@@ -73,11 +75,9 @@ function HistoryDialog({ path, onClose }: { path: string; onClose: () => void })
 				))}
 			</ul>
 			{text !== undefined ? (
-				<section aria-label={h.text}>
-					<pre className="max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-n-3 p-4 text-13 text-n-12">
-						{text}
-					</pre>
-				</section>
+				<div className="max-h-64 overflow-auto rounded-md bg-n-3 p-4">
+					<MarkdownView source={text} label={h.text} />
+				</div>
 			) : null}
 			{restore.isSuccess ? <p role="status">{h.restored}</p> : null}
 			<ErrorNotice error={restore.error} />

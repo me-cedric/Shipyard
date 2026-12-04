@@ -19,7 +19,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/ui/atoms/button";
 import { IconButton } from "@/ui/atoms/icon-button";
 import { Input } from "@/ui/atoms/input";
-import { StepBar } from "@/ui/atoms/step-bar";
 import { TrashIcon } from "@/ui/icons";
 import { Card } from "@/ui/molecules/card";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
@@ -210,7 +209,11 @@ export function NewProject() {
 			if (!live) return;
 			setBrief((b) => {
 				const keep = (f: keyof Brief) => (edited.current.has(f) ? b[f] : d[f]);
-				return { vision: keep("vision"), users: keep("users"), scope: keep("scope") };
+				return {
+					vision: name.trim() ? keep("vision") : edited.current.has("vision") ? b.vision : "",
+					users: keep("users"),
+					scope: keep("scope"),
+				};
 			});
 		});
 		return () => {
@@ -404,12 +407,6 @@ export function NewProject() {
 				<h1 ref={question} tabIndex={-1} className={QUESTION}>
 					{t.creator.title}
 				</h1>
-				<StepBar
-					total={CARDS.length}
-					current={1}
-					label={t.creator.steps}
-					className="gap-2 *:w-11"
-				/>
 				<div className={cn(COLUMN, "flex flex-col gap-4", ROW_LOOK)}>
 					{CARDS.map((s, i) => (
 						<Card key={s} role="region" aria-labelledby={`creator-${s}`} className={ROWS}>

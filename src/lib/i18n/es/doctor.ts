@@ -159,7 +159,7 @@ export const doctorEs: typeof doctorEn = {
 		tools: "Herramientas",
 		skills: "Skills",
 		firstSetup: "Primera configuración",
-		ledger: "Registro",
+		ledger: "Hallazgos",
 		console: "Consola",
 		missingN: "{count} faltan",
 		ready: "Listo",

@@ -9,12 +9,24 @@ const demo = () => unwrap(commands.projectsOpen("/mock/demo", false));
 const idle = (router: ReturnType<typeof mountApp>) =>
 	waitFor(() => expect(router.state.status).toBe("idle"));
 
+/** The project has a code host, so the open is not blocked. */
+function hosted() {
+	mockState().deliveryActions.origin = {
+		name: "origin",
+		url: "https://github.com/acme/demo.git",
+		webUrl: "https://github.com/acme/demo",
+		slug: "acme/demo",
+		connection: null,
+	};
+}
+
 /** The working branch is published, so the open works. */
 function published() {
 	const code = seedCode();
 	code.branch = "feat/demo/login";
 	code.remoteBranches.push("origin/feat/demo/login");
 	mockState().code = code;
+	hosted();
 }
 
 describe("New pull request, Reviewers and Merge with (REQ-006)", () => {
@@ -129,12 +141,27 @@ describe("New pull request, Close and Mark as ready (REQ-007)", () => {
 });
 
 describe("New pull request, the title", () => {
+	it("turns the open off, with the reason, for a project with no code host", async () => {
+		await demo();
+		const code = seedDemoCode();
+		code.branch = "feat/demo/pr-142";
+		mockState().code = code;
+		mockState().deliveryActions.origin = null;
+		const router = mountApp("/code/pull-requests/new");
+		// The button is drawn again when its reason comes: look it up each time.
+		const open = () => screen.getByRole("button", { name: "Open the pull request" });
+		await waitFor(() => expect(open()).toBeDisabled());
+		expect(open()).toHaveAccessibleDescription("This project is only on this computer");
+		await idle(router);
+	});
+
 	it("starts as the last commit summary and names the problem when it is empty", async () => {
 		const user = userEvent.setup();
 		await demo();
 		const code = seedDemoCode();
 		code.branch = "feat/demo/pr-142";
 		mockState().code = code;
+		hosted();
 		const router = mountApp("/code/pull-requests/new");
 		await waitFor(() => expect(screen.getByRole("textbox", { name: "Title" })).not.toHaveValue(""));
 		const title = screen.getByRole("textbox", { name: "Title" });

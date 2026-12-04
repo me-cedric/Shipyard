@@ -66,7 +66,7 @@ describe("Specs / Change detail", () => {
 
 	it("lists each requirement that no test cites, with the way to the test plans", async () => {
 		await renderChange("add-auth", "read");
-		const bare = await screen.findByRole("region", { name: "With no link, 2" });
+		const bare = await screen.findByRole("region", { name: "With no test, 2" });
 		expect(within(bare).getByText("Refresh a token")).toBeVisible();
 		expect(within(bare).getAllByRole("button", { name: "Link it" })).toHaveLength(2);
 	});
@@ -237,7 +237,7 @@ describe("Library / Specs", () => {
 		expect(await screen.findByRole("heading", { name: "auth", level: 2 })).toBeVisible();
 		const reqs = within(await screen.findByRole("list", { name: "Requirements" }));
 		await waitFor(() => expect(reqs.getAllByRole("listitem")).toHaveLength(3));
-		expect(await reqs.findByRole("button", { name: /Keep a session.*Tested/ })).toBeVisible();
+		expect(await reqs.findByRole("button", { name: /Keep a session.*Pass/ })).toBeVisible();
 		expect(reqs.getByRole("button", { name: /Login.*Fail/ })).toBeVisible();
 		expect(reqs.getByRole("button", { name: /Sign out.*No test yet/ })).toBeVisible();
 		// No requirement id on the page: the row opens the requirement.

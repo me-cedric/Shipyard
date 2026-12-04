@@ -38,7 +38,7 @@ export const workspaceEn = {
 		},
 	},
 	gate: {
-		stale: "{from} changed and {to} did not",
+		stale: "{from} changed. {to} did not.",
 		cannotPush: "The account cannot push to {remote}",
 		onDefault: "You work on {branch}, the shared branch. Make a new branch first.",
 	},
@@ -93,7 +93,7 @@ export const workspaceEn = {
 		empty: "No project",
 		needYou: "{count} need you",
 		agents: "{count} agents at work",
-		openNow: "Open",
+		openNow: "In use",
 		before: "Opened before",
 		drop: "Drop a folder here",
 		needsOne: "1 needs you",
@@ -184,7 +184,7 @@ export const workspaceFr: typeof workspaceEn = {
 		},
 	},
 	gate: {
-		stale: "{from} a changé et {to} non",
+		stale: "{from} a changé. {to} non.",
 		cannotPush: "Le compte ne peut pas pousser vers {remote}",
 		onDefault:
 			"Vous travaillez sur {branch}, la branche partagée. Créez d'abord une nouvelle branche.",
@@ -240,7 +240,7 @@ export const workspaceFr: typeof workspaceEn = {
 		empty: "Aucun projet",
 		needYou: "{count} vous attendent",
 		agents: "{count} agents au travail",
-		openNow: "Ouvert",
+		openNow: "En cours",
 		before: "Ouverts avant",
 		drop: "Déposez un dossier ici",
 		needsOne: "1 vous attend",

@@ -172,7 +172,7 @@ test("makes a workflow from a preset, changes an effort in the form and saves it
 	await page.getByRole("option", { name: "max" }).click();
 	await page.getByRole("button", { name: "Save" }).click();
 	await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
-	await page.getByRole("link", { name: "Recipes", exact: true }).click();
+	await page.getByRole("link", { name: "Hotfix", exact: true }).click();
 	await expect(page.getByRole("button", { name: /^Hotfix/ })).toBeVisible();
 });
 

@@ -203,12 +203,12 @@ export function Side({
 					</LinkButton>
 				</div>
 			</Block>
-			{who ? (
+			{who && !who.agent ? (
 				<Block title={x.side.people}>
 					<p className="flex items-center gap-3 text-n-12">
 						<Avatar agent={who.agent} name={whoName} />
 						<span className="font-semibold">{whoName}</span>
-						{who.agent ? null : <span className="text-n-11">{p.owner}</span>}
+						<span className="text-n-11">{p.owner}</span>
 					</p>
 					{pull && hasSidebar(pull, cited) ? <PullSidebar d={pull} /> : null}
 				</Block>

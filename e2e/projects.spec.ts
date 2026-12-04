@@ -72,7 +72,7 @@ test("shows the open project on the Projects page and closes it there", async ({
 	});
 	await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toBeVisible();
 	const open = page
-		.getByRole("list", { name: "Open", exact: true })
+		.getByRole("list", { name: "In use", exact: true })
 		.getByRole("listitem", { name: "alpha" });
 	await expect(open.getByText(/^(\d+ need you|1 needs you|Nothing needs you)$/)).toBeVisible();
 	await expect(

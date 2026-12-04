@@ -5,6 +5,7 @@ import {
 	useBranches,
 	useForgeActions,
 	useLog,
+	useOrigin,
 	usePullLabels,
 	useReviewers,
 } from "@/lib/code";
@@ -47,6 +48,7 @@ export const NewPullPage = withProject(function NewPullView() {
 	// A branch with no commit of its own would show the last commit of its base: leave the title empty.
 	const ahead = branches.find((b) => b.is_head)?.base_ahead ?? 0;
 	const first = useLog().data?.pages[0]?.commits[0]?.summary ?? "";
+	const localOnly = useOrigin().data === null;
 	const last = ahead > 0 ? first : "";
 	const [typed, setTyped] = useState<string | null>(null);
 	const title = typed ?? last;
@@ -237,7 +239,13 @@ export const NewPullPage = withProject(function NewPullView() {
 								) : null}
 							</>
 						) : null}
-						<RightButton right="code.write" variant="primary" onClick={submit} disabled={created}>
+						<RightButton
+							right="code.write"
+							variant="primary"
+							onClick={submit}
+							disabled={created || localOnly}
+							reason={localOnly ? t.flow.look.pulls.localOnly : undefined}
+						>
 							{x.openIt}
 						</RightButton>
 					</div>

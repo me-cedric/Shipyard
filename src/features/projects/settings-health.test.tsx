@@ -61,7 +61,7 @@ describe("Setup / Health", () => {
 
 	it("shows the five areas, and the cards of the version and the help", async () => {
 		mountApp("/setup/computer?page=health");
-		for (const name of ["Tools", "Skills", "First setup", "Ledger", "Console"])
+		for (const name of ["Tools", "Skills", "First setup", "Findings", "Console"])
 			expect(await screen.findByRole("link", { name: new RegExp(`^${name}`) })).toBeInTheDocument();
 		for (const name of ["Check for an update", "Send feedback", "Shortcuts", "Manual"])
 			expect(screen.getByRole("button", { name })).toBeInTheDocument();

@@ -34,7 +34,7 @@ describe("Code, W10", () => {
 		if (!files) throw new Error("no code state");
 		files["docs/openspec/x/spec.md"] = { head: null, index: "s\n", work: "s\n" };
 		mountApp("/code/now");
-		expect(await screen.findByText("Specs changed and Test plans did not")).toBeInTheDocument();
+		expect(await screen.findByText("Specs changed. Test plans did not.")).toBeInTheDocument();
 	}, 20_000);
 
 	it("acknowledges the warning of the commit gate with a reason, as in the branch watch", async () => {
@@ -45,7 +45,7 @@ describe("Code, W10", () => {
 		if (!files) throw new Error("no code state");
 		files["docs/openspec/x/spec.md"] = { head: null, index: "s\n", work: "s\n" };
 		mountApp("/code/now");
-		const text = "Specs changed and Test plans did not";
+		const text = "Specs changed. Test plans did not.";
 		await user.click(await screen.findByRole("button", { name: "Acknowledge Test plans" }));
 		const dialog = within(await screen.findByRole("dialog"));
 		await user.type(dialog.getByRole("textbox", { name: "Reason" }), "No test impact");

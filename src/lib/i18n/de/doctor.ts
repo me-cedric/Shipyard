@@ -157,7 +157,7 @@ export const doctorDe: typeof doctorEn = {
 		tools: "Werkzeuge",
 		skills: "Fähigkeiten",
 		firstSetup: "Ersteinrichtung",
-		ledger: "Verlauf",
+		ledger: "Befunde",
 		console: "Konsole",
 		missingN: "{count} fehlen",
 		ready: "Bereit",

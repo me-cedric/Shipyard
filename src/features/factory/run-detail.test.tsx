@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useRef } from "react";
 import { commands, type RunLogEvent_Serialize, type RunState, unwrap } from "@/lib/ipc";
 import { DEMO_FOLDER, mockState } from "@/lib/ipc/mock";
+import { openHappened } from "@/test/happened";
 import { mountApp } from "@/test/mount";
 import { countsOf } from "@/ui/molecules/diff-file-list";
 import { isImportant } from "./runs/run-live";
@@ -44,18 +45,6 @@ function Probe() {
 		</div>
 	);
 }
-
-const openHappened = async (user: ReturnType<typeof userEvent.setup>) => {
-	// "What happened" is in the More menu of the page, next to the title.
-	const title = await waitFor(() => {
-		const h = document.querySelector("[data-run-title]");
-		if (!h) throw new Error("no page title");
-		return h;
-	});
-	const row = title.parentElement as HTMLElement;
-	await user.click(within(row).getByRole("button", { name: "More" }));
-	await user.click(await screen.findByRole("menuitem", { name: "What happened" }));
-};
 
 describe("Factory / run page: pure rules", () => {
 	it.each<[RunState, boolean, string | null]>([
@@ -218,7 +207,10 @@ describe("Factory / run page", () => {
 			"$2",
 		);
 		// The message to the agent is behind "What happened".
-		await openHappened(userEvent.setup());
+		await openHappened(
+			userEvent.setup(),
+			() => !!within(form).queryByRole("textbox", { name: "Message to the agent" }),
+		);
 		expect(within(form).getByRole("textbox", { name: "Message to the agent" })).toBeVisible();
 		expect(needs).not.toHaveTextContent("first tick");
 		// The fact is the heading of the card (the amount); the cost bar is in the agent card.

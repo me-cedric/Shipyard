@@ -39,7 +39,7 @@ export const workspaceDe: typeof workspaceEn = {
 		},
 	},
 	gate: {
-		stale: "{from} hat sich geändert und {to} nicht",
+		stale: "{from} hat sich geändert. {to} nicht.",
 		cannotPush: "Das Konto darf nicht an {remote} senden",
 		onDefault:
 			"Sie arbeiten auf {branch}, dem gemeinsamen Branch. Legen Sie zuerst einen neuen Branch an.",
@@ -95,7 +95,7 @@ export const workspaceDe: typeof workspaceEn = {
 		empty: "Kein Projekt",
 		needYou: "{count} warten auf Sie",
 		agents: "{count} Agenten bei der Arbeit",
-		openNow: "Offen",
+		openNow: "In Benutzung",
 		before: "Zuvor geöffnet",
 		drop: "Ordner hier ablegen",
 		needsOne: "1 wartet auf Sie",

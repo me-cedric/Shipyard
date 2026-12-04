@@ -103,7 +103,7 @@ export const specsDe: typeof specsEn = {
 	},
 	lastRun: "Zuletzt ausgeführt {date}",
 	errors: "Syntaxfehler",
-	broken: "Defekte Zitate",
+	broken: "Defekte Links",
 	page: {
 		copyRef: "Referenz kopieren",
 		copyFile: "Dateinamen kopieren",
@@ -134,7 +134,6 @@ export const specsDe: typeof specsEn = {
 		notChecked: "Nicht geprüft",
 		noBroken: "Kein defekter Link",
 		broken: "Defekte Links: {count}",
-		tested: "Getestet",
 		noTest: "Noch kein Test",
 		state: {
 			open: "Offen",

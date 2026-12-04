@@ -28,7 +28,7 @@ describe("Crew", () => {
 		// The ticket in progress of the person, and the load mark of the plan.
 		const ada = list.getByRole("button", { name: /^Ada Lovelace/ });
 		await waitFor(() => expect(ada).toHaveTextContent("Cache the project list"));
-		await waitFor(() => expect(ada).toHaveTextContent(/Over by \d+ days|Has room/));
+		await waitFor(() => expect(ada).toHaveTextContent(/\d+ days too much work|Has room/));
 		const agents = within(screen.getByRole("list", { name: "Agents" }));
 		// Two units build ACME-2: the role of their step has the work, and a plan waits for a person.
 		await waitFor(() =>

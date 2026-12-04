@@ -39,7 +39,7 @@ describe("Rows of a recipe step (REQ-009)", () => {
 		await openStep("feature", "Build");
 		expect(within(row("Kind")).getByText("Agent")).toBeVisible();
 		const user = userEvent.setup();
-		await user.click(screen.getByRole("link", { name: "Recipes" }));
+		await user.click(screen.getByRole("link", { name: "Feature" }));
 		const steps = await screen.findByRole("list", { name: "Steps" });
 		await user.click(await within(steps).findByRole("link", { name: "Review" }));
 		await screen.findByRole("heading", { level: 1, name: "Review" });
@@ -62,7 +62,7 @@ describe("Rows of a recipe step (REQ-009)", () => {
 	});
 
 	it("has Runs beside other steps on and off the control for the first step", async () => {
-		await openStep("feature", "Grill");
+		await openStep("feature", "Ask questions");
 		const beside = screen.getByRole("switch", { name: "Runs beside other steps" });
 		expect(beside).toBeChecked();
 		off(beside);
@@ -86,7 +86,7 @@ describe("Rows of a recipe step (REQ-009)", () => {
 	});
 
 	it("has no side by side for a step with nothing to repeat for", async () => {
-		await openStep("feature", "Grill");
+		await openStep("feature", "Ask questions");
 		off(screen.getByRole("switch", { name: "Child steps run side by side" }));
 	});
 
@@ -95,7 +95,7 @@ describe("Rows of a recipe step (REQ-009)", () => {
 		const before = (await unwrap(commands.workflowGet("feature"))).text.split("mode: plan").length;
 		await user.click(screen.getByRole("combobox", { name: "Mode" }));
 		await user.click(await screen.findByRole("option", { name: "Plan" }));
-		await user.click(screen.getByRole("link", { name: "Recipes" }));
+		await user.click(screen.getByRole("link", { name: "Feature" }));
 		await user.click(await screen.findByRole("button", { name: "Edit as text" }));
 		const editor = (await screen.findByRole("textbox", { name: "feature" })) as HTMLTextAreaElement;
 		await waitFor(() => expect(editor.value.split("mode: plan").length).toBe(before + 1));
@@ -127,7 +127,7 @@ describe("Role of a human step (REQ-008)", () => {
 		const user = await openStep("feature", "Plan");
 		await user.click(screen.getByRole("combobox", { name: "Who approves" }));
 		await user.click(await screen.findByRole("option", { name: "Tech lead" }));
-		await user.click(screen.getByRole("link", { name: "Recipes" }));
+		await user.click(screen.getByRole("link", { name: "Feature" }));
 		// The pill of the role sits on the row of the person, as the design draws it.
 		const steps = await screen.findByRole("list", { name: "Steps" });
 		await waitFor(() => expect(within(steps).getByText("Tech lead")).toBeVisible());
@@ -144,7 +144,7 @@ describe("Role of a human step (REQ-008)", () => {
 		await waitFor(() =>
 			expect(screen.queryByRole("combobox", { name: "Who approves" })).toBeNull(),
 		);
-		await user.click(screen.getByRole("link", { name: "Recipes" }));
+		await user.click(screen.getByRole("link", { name: "Feature" }));
 		await user.click(await screen.findByRole("button", { name: "Edit as text" }));
 		const again = (await screen.findByRole("textbox", { name: "feature" })) as HTMLTextAreaElement;
 		expect(again.value).not.toContain("approver");

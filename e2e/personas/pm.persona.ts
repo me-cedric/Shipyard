@@ -145,7 +145,7 @@ test("project manager", async ({ page }) => {
 		await w.go("Crew", "Crew");
 		const people = page.getByRole("list", { name: "People" });
 		await w.see(people.getByText("Ada Lovelace"), "no team member");
-		if (!(await people.getByText(/Has room|Over by \d+ days/).count())) {
+		if (!(await people.getByText(/Has room|\d+ days too much work/).count())) {
 			w.confusing("the people cards show no load or capacity");
 		}
 		await w.see(

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { commands, unwrap } from "@/lib/ipc";
 import { mountApp } from "@/test/mount";
 import { inspector, mountKnowledge } from "./harness";
+import { stepTitle } from "./learn";
 
 const RANK = ["model", "adr", "spec"];
 
@@ -20,7 +21,7 @@ describe("Knowledge / Learn", () => {
 		const shown = within(list)
 			.getAllByRole("listitem")
 			.map((li) => li.querySelector("button")?.textContent);
-		expect(shown).toEqual(learn.path.map((s) => s.title));
+		expect(shown).toEqual(learn.path.map(stepTitle));
 		const ranks = learn.path.map((s) => RANK.indexOf(s.kind));
 		expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
 	});
@@ -45,7 +46,7 @@ describe("Knowledge / Learn", () => {
 		await user.click(await within(list).findByRole("button", { name: "Start" }));
 		await waitFor(async () => expect(await inspector()).toHaveTextContent(step.ref));
 		expect(await screen.findByText(/^1 of /)).toBeInTheDocument();
-		await user.click(within(list).getByRole("button", { name: step.title }));
+		await user.click(within(list).getByRole("button", { name: stepTitle(step) }));
 	});
 
 	it("shows the glossary, and a term opens the spec that defines it", async () => {

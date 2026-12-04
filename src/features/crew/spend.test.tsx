@@ -28,7 +28,7 @@ describe("Crew / Spend", () => {
 		const total = u.runs.reduce((n, r) => n + (r.usd ?? 0), 0);
 		expect(await main.findByText(`$${total.toFixed(2)}`)).toBeInTheDocument();
 		expect(main.getByText(`on ${u.runs.length} features`)).toBeInTheDocument();
-		expect(main.getByText(/^Limit \$/)).toBeInTheDocument();
+		expect(main.getByText(/^Limit of each feature \$/)).toBeInTheDocument();
 		expect(main.getAllByRole("img", { name: /over the limit$/ }).length).toBeGreaterThan(0);
 		const limits = within(
 			main.getByRole("heading", { name: "Limits" }).parentElement as HTMLElement,

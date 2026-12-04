@@ -40,7 +40,7 @@ import { EntryRow } from "@/ui/molecules/entry-row";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { GroupSection } from "@/ui/molecules/group-section";
 import { Column, Columns, SetupCard, SetupRow } from "@/ui/molecules/setup-card";
-import { Toggle, ValueButton } from "@/ui/molecules/setup-controls";
+import { StatePill, Toggle, ValueButton } from "@/ui/molecules/setup-controls";
 import { WriteReportView } from "@/ui/molecules/write-report";
 import { CompassSetup } from "./compass-setup";
 import { PluginSettings } from "./plugin-settings";
@@ -875,7 +875,7 @@ export function Extensions({ view = "main" }: { view?: "main" | "plugins" }) {
 						<Fold
 							id="rules-here"
 							label={d.rulesHere}
-							value={compassSet ? <Badge variant="success">{d.setUp}</Badge> : d.setUp}
+							value={compassSet ? <StatePill state="ready" /> : d.setUp}
 							plain={compassSet}
 						>
 							<CompassSetup />

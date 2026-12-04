@@ -115,7 +115,7 @@ export function SetupScope({
 		return (
 			<div className="flex flex-col">
 				{page.bare ? (
-					<PageHeader title={page.title ?? t.ui.place.setup} back={back} />
+					<PageHeader title={page.title ?? (back ? page.label : t.ui.place.setup)} back={back} />
 				) : back ? (
 					<div className="flex px-4">{back}</div>
 				) : null}

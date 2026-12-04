@@ -15,7 +15,7 @@ describe("Projects", () => {
 		await open("/mock/alpha");
 		await open("/mock/beta");
 		mountApp("/projects");
-		const now = within(await screen.findByRole("list", { name: "Open" }));
+		const now = within(await screen.findByRole("list", { name: "In use" }));
 		const beta = within(now.getByRole("listitem", { name: "beta" }));
 		// The chips are sentences from the real counts.
 		expect(
@@ -24,7 +24,7 @@ describe("Projects", () => {
 		expect(
 			beta.getByText(/^(\d+ agents at work|1 agent at work|No agent at work)$/),
 		).toBeInTheDocument();
-		expect(beta.getByText("Open", { selector: "span" })).toBeInTheDocument();
+		expect(beta.getByText("In use", { selector: "span" })).toBeInTheDocument();
 		const close = beta.getByRole("button", { name: "Close project" });
 		expect(close).toHaveClass("min-h-control");
 		expect(close).toHaveTextContent(/^Close$/);
@@ -100,7 +100,7 @@ describe("Projects", () => {
 		const user = userEvent.setup();
 		await open("/mock/alpha");
 		const router = mountApp("/projects");
-		await screen.findByRole("list", { name: "Open" });
+		await screen.findByRole("list", { name: "In use" });
 		for (const name of ["Import projects", "Open a folder", "Clone from the code host"]) {
 			const button = screen.getByRole("button", { name });
 			expect(button).toHaveClass("min-h-control");

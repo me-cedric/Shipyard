@@ -86,7 +86,7 @@ test("Crew shows the people and the agents on one page, and the live view shows 
 		"Ada Lovelace",
 	);
 	await expect(people(page).getByRole("button", { name: /^Grace Hopper/ })).toContainText(
-		/Has room|Over by \d+ days/,
+		/Has room|\d+ days too much work/,
 	);
 	// The agent roles with their current work, then the spend and the recipes.
 	const agents = page.getByRole("list", { name: "Agents" });

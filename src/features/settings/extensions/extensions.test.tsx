@@ -184,7 +184,7 @@ describe("Settings / Extensions", () => {
 		await mountTab("plugins");
 		// Every cloned child project is picked until a person picks otherwise.
 		expect(await screen.findByRole("checkbox", { name: "Select API gateway" })).toBeChecked();
-		await user.click(screen.getByRole("button", { name: "Deploy to 1" }));
+		await user.click(screen.getByRole("button", { name: "Send to 1" }));
 		expect(await screen.findByText(/shipyard\/extensions-1/)).toBeInTheDocument();
 		expect(mockState().extensions.children[0]?.has).toContain("pattern:small-steps");
 	});

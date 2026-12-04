@@ -336,13 +336,7 @@ function RequirementRow({
 			render={(props) => <button type="button" onClick={onOpen} {...props} />}
 		>
 			<span className="min-w-0 flex-[1_1_160px] font-semibold">{req.title}</span>
-			{verdict === "pass" ? (
-				<Badge variant="success">{p.tested}</Badge>
-			) : verdict ? (
-				<VerdictBadge v={verdict} idle={p.notRun} />
-			) : (
-				<Badge>{p.noTest}</Badge>
-			)}
+			{verdict ? <VerdictBadge v={verdict} idle={p.notRun} /> : <Badge>{p.noTest}</Badge>}
 		</Row>
 	);
 }

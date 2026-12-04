@@ -42,7 +42,7 @@ describe("Knowledge / Dashboards", () => {
 		await mountKnowledge("dashboards");
 		const quality = await screen.findByRole("region", { name: "Quality" });
 		await waitFor(() => expect(quality).toHaveAttribute("aria-disabled", "true"));
-		expect(quality).toHaveTextContent("Source off: Quality");
+		expect(quality).toHaveTextContent("Quality is not available");
 	});
 
 	it("names the issue tracker on a tile whose issue tracker is not linked", async () => {
@@ -56,7 +56,7 @@ describe("Knowledge / Dashboards", () => {
 		);
 		mountApp("/knowledge/dashboards");
 		const items = await screen.findByRole("region", { name: "Items by assignee" });
-		await waitFor(() => expect(items).toHaveTextContent("Source off: issue tracker"));
+		await waitFor(() => expect(items).toHaveTextContent("issue tracker is not available"));
 	});
 
 	it("saves a moved tile to the file", async () => {

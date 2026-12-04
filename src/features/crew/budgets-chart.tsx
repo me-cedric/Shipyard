@@ -42,8 +42,11 @@ export function SpendChart({ prices }: { prices: boolean }) {
 					new Date(Date.now() - (BARS - 1 - i) * DAY).toISOString().slice(0, 10),
 				).map((d) => group(rows, "day").find((l) => l.name === d) ?? { name: d, tokens: 0, usd: 0 })
 			: group(rows, by).slice(0, BARS);
-	// One period for every view: the 30 days.
-	const total = rows.reduce((n, r) => n + (r.costUsd ?? 0), 0);
+	// The Day view adds up the days that its bars show; the other views add up the 30 days.
+	const total =
+		by === "day"
+			? lines.reduce((n, l) => n + l.usd, 0)
+			: rows.reduce((n, r) => n + (r.costUsd ?? 0), 0);
 	// 0.04 at least: with no spend, each of the five ticks still shows its own cent.
 	const ticks = niceTicks(Math.max(...lines.map((l) => l.usd), 0.04));
 	const top = ticks[TICKS] ?? 1;

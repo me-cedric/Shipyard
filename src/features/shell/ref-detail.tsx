@@ -61,7 +61,9 @@ export function RefDetail({ refId, onOpen }: { refId: string; onOpen: (ref: stri
 			<p className="text-30 font-semibold text-n-12">
 				{resolved?.title ?? refId.slice(kind.length + 1)}
 			</p>
-			<p className="text-17">{t.inspector.state[resolved?.state ?? "unresolved"]}</p>
+			{resolved?.state === "resolved" ? null : (
+				<p className="text-17">{t.inspector.state[resolved?.state ?? "unresolved"]}</p>
+			)}
 			{path ? (
 				<ItemFacts
 					path={path}

@@ -103,7 +103,7 @@ export const forgeEs: typeof forgeEn = {
 		exportSbom: "Exportar la lista de componentes de software",
 		sbomDone: "{count} componentes en {path}",
 		named: {
-			lint: "Lint",
+			lint: "Estilo del código",
 			typecheck: "Comprobación de tipos",
 			test: "Pruebas",
 			check: "Comprobación",

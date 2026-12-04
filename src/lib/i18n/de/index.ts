@@ -111,7 +111,6 @@ export const de: Messages = {
 		linked: "Verknüpft mit",
 		copyRef: "Referenz kopieren",
 		state: {
-			resolved: "Dieses Element ist im Projekt.",
 			unresolved: "Das Projekt hat noch kein Element mit diesem Namen.",
 			broken: "Dieser Link zeigt auf ein Element, das es nicht mehr gibt.",
 		},
@@ -585,7 +584,7 @@ export const de: Messages = {
 			deleted: "Gelöscht",
 			renamed: "Umbenannt",
 			typechange: "Typ geändert",
-			untracked: "Nicht verfolgt",
+			untracked: "Neue Datei",
 			conflicted: "Im Konflikt",
 		},
 		binary: "Binärdatei",

@@ -9,14 +9,14 @@ const idle = (router: ReturnType<typeof mountApp>) =>
 
 // spec:shell-setup-rights#REQ-007: the budget notice, Sound and the Release channel of Setup / Me.
 describe("Setup / Me: budget notice, Sound and Release channel", () => {
-	it("has the budget notice that follows Warn at, with 80 % until Warn at has a setting", async () => {
+	it("has the budget notice that follows Warn at, with 80% until Warn at has a setting", async () => {
 		const user = userEvent.setup();
 		const router = mountApp("/setup/me");
-		const budget = await screen.findByRole("switch", { name: "A budget reaches 80 %" });
+		const budget = await screen.findByRole("switch", { name: "A budget reaches 80%" });
 		expect(budget).toBeChecked();
 		await user.click(budget);
 		await waitFor(() => expect(mockState().prefs.notifyOff).toContain("budget"));
-		await user.click(screen.getByRole("switch", { name: "A budget reaches 80 %" }));
+		await user.click(screen.getByRole("switch", { name: "A budget reaches 80%" }));
 		await waitFor(() => expect(mockState().prefs.notifyOff).not.toContain("budget"));
 		await idle(router);
 	});
@@ -55,7 +55,7 @@ describe("the budget notice", () => {
 		expect(status.warnPercent).toBe(80);
 		expect(status.reached.map((r) => r.runner)).toEqual([""]);
 		mountApp("/today");
-		expect((await screen.findAllByText("A budget reached 80 %")).length).toBeGreaterThan(0);
+		expect((await screen.findAllByText("A budget reached 80%")).length).toBeGreaterThan(0);
 	});
 
 	it("shows nothing for a budget that is far from Warn at", async () => {
@@ -63,7 +63,7 @@ describe("the budget notice", () => {
 		expect((await unwrap(commands.budgetStatus())).reached).toEqual([]);
 		mountApp("/today");
 		await screen.findByRole("navigation", { name: "Sidebar" });
-		expect(screen.queryByText("A budget reached 80 %")).toBeNull();
+		expect(screen.queryByText("A budget reached 80%")).toBeNull();
 	});
 
 	it("is muted by the source budget", async () => {
@@ -71,6 +71,6 @@ describe("the budget notice", () => {
 		await unwrap(commands.prefsSet({ notifyOff: ["budget"] }));
 		mountApp("/today");
 		await screen.findByRole("navigation", { name: "Sidebar" });
-		expect(screen.queryByText("A budget reached 80 %")).toBeNull();
+		expect(screen.queryByText("A budget reached 80%")).toBeNull();
 	});
 });

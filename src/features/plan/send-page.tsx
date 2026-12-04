@@ -223,6 +223,7 @@ export function SendPage({ slug }: { slug: string }) {
 					) : null}
 				</div>
 				<div className="flex min-w-0 flex-[2_1_19rem] flex-col gap-6">
+					<ErrorNotice error={failure ?? preview.error} />
 					{results ? null : (
 						<Card pad className={`flex flex-col gap-3.5 ${ATTENTION_FRAME}`}>
 							<h2 className="text-20 font-semibold text-n-12">
@@ -248,8 +249,7 @@ export function SendPage({ slug }: { slug: string }) {
 							</div>
 						</Card>
 					)}
-					<ErrorNotice error={failure ?? preview.error} />
-					{
+					{results ? (
 						<Card className="py-2">
 							<h2 className={HEAD}>{p.sendPage.after}</h2>
 							<Row>{count(a.group.written, good.length, "success")}</Row>
@@ -269,7 +269,7 @@ export function SendPage({ slug }: { slug: string }) {
 							</Row>
 							<Row>{count(a.skipped, notSent.length)}</Row>
 						</Card>
-					}
+					) : null}
 				</div>
 			</div>
 		</div>

@@ -128,7 +128,7 @@ export const settingsEn = {
 	ledger: {
 		title: "Findings over time",
 		added: "+{count} new",
-		resolved: "-{count} fixed",
+		resolved: "{count} fixed",
 	},
 	/** The word of each product for the secret of a connection, and the link to make one. */
 	setup: {
@@ -273,7 +273,7 @@ export const settingsFr: typeof settingsEn = {
 	ledger: {
 		title: "Constats dans le temps",
 		added: "+{count} nouveaux",
-		resolved: "-{count} corrigés",
+		resolved: "{count} corrigés",
 	},
 	setup: {
 		token: {

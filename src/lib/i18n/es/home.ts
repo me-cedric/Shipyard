@@ -59,7 +59,6 @@ export const homeEs: typeof homeEn = {
 		needsMe: "Un agente me necesita",
 		finishes: "Un agente termina",
 		review: "Una persona pide una revisión",
-		budget: "Un presupuesto está cerca de su límite",
 		sync: "La sincronización tiene un problema",
 	},
 	newsAct: { review: "Revisar", budget: "Presupuesto", sync: "Sincronizar de nuevo" },

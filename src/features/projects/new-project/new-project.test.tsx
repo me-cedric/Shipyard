@@ -140,7 +140,7 @@ describe("new project", () => {
 		await user.click(all);
 		await waitFor(() => expect(router.state.location.search).toEqual({ all: true }));
 		expect(screen.getByRole("heading", { level: 1, name: "New project" })).toBeVisible();
-		expect(screen.getByRole("img", { name: "Steps" })).toBeVisible();
+		expect(screen.queryByRole("img", { name: "Steps" })).toBeNull();
 		for (const name of ["Project", "Brief", "Team", "Where the code lives", "Start"]) {
 			expect(screen.getByRole("heading", { level: 2, name: `${name}` })).toBeInTheDocument();
 			expect(screen.getByRole("region", { name })).toBeInTheDocument();

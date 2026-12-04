@@ -102,7 +102,7 @@ export const specsEn = {
 	},
 	lastRun: "Last run {date}",
 	errors: "Syntax errors",
-	broken: "Broken citations",
+	broken: "Broken links",
 	page: {
 		copyRef: "Copy the reference",
 		copyFile: "Copy the file name",
@@ -133,7 +133,6 @@ export const specsEn = {
 		notChecked: "Not checked",
 		noBroken: "No broken link",
 		broken: "Broken links: {count}",
-		tested: "Tested",
 		noTest: "No test yet",
 		state: {
 			open: "Open",
@@ -292,7 +291,7 @@ export const specsFr: typeof specsEn = {
 	},
 	lastRun: "Dernier passage {date}",
 	errors: "Erreurs de syntaxe",
-	broken: "Citations cassées",
+	broken: "Liens cassés",
 	page: {
 		copyRef: "Copier la référence",
 		copyFile: "Copier le nom du fichier",
@@ -323,7 +322,6 @@ export const specsFr: typeof specsEn = {
 		notChecked: "Non vérifié",
 		noBroken: "Aucun lien cassé",
 		broken: "Liens cassés : {count}",
-		tested: "Testé",
 		noTest: "Pas encore de test",
 		state: {
 			open: "Ouverte",

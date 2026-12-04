@@ -1,6 +1,11 @@
 # Changelog
 
 ## [0.3.0]
+- A review of all 131 screens fixed 56 defects. Crew: a session row says Stop in a word, Waiting has one colour, an ended session names its agent, the rights table shows the word of each level, the Each month limit stays on one row, and the total of the spend chart is the total of its seven days.
+- Words are plainer: New file for a file that Git does not know, Code style for the lint check, Limit of each feature and Limits reached on Spend, days too much work on a person card, In use on a project card, Ask questions for the first step of a recipe, Unused code on the map of the code, Findings on the health of this computer.
+- Code and Flow: Open the pull request is off, with the reason, for a project with no code host; the Commit card shows the label of the kind of change; Run all is no longer a second primary button beside a fix; the People card of a feature lists people only; the history of the runs has a Result column.
+- Library: an earlier version of a page reads as formatted text, and the Read button of the open version is marked; What is tested stacks its short cards; a passed requirement says Pass; a tile with no source says that the source is not available; a denied flow is red on both flow pages.
+- Setup and Plan: a page behind a back link has its own title, not Setup; an AI tool that is signed out says Signed out, not Ready; the vision of a new project stays empty until the project has a name; Send the plan shows what blocks the send above the Send card; an estimate shows its unit, and Feature has its own row.
 - The Checks tab of a feature with a run and no pull request shows the checks that the run made on its own work, under Checks of this feature: a check that Changes lists as a finding no longer shows as Pass.
 - Today / Needs you keeps a run that stopped for you, blocked or at its limit, until it goes on: the row names the agent of the step, gives the cause and Open the run.
 - Start an agent on a feature that has no ticket keeps the title and the change of the feature: the new feature page opens with the title filled in, and Create goes on with that change.

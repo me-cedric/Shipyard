@@ -15,6 +15,15 @@ vi.mock("@/lib/factory", () => ({
 					tokens: 10,
 					costUsd: 3.2,
 				},
+				{
+					// Older than the seven bars of the Day view.
+					day: new Date(Date.now() - 20 * 86_400_000).toISOString().slice(0, 10),
+					runner: "claude",
+					model: "m",
+					project: "p",
+					tokens: 10,
+					costUsd: 5,
+				},
 			],
 		},
 		partial: null,
@@ -38,5 +47,11 @@ describe("SpendChart", () => {
 		expect(last).toHaveFocus();
 		expect(await screen.findByText(/: \$3\.20$/)).toBeInTheDocument();
 		expect(screen.getByText("$4.00")).toBeInTheDocument();
+	});
+
+	it("adds up only the days that the bars of the Day view show", () => {
+		renderApp(<SpendChart prices />);
+		expect(screen.getByText("$3.20")).toBeInTheDocument();
+		expect(screen.queryByText("$8.20")).toBeNull();
 	});
 });

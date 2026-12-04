@@ -156,15 +156,18 @@ export function TaskForm({
 		if (await run(() => act.saveSheet(slug, { ...sheet, features }))) onSaved(id);
 	};
 
-	const stepper = (label: string, value: string, set: (v: string) => void) => (
+	const stepper = (label: string, value: string, set: (v: string) => void, unit?: string) => (
 		<div className="flex flex-[1_1_150px] flex-col items-start gap-2">
 			<span className="text-13 font-semibold text-n-11">{label}</span>
-			<Stepper
-				label={label}
-				value={value}
-				onType={set}
-				onStep={(by) => set(String(Math.max(0, (Number(value) || 0) + by)))}
-			/>
+			<div className="flex items-center gap-2">
+				<Stepper
+					label={label}
+					value={value}
+					onType={set}
+					onStep={(by) => set(String(Math.max(0, (Number(value) || 0) + by)))}
+				/>
+				{unit ? <span className="text-n-11">{unit}</span> : null}
+			</div>
 		</div>
 	);
 	const nameField = (
@@ -194,9 +197,9 @@ export function TaskForm({
 						<div className="flex flex-wrap gap-4">
 							{mode === "days" ? (
 								<>
-									{stepper(a.best, low, setLow)}
-									{stepper(c.likely, effort, setEffort)}
-									{stepper(a.worst, high, setHigh)}
+									{stepper(a.best, low, setLow, e.dayUnit)}
+									{stepper(c.likely, effort, setEffort, e.dayUnit)}
+									{stepper(a.worst, high, setHigh, e.dayUnit)}
 								</>
 							) : (
 								stepper(e.percent, effort, setEffort)
@@ -254,7 +257,9 @@ export function TaskForm({
 									className="w-40"
 								/>
 							)}
-							<span className="font-semibold">{e.feature}</span>
+						</div>
+						<div className={FIELD}>
+							<span className={NAME}>{e.feature}</span>
 							<Select
 								label={e.feature}
 								value={feature}

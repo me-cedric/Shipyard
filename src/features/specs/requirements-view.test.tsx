@@ -12,7 +12,7 @@ describe("Specs / Test plans / Requirements", () => {
 		await renderSpecs(<TestPlans />);
 		const auth = await screen.findByRole("region", { name: "Requirements" });
 		const row = (title: string) => within(auth).getByText(title).closest("button") as HTMLElement;
-		await waitFor(() => expect(row("Keep a session")).toHaveTextContent("Tested"));
+		await waitFor(() => expect(row("Keep a session")).toHaveTextContent("Pass"));
 		expect(row("Login")).toHaveTextContent("Fail");
 		expect(row("Sign out")).toHaveTextContent("No test yet");
 	});

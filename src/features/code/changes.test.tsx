@@ -36,7 +36,7 @@ describe("Code / the files to commit", () => {
 		// util.ts has a staged and an unstaged change: its box is half checked.
 		expect(list().getByRole("checkbox", { name: "Select src/lib/util.ts" })).toBePartiallyChecked();
 		expect(list().getByRole("checkbox", { name: "Select src/app.ts" })).not.toBeChecked();
-		expect(list().getByText("Untracked")).toBeInTheDocument();
+		expect(list().getByText("New file")).toBeInTheDocument();
 		expect(screen.queryByRole("heading", { name: /^Staged/ })).toBeNull();
 	});
 

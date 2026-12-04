@@ -190,10 +190,23 @@ const LEVEL_LOOK: Record<Level, { icon: ReactNode; tone: string }> = {
 };
 
 /** One level or switch of a cell, as an icon with its name (colour is never the only sign). */
-function Mark({ label, icon, tone }: { label: string; icon: ReactNode; tone: string }) {
+function Mark({
+	label,
+	icon,
+	tone,
+	text,
+}: {
+	label: string;
+	icon: ReactNode;
+	tone: string;
+	text?: boolean;
+}) {
 	return (
-		<span role="img" aria-label={label} title={label} className={`inline-flex ${tone}`}>
-			{icon}
+		<span className={`inline-flex items-center gap-1 ${tone}`}>
+			<span role="img" aria-label={label} title={label} className="inline-flex">
+				{icon}
+			</span>
+			{text ? <span aria-hidden="true">{label}</span> : null}
 		</span>
 	);
 }
@@ -210,7 +223,7 @@ function LevelCell({ k, access }: { k: Area | "merge" | "approve"; access: Acces
 				tone={access[k] ? "text-success-text" : "text-n-10"}
 			/>
 		);
-	return <Mark label={r.level[access[k]]} {...LEVEL_LOOK[access[k]]} />;
+	return <Mark label={r.level[access[k]]} {...LEVEL_LOOK[access[k]]} text />;
 }
 
 /** A framed table that scrolls sideways when its columns are wider than the page; the keyboard reaches it. */
@@ -463,7 +476,6 @@ export function MemberLevels() {
 		// The last row of the table keeps clear of the round corner of the card.
 		<Card className="pt-2 pb-4">
 			<section>
-				<h2 className={HEAD}>{r.each}</h2>
 				<Frame label={r.each}>
 					<DataTable
 						label={r.members}

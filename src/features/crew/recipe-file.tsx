@@ -170,7 +170,7 @@ function Chain({
 	return (
 		<ol aria-label={t.factory.steps} className="flex flex-col">
 			{workflow.steps.map((s, i) => {
-				const name = stepLabel(s.id, t.factory.kinds.pr);
+				const name = stepLabel(s.id, t.factory.kinds);
 				return (
 					<li key={s.id} className="flex flex-col">
 						{i > 0 ? line : null}
@@ -382,19 +382,14 @@ export function RecipeFile({
 				{guard}
 				<PageSwitchContext.Provider value={bare}>
 					<PageHeader
-						title={stepLabel(open.id, t.factory.kinds.pr)}
+						title={stepLabel(open.id, t.factory.kinds)}
 						back={
 							<BackLink
-								label={t.crewPlace.views.recipes}
+								label={name}
 								render={(props) => <Link to="." {...to({ step: undefined })} {...props} />}
 							/>
 						}
-						action={
-							<>
-								<Badge>{format(p.stepOf, { n: index + 1, recipe: name })}</Badge>
-								{actions}
-							</>
-						}
+						action={actions}
 					/>
 				</PageSwitchContext.Provider>
 				<div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-4 pb-4">

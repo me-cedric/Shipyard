@@ -508,6 +508,13 @@ describe("Code / Now, the pull requests", () => {
 		code.branch = "feat/demo/login";
 		code.remoteBranches.push("origin/feat/demo/login");
 		mockState().code = code;
+		mockState().deliveryActions.origin = {
+			name: "origin",
+			url: "https://github.com/acme/demo.git",
+			webUrl: "https://github.com/acme/demo",
+			slug: "acme/demo",
+			connection: null,
+		};
 		const router = mountApp("/code/pull-requests/new");
 		expect(
 			await screen.findByRole("heading", { level: 1, name: "New pull request" }),

@@ -112,7 +112,7 @@ export function RunHistory({
 		gridTemplateColumns: [
 			"minmax(12rem, 1fr)",
 			"7.5rem",
-			"10rem",
+			"12rem",
 			"5rem",
 			...extra.map((c) => WIDTH[c]),
 			"8rem",

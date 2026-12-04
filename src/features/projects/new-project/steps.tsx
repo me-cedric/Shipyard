@@ -110,7 +110,7 @@ export function ProjectStep(p: {
 			<SettingsRow id="wide-stack" label={t.creator.stack}>
 				{p.options.stacks.map((s) => (
 					<Chip key={s.id} selected={p.stack === s.id} onClick={() => p.setStack(s.id)}>
-						{label(s.id)}
+						{s.id === "other" ? t.creator.somethingElse : label(s.id)}
 					</Chip>
 				))}
 			</SettingsRow>

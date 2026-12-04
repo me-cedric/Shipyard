@@ -209,7 +209,7 @@ describe("Plan / Timeline and People", () => {
 			new Set(plan.load.members.flatMap((m) => m.days.map((d) => d.day.slice(0, 7)))).size,
 		);
 		// The ways to the days off and to the hours of a person.
-		expect(screen.getByRole("link", { name: "Days off and holidays" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Dates and days off" })).toHaveAttribute(
 			"href",
 			expect.stringContaining("/plan/timeline?page=dates"),
 		);

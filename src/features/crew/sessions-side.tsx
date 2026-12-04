@@ -9,7 +9,7 @@ import { Avatar } from "@/ui/atoms/avatar";
 import { Badge } from "@/ui/atoms/badge";
 import { runnerName } from "@/ui/atoms/brand-icon";
 import { Button } from "@/ui/atoms/button";
-import { ChevronRightIcon, StopIcon } from "@/ui/icons";
+import { ChevronRightIcon } from "@/ui/icons";
 import { Card } from "@/ui/molecules/card";
 import { ConfirmButton } from "@/ui/molecules/confirm-button";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
@@ -47,7 +47,7 @@ export function MachineRows() {
 							{[runnerName(s.runner), modelName(s.model)].filter(Boolean).join(", ")}
 						</span>
 					</span>
-					<Badge variant={s.state === "working" ? "accent" : "neutral"}>
+					<Badge variant={SHAPE[known(s.state) ? s.state : "unknown"]}>
 						{m.state[s.state === "working" || s.state === "idle" ? s.state : "done"]}
 					</Badge>
 					{s.pid !== null && resumeLine(s.runner, s.session) ? (
@@ -66,7 +66,7 @@ export function MachineRows() {
 							confirm={format(m.confirmStop, { name: s.title || s.project })}
 							onConfirm={() => void run(() => writes.stop(s.pid as number))}
 						>
-							<StopIcon size={14} />
+							{t.factory.sessionsPage.stop}
 						</ConfirmButton>
 					)}
 				</Row>

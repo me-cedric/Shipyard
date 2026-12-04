@@ -129,7 +129,7 @@ export const settingsEs: typeof settingsEn = {
 	ledger: {
 		title: "Hallazgos en el tiempo",
 		added: "+{count} nuevos",
-		resolved: "-{count} corregidos",
+		resolved: "{count} corregidos",
 	},
 	/** The word of each product for the secret of a connection, and the link to make one. */
 	setup: {

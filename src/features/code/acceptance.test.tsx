@@ -28,10 +28,10 @@ describe("Flow / Health at its address, for a role with no code right (spec:app-
 			},
 		};
 		const router = mountApp("/flow/health");
-		const lint = await screen.findByRole("group", { name: "Lint" });
+		const lint = await screen.findByRole("group", { name: "Code style" });
 		// The shell did not send the tester away from the page.
 		expect(router.state.location.pathname).toBe("/flow/health");
-		const run = within(lint).getByRole("button", { name: "Run Lint" });
+		const run = within(lint).getByRole("button", { name: "Run Code style" });
 		expect(run).toBeDisabled();
 		expect(run).toHaveAccessibleDescription("Your role, Tester, cannot start agents.");
 		await waitFor(() => expect(router.state.status).toBe("idle"));

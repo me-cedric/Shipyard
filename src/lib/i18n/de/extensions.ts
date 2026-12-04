@@ -141,7 +141,7 @@ export const extensionsDe: typeof extensionsEn = {
 		cloneName: "{name} klonen",
 		select: "{name} auswählen",
 		held: "{held} von {total}",
-		deploy: "In {count} bereitstellen",
+		deploy: "An {count} senden",
 		proposed: "Vorgeschlagen",
 		branch: "Branch {branch}",
 		commit: "Commit {commit}",

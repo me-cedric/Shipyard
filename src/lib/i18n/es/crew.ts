@@ -18,7 +18,7 @@ export const crewEs: typeof crewEn = {
 	touches: "Lee y cambia",
 	files: "Archivos",
 	specs: "Especificaciones",
-	overBy: "{days} días de más",
+	overBy: "{days} días de trabajo de más",
 	hasRoom: "Tiene margen",
 	countAtWork: "{count} trabajando",
 	more: "{title}, y {count} más",

@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { commands, unwrap } from "@/lib/ipc";
 import { DEMO_FOLDER, mockState } from "@/lib/ipc/mock";
+import { openHappened } from "@/test/happened";
 import { mountApp } from "@/test/mount";
 
 async function renderRuns() {
@@ -17,28 +18,6 @@ const find = async (key: string) => {
 	const r = (await unwrap(commands.runsList())).find((x) => x.key === key);
 	if (!r) throw new Error(key);
 	return r;
-};
-
-const openHappened = async (user: ReturnType<typeof userEvent.setup>, shown: () => boolean) => {
-	// "What happened" is in the More menu of the page, next to the title.
-	const title = await waitFor(() => {
-		const h = document.querySelector("[data-run-title]");
-		if (!h) throw new Error("no page title");
-		return h;
-	});
-	const row = title.parentElement as HTMLElement;
-	// The menu takes no click for a moment after it opens: a click then closes it and selects
-	// nothing. Open it when it is closed, and click the item again until the card shows its lines.
-	await waitFor(
-		async () => {
-			if (shown()) return;
-			if (!screen.queryByRole("menuitem", { name: "What happened" }))
-				await user.click(within(row).getByRole("button", { name: "More" }));
-			await user.click(screen.getByRole("menuitem", { name: "What happened" }));
-			if (!shown()) throw new Error("What happened took no click");
-		},
-		{ timeout: 4000 },
-	);
 };
 
 describe("Factory / Runs", () => {

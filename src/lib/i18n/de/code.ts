@@ -117,7 +117,7 @@ export const forgeDe: typeof forgeEn = {
 		exportSbom: "Software-Stückliste exportieren",
 		sbomDone: "{count} Komponenten in {path}",
 		named: {
-			lint: "Lint",
+			lint: "Codestil",
 			typecheck: "Typprüfung",
 			test: "Tests",
 			check: "Prüfung",

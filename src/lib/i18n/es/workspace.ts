@@ -39,7 +39,7 @@ export const workspaceEs: typeof workspaceEn = {
 		},
 	},
 	gate: {
-		stale: "{from} cambió y {to} no",
+		stale: "{from} cambió. {to} no.",
 		cannotPush: "La cuenta no puede hacer push a {remote}",
 		onDefault: "Trabajas en {branch}, la rama compartida. Crea primero una rama nueva.",
 	},
@@ -94,7 +94,7 @@ export const workspaceEs: typeof workspaceEn = {
 		empty: "Sin proyecto",
 		needYou: "{count} te esperan",
 		agents: "{count} agentes trabajando",
-		openNow: "Abierto",
+		openNow: "En uso",
 		before: "Abiertos antes",
 		drop: "Suelta una carpeta aquí",
 		needsOne: "1 te espera",

@@ -103,7 +103,7 @@ export const specsEs: typeof specsEn = {
 	},
 	lastRun: "Última ejecución {date}",
 	errors: "Errores de sintaxis",
-	broken: "Citas rotas",
+	broken: "Enlaces rotos",
 	page: {
 		copyRef: "Copiar la referencia",
 		copyFile: "Copiar el nombre del archivo",
@@ -134,7 +134,6 @@ export const specsEs: typeof specsEn = {
 		notChecked: "Sin comprobar",
 		noBroken: "Ningún enlace roto",
 		broken: "Enlaces rotos: {count}",
-		tested: "Probado",
 		noTest: "Aún sin prueba",
 		state: {
 			open: "Abierta",

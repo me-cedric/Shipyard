@@ -50,7 +50,6 @@ export const planDe: typeof planEn = {
 		proposes: "Der Planer schlägt vor",
 		applyAll: "Alle anwenden",
 		applyBoth: "Beide anwenden",
-		daysOff: "Freie Tage und Feiertage",
 		hoursEach: "Stunden für jede Person",
 		loadOf: "{period}: {load}",
 	},

@@ -178,6 +178,7 @@ export function CrewSessions() {
 									<span className="truncate font-semibold">{name(r)}</span>
 									<span className="truncate text-n-11">
 										{[
+											nameOf(r.session.step, t.factory.agentNames),
 											detail(r),
 											r.session.started
 												? day(new Date(r.session.started * 1000).toISOString().slice(0, 10))

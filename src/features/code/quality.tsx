@@ -267,7 +267,11 @@ function QualityView() {
 							{format(i.runAllConfirm, { count: runnable.length })}
 						</RightButton>
 					) : (
-						<RightButton right="runs.start" variant="primary" onClick={() => setAllAsk(true)}>
+						<RightButton
+							right="runs.start"
+							variant={toFix > 0 ? undefined : "primary"}
+							onClick={() => setAllAsk(true)}
+						>
 							{i.runAll}
 						</RightButton>
 					)}

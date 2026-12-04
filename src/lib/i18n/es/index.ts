@@ -111,7 +111,6 @@ export const es: Messages = {
 		linked: "Vinculado con",
 		copyRef: "Copiar la referencia",
 		state: {
-			resolved: "Este elemento está en el proyecto.",
 			unresolved: "El proyecto aún no tiene un elemento con este nombre.",
 			broken: "Este enlace apunta a un elemento que ya no existe.",
 		},
@@ -585,7 +584,7 @@ export const es: Messages = {
 			deleted: "Eliminado",
 			renamed: "Renombrado",
 			typechange: "Tipo cambiado",
-			untracked: "Sin seguimiento",
+			untracked: "Archivo nuevo",
 			conflicted: "En conflicto",
 		},
 		binary: "Archivo binario",

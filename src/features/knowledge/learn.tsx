@@ -59,6 +59,13 @@ function useDone(project: string) {
  * step that the person opened counts as done (REQ-020, REQ-021). Beside them: the learning paths of
  * the team and the feeds of the project.
  */
+/** A model step is named after its file: show it as a title ("system" becomes "System"). */
+export function stepTitle(s: { kind: string; title: string }) {
+	if (s.kind !== "model") return s.title;
+	const t = s.title.replace(/[-_]+/g, " ");
+	return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export function Learn() {
 	const { t } = useI18n();
 	const k = t.knowledge.learn;
@@ -153,7 +160,7 @@ export function Learn() {
 													now ? "font-semibold" : "font-medium",
 												)}
 											>
-												{s.title}
+												{stepTitle(s)}
 											</button>
 											<Badge>{kinds[s.kind] ?? s.kind}</Badge>
 											{second.has(s.ref) ? (

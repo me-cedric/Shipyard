@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
+import { useBudgetStatus } from "@/features/shell/budget-notice";
 import { format, type Messages, useI18n } from "@/lib/i18n";
 import { commands, type EventSource, unwrap } from "@/lib/ipc";
 import { logError } from "@/lib/log";
@@ -24,11 +25,11 @@ const CARD_TITLE = "px-6 pt-3.5 pb-1.5 text-13 font-semibold text-n-11";
 const EARLIER = 5;
 
 /** The five switches of picture 062, each with the sources that it turns on or off. Setup / Me holds the switch of each source. */
-const SWITCHES: { id: keyof Messages["home"]["tellOn"]; sources: EventSource[] }[] = [
+const SWITCHES: { id: keyof Messages["home"]["tellOn"] | "budget"; sources: EventSource[] }[] = [
 	{ id: "needsMe", sources: ["question", "approval"] },
 	{ id: "finishes", sources: ["run-ended"] },
 	{ id: "review", sources: ["review-draft"] },
-	{ id: "budget", sources: ["run"] },
+	{ id: "budget", sources: ["budget"] },
 	{ id: "sync", sources: ["sync-failure"] },
 ];
 
@@ -125,6 +126,10 @@ function NewsRow({ row, time, unread }: { row: Notice; time: string; unread: boo
 /** The switches of the notifications (picture 062): off adds the source to `notifyOff`, as in Setup / Me. */
 function TellMe() {
 	const { t } = useI18n();
+	// The words of the budget switch are the ones of Setup / Me.
+	const percent = useBudgetStatus().data?.warnPercent ?? 80;
+	const text = (id: (typeof SWITCHES)[number]["id"]) =>
+		id === "budget" ? format(t.shellFn.notify.budget, { percent }) : t.home.tellOn[id];
 	const [off, setOff] = useState<EventSource[]>([]);
 	useEffect(() => {
 		unwrap(commands.prefsGet())
@@ -157,10 +162,10 @@ function TellMe() {
 			{SWITCHES.map(({ id, sources }) => (
 				<Row key={id}>
 					<span aria-hidden="true" className="mr-auto font-semibold">
-						{t.home.tellOn[id]}
+						{text(id)}
 					</span>
 					<Switch
-						label={t.home.tellOn[id]}
+						label={text(id)}
 						iconOnly
 						checked={!sources.some((x) => off.includes(x))}
 						onCheckedChange={(on) => toggle(sources, on)}

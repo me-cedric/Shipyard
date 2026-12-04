@@ -67,8 +67,9 @@ export const idOf = (name: string) =>
 		.replace(/[^a-z0-9]+/g, "-")
 		.replace(/^-|-$/g, "");
 
-/** The name of a step in words. `pr` is the word for the step with the id `pr`: "Pull request", not "Pr". */
-export const stepLabel = (id: string, pr: string) => (id === "pr" ? pr : nameOf(id));
+/** The name of a step in words. `pr` and `grill` have their own words: "Pull request", not "Pr". */
+export const stepLabel = (id: string, k: { pr: string; grill: string }) =>
+	id === "pr" || id === "grill" ? k[id] : nameOf(id);
 
 /** The step at `i` with `p`. A new id follows into the needs of the other steps. */
 export function patchStep(wf: Workflow, i: number, p: Partial<Step>): Workflow {
