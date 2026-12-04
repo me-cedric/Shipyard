@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## [0.3.0]
+## [0.3.1]
 - Une revue des 131 écrans a corrigé 56 défauts. Équipe : une ligne de session dit Arrêter en toutes lettres, En attente a une seule couleur, une session terminée nomme son agent, le tableau des droits affiche le mot de chaque niveau, la limite Chaque mois reste sur une ligne, et le total du graphique des dépenses est le total de ses sept jours.
 - Les mots sont plus simples : Nouveau fichier pour un fichier que Git ne connaît pas, Style du code pour le contrôle lint, Limite de chaque fonctionnalité et Limites atteintes dans Dépenses, jours de travail en trop sur la carte d'une personne, En cours sur la carte d'un projet, Poser des questions pour la première étape d'une recette, Code inutilisé sur la carte du code, Constats dans la santé de cet ordinateur.
 - Code et Flux : Ouvrir la pull request est désactivé, avec la raison, pour un projet sans hébergeur de code ; la carte Commit affiche le libellé du type de changement ; Tout lancer n'est plus un second bouton principal à côté d'une correction ; la carte Personnes d'une fonctionnalité liste seulement des personnes ; l'historique des exécutions a une colonne Résultat.
@@ -12,6 +12,8 @@
 - L'onglet Changements d'une exécution montre le journal de chaque constat : la première ligne est le titre, et les huit lignes suivantes s'affichent dessous avec le nombre de lignes restantes.
 - La Discussion d'une exécution bloquée ou en pause ne montre plus un agent qui écrit ; les événements d'une exécution disent Shipyard s’est rouvert : l’exécution continue quand l'application redémarre pendant une exécution.
 - L'onglet Contrôles d'une fonctionnalité montre la ligne d'un contrôle en échec qui nomme le problème, et non la première ligne de sa sortie.
+
+## [0.3.0]
 - Le sélecteur de section d'une page reste au bord droit de la ligne du titre : ses onglets ne bougent plus quand les actions d'une page changent. Les cinq étapes de Flux tiennent dans la fenêtre par défaut.
 - Équipe / Sessions ne dit plus Aucune session au-dessus d'une liste de sessions de cet ordinateur, et une session n'affiche plus un texte de remplacement comme modèle. Les actions d'une étape de Configuration / Démarrer sont sous ses choix.
 - Code / Historique : le message d'un commit garde sa place à côté d'un long nom de branche, et le texte d'un commit se lit en paragraphes, sans lignes courtes coupées.

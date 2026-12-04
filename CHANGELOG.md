@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0]
+## [0.3.1]
 - A review of all 131 screens fixed 56 defects. Crew: a session row says Stop in a word, Waiting has one colour, an ended session names its agent, the rights table shows the word of each level, the Each month limit stays on one row, and the total of the spend chart is the total of its seven days.
 - Words are plainer: New file for a file that Git does not know, Code style for the lint check, Limit of each feature and Limits reached on Spend, days too much work on a person card, In use on a project card, Ask questions for the first step of a recipe, Unused code on the map of the code, Findings on the health of this computer.
 - Code and Flow: Open the pull request is off, with the reason, for a project with no code host; the Commit card shows the label of the kind of change; Run all is no longer a second primary button beside a fix; the People card of a feature lists people only; the history of the runs has a Result column.
@@ -12,6 +12,8 @@
 - The Changes tab of a run shows the log of each finding: the first line is the title, and the next eight lines show under it with the count of the lines that are left.
 - The Chat of a blocked or paused run no longer shows an agent that types; the events of a run say Shipyard opened again: the run goes on when the app starts again during a run.
 - The Checks tab of a feature shows the line of a failed check that names the problem, not the first line of its output.
+
+## [0.3.0]
 - The section switch of a page stays at the right edge of the title row: its tabs no longer move when the actions of a page change. The five stages of Flow fit the default window.
 - Crew / Sessions no longer says No sessions above a list of sessions of this computer, and a session shows no placeholder as its model. The actions of a step of Setup / Start sit under its choices.
 - Code / History: the message of a commit keeps its room beside a long branch name, and the text of a commit reads as paragraphs, with no short broken lines.
