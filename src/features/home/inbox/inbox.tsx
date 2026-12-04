@@ -9,6 +9,7 @@ import {
 	type NeedsYouItem,
 	type QuestionItem,
 	type ReviewItem,
+	type RunItem,
 	useInboxActions,
 } from "@/lib/home";
 import { format, useI18n } from "@/lib/i18n";
@@ -42,6 +43,8 @@ export function NeedsRow({ item: x, onLater }: { item: NeedsYouItem; onLater?: (
 			return <ReviewRow review={x.item} />;
 		case "message":
 			return <MessageRow message={x.item} />;
+		case "stop":
+			return <StopRow run={x.item} />;
 	}
 }
 
@@ -414,6 +417,26 @@ export function ReviewRow({ review: r }: { review: ReviewItem }) {
 					}}
 				>
 					{t.home.reviewOpen}
+				</Button>
+			</div>
+		</Card>
+	);
+}
+
+/** A run that stopped and waits for the person: the cause, and the way to its page, which holds the actions. */
+export function StopRow({ run }: { run: RunItem }) {
+	const { t } = useI18n();
+	const { openRef } = useShell();
+	return (
+		<Card>
+			<div className="flex flex-wrap items-center gap-2 px-3 py-2">
+				<RunLink run={run.id} ticket={run.key} />
+				{/* A run with no cause, such as a run at its limit, says its state in plain words. */}
+				<span className="flex-1 text-ui font-medium">
+					{run.reason ?? t.flow.look.page.event.states[run.state] ?? run.title}
+				</span>
+				<Button className="min-h-control" onClick={() => openRef(`run:${run.id}`)}>
+					{t.home.stopOpen}
 				</Button>
 			</div>
 		</Card>

@@ -149,6 +149,10 @@ export function useInbox() {
 		questions: questions.data ?? [],
 		approvals: approvals.data ?? [],
 		plans: latestPerTicket(runs.data ?? []).filter((r) => r.state === "PlanReview"),
+		// A run that stopped for the person (`spec:factory#REQ-053`): it waits until it goes on.
+		stops: latestPerTicket(runs.data ?? []).filter(
+			(r) => r.state === "Blocked" || r.state === "Paused",
+		),
 		messages: messages.data ?? [],
 		reviews: reviews.data ?? [],
 	};
@@ -175,6 +179,7 @@ export type NeedsYouItem = {
 	/** `items`: every effect that waits for the run, as one question (`spec:app-redesign#REQ-013`). */
 	| { kind: "approval"; item: ApprovalItem; items: ApprovalItem[] }
 	| { kind: "plan"; item: RunItem }
+	| { kind: "stop"; item: RunItem }
 	| { kind: "review"; item: ReviewItem }
 	| { kind: "message"; item: MessageItem }
 );
@@ -220,7 +225,7 @@ export function useNeedsYou(everyone = false) {
 			?.steps.find((s) => s.state !== "pending" && s.state !== "done");
 		return step ? nameOf(step.id.split(".")[0] ?? "", t.factory.agentNames) : "";
 	};
-	const items: NeedsYouItem[] = [
+	const asked: NeedsYouItem[] = [
 		...inbox.questions
 			// An answered spec question stays: its fold into the spec is still open.
 			.filter(
@@ -292,6 +297,29 @@ export function useNeedsYou(everyone = false) {
 				item,
 			}),
 		),
+	];
+	// A stopped run stays in the list until it goes on, unless a question, an approval or a message
+	// that is not read of that run asks already.
+	const items: NeedsYouItem[] = [
+		...asked,
+		...inbox.stops
+			.filter(
+				(r) =>
+					!asked.some((x) => x.ref === `run:${r.id}` && !(x.kind === "message" && x.item.read)),
+			)
+			.map(
+				(item): NeedsYouItem => ({
+					id: `stop:${item.id}`,
+					kind: "stop",
+					who: "agent",
+					by: named(item.id),
+					key: item.key,
+					title: item.title,
+					text: item.reason ?? item.title,
+					ref: `run:${item.id}`,
+					item,
+				}),
+			),
 	];
 	// The time reminder is its own card: it is not in `items`.
 	return { items, loading: raw.loading, timesheet: raw.timesheet };

@@ -25,18 +25,35 @@ describe("useNeedsYou (spec:app-redesign#REQ-007, REQ-008)", () => {
 		await unwrap(commands.projectsOpen("/mock/alpha", false));
 	});
 
-	it("lists questions, approvals, plan reviews, agent reviews, then messages, each with a stable id", async () => {
+	it("lists questions, approvals, plan reviews, agent reviews, messages, then stopped runs, each with a stable id", async () => {
 		await unwrap(commands.prReviewStart(141, true));
 		renderApp(<Probe />);
 		const list = await ids();
 		const kinds = list.map((x) => x[0]);
-		const order = ["question", "approval", "plan", "review", "message"];
+		const order = ["question", "approval", "plan", "review", "message", "stop"];
 		expect(kinds).toEqual(
 			[...kinds].sort((a, b) => order.indexOf(a ?? "") - order.indexOf(b ?? "")),
 		);
 		expect(new Set(kinds)).toEqual(new Set(order));
 		expect(new Set(list.map((x) => x.slice(0, -1).join(":"))).size).toBe(list.length);
 		expect(list.every((x) => x.at(-1) === "agent")).toBe(true);
+	});
+
+	it("keeps a blocked run in the list until it goes on, once (spec:factory#REQ-053)", async () => {
+		const blocked = (await unwrap(commands.runsList())).find((r) => r.key === "ACME-9");
+		if (!blocked) throw new Error("no blocked run");
+		expect(blocked.state).toBe("Blocked");
+		const stop = (list: (string | undefined)[][]) =>
+			list.filter((x) => x[0] === "stop" && x[2] === blocked.id);
+		// The message of the agent asks already: the run shows once, as that message.
+		const first = renderApp(<Probe />);
+		expect(stop(await ids())).toHaveLength(0);
+		first.unmount();
+		// The person read the message: the run still waits, so it stays in the list.
+		const mine = (await unwrap(commands.messagesList())).filter((m) => m.run === blocked.id);
+		for (const m of mine) if (!m.read) await unwrap(commands.messageReadMark(m.run, m.n));
+		renderApp(<Probe />);
+		expect(stop(await ids())).toHaveLength(1);
 	});
 
 	it("gives one item for the approvals of one run (spec:app-redesign#REQ-013)", async () => {

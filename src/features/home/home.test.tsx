@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { latestPerTicket } from "@/lib/home";
 import { commands, unwrap } from "@/lib/ipc";
 import { mockState } from "@/lib/ipc/mock";
 import { mountApp } from "@/test/mount";
@@ -29,18 +30,30 @@ const run = async (key: string) => {
 describe("Home / Today, Needs you", () => {
 	it("counts what waits in the title, in one list, and shows who asks, the feature and the question on the card", async () => {
 		await renderNeedsYou();
-		const [questions, approvals, plans, messages] = await Promise.all([
+		const [questions, approvals, runs, messages] = await Promise.all([
 			unwrap(commands.questionsList()),
 			unwrap(commands.approvalsList()),
-			unwrap(commands.runsList()).then((r) => r.filter((x) => x.state === "PlanReview")),
+			unwrap(commands.runsList()),
 			unwrap(commands.messagesList()),
 		]);
+		const plans = runs.filter((x) => x.state === "PlanReview");
+		// A run that stopped for the person counts once: not when a question, an approval or a message
+		// that is not read of that run is in the list already.
+		const asks = new Set([
+			...questions.filter((q) => q.question.state === "open" || q.question.spec).map((q) => q.run),
+			...approvals.map((a) => a.run),
+			...messages.filter((m) => !m.read).map((m) => m.run),
+		]);
+		const stops = latestPerTicket(runs).filter(
+			(x) => (x.state === "Blocked" || x.state === "Paused") && !asks.has(x.id),
+		);
 		// The approvals of one run are one question: each run counts once.
 		const total =
 			questions.filter((q) => q.question.state === "open" || q.question.spec).length +
 			new Set(approvals.map((a) => a.run)).size +
 			plans.length +
-			messages.length;
+			messages.length +
+			stops.length;
 		expect(
 			await screen.findByRole("heading", { level: 1, name: `${total} things need you` }),
 		).toBeInTheDocument();
@@ -138,6 +151,21 @@ describe("Home / Today, Needs you", () => {
 				before - 1,
 			),
 		);
+	});
+
+	it("keeps a blocked run on Today after its message is read, and opens the run (spec:factory#REQ-053)", async () => {
+		const user = userEvent.setup();
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		const blocked = await run("ACME-9");
+		for (const m of await unwrap(commands.messagesList()))
+			if (m.run === blocked.id && !m.read) await unwrap(commands.messageReadMark(m.run, m.n));
+		const router = await renderNeedsYou();
+		await pick(user, new RegExp(`Get the run going again ${blocked.title}`));
+		const on = await card();
+		expect(on.getByText("The French catalog is locked by another branch.")).toBeInTheDocument();
+		await user.click(on.getByRole("button", { name: "Open the run" }));
+		await waitFor(() => expect(router.state.location.href).toContain(blocked.id));
+		await waitFor(() => expect(router.state.status).toBe("idle"));
 	});
 
 	it("previews the fold of an answered spec question and folds on a click", async () => {

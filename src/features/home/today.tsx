@@ -42,6 +42,8 @@ function actionOf(t: Messages, x: NeedsYouItem) {
 			return h.act.plan;
 		case "review":
 			return h.act.review;
+		case "stop":
+			return h.act.stop;
 		default:
 			return x.text;
 	}
