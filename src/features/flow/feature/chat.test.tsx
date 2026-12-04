@@ -110,6 +110,26 @@ describe("Chat (REQ-023)", () => {
 		await idle(router);
 	});
 
+	it.each([
+		["Working", true],
+		["Blocked", false],
+	] as const)("a run in %s shows the typing line: %s", async (state, shown) => {
+		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
+		const run = (await unwrap(commands.runsList())).find((r) => r.key === "ACME-2");
+		if (!run) throw new Error("the demo has a run for ACME-2");
+		vi.spyOn(commands, "featuresList").mockResolvedValue({
+			status: "ok",
+			data: [feature({ title: "Add the health dot", ticket: "wi:ACME-2", run: `run:${run.id}` })],
+		});
+		vi.spyOn(commands, "runsList").mockResolvedValue({ status: "ok", data: [{ ...run, state }] });
+		const router = mountApp("/flow/feature/wi%3AACME-2?section=chat");
+		const panel = await screen.findByRole("tabpanel", { name: "Chat" });
+		await within(panel).findByRole("textbox", { name: /^Message to/ });
+		// A blocked run waits for the person: the typing line would say that the agent works.
+		await waitFor(() => expect(panel.querySelector('p[aria-live="polite"]') !== null).toBe(shown));
+		await idle(router);
+	});
+
 	it("is not blank for a ticket with no agent: the empty state with Start an agent", async () => {
 		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
 		vi.spyOn(commands, "featuresList").mockResolvedValue({

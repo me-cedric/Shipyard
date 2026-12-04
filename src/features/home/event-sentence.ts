@@ -69,6 +69,8 @@ export function eventSentence(said: Said, states: Record<string, string>, e: Eve
 			return format(said.usage, { cost: `$${p.cost_usd.toFixed(2)}` });
 		if (str(p.error)) return format(said.error, { text: str(p.error) });
 	} else if (e.kind === "note") {
+		// The engine writes this note in English when the app opens again with a run that is not ended.
+		if (str(p.restart)) return said.restart;
 		const text = textOf(p);
 		if (text) return text;
 	} else if (e.kind === "question") {

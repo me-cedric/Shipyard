@@ -203,6 +203,23 @@ describe("Flow / New feature", () => {
 		await waitFor(() => expect(router.state.status).toBe("idle"));
 	});
 
+	it("a feature that has its change keeps its title and goes on with that change", async () => {
+		const user = userEvent.setup();
+		const make = vi.spyOn(commands, "specsChangeCreate");
+		const delegate = vi.spyOn(commands, "specsChangeDelegate");
+		const router = await open(undefined, "/flow/new?change=add-relay&title=Relay%20pipe");
+		expect(screen.getByRole("textbox", { name: "Title" })).toHaveValue("Relay pipe");
+		await create(user);
+		await waitFor(() => expect(delegate).toHaveBeenCalledTimes(1));
+		expect(make).not.toHaveBeenCalled();
+		await waitFor(() =>
+			expect(decodeURIComponent(router.state.location.pathname)).toBe(
+				"/flow/feature/change:add-relay",
+			),
+		);
+		await waitFor(() => expect(router.state.status).toBe("idle"));
+	});
+
 	it("a retry adds a document only once: the change refuses a name that it has", async () => {
 		const user = userEvent.setup();
 		const add = vi.spyOn(commands, "specsChangeInputAdd");

@@ -1,6 +1,10 @@
 # Journal des modifications
 
 ## [0.3.0]
+- Lancer un agent sur une fonctionnalité sans ticket garde le titre et le changement de la fonctionnalité : la page de la nouvelle fonctionnalité s'ouvre avec le titre rempli, et Créer continue avec ce changement.
+- L'onglet Changements d'une exécution montre le journal de chaque constat : la première ligne est le titre, et les huit lignes suivantes s'affichent dessous avec le nombre de lignes restantes.
+- La Discussion d'une exécution bloquée ou en pause ne montre plus un agent qui écrit ; les événements d'une exécution disent Shipyard s’est rouvert : l’exécution continue quand l'application redémarre pendant une exécution.
+- L'onglet Contrôles d'une fonctionnalité montre la ligne d'un contrôle en échec qui nomme le problème, et non la première ligne de sa sortie.
 - Le sélecteur de section d'une page reste au bord droit de la ligne du titre : ses onglets ne bougent plus quand les actions d'une page changent. Les cinq étapes de Flux tiennent dans la fenêtre par défaut.
 - Équipe / Sessions ne dit plus Aucune session au-dessus d'une liste de sessions de cet ordinateur, et une session n'affiche plus un texte de remplacement comme modèle. Les actions d'une étape de Configuration / Démarrer sont sous ses choix.
 - Code / Historique : le message d'un commit garde sa place à côté d'un long nom de branche, et le texte d'un commit se lit en paragraphes, sans lignes courtes coupées.

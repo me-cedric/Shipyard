@@ -100,6 +100,7 @@ export const homeEs: typeof homeEn = {
 		alert: "Una alerta en {key}",
 		other: "{key} cambió",
 		toolNamed: "El agente usó {tool}",
+		restart: "Shipyard se abrió de nuevo: la ejecución continúa",
 		usage: "El agente gastó {cost}",
 		error: "El agente tuvo un error: {text}",
 		asked: "El agente preguntó: {text}",

@@ -71,9 +71,16 @@ export function NewFeature() {
 	const items = useWorkItems(NO_FILTER).data ?? [];
 	const all = useRuns().data;
 	const { failure, run: guard } = useGuard();
-	const search: { kind?: "idea"; spec?: string } = useSearch({ strict: false });
+	const search: { kind?: "idea"; spec?: string; change?: string; title?: string } = useSearch({
+		strict: false,
+	});
 	// Edit of a spec starts the text with what the person does; the page asks before it drops more.
-	const [start0] = useState(() => (search.spec ? format(n.changeSpec, { spec: search.spec }) : ""));
+	// A feature that has its change already starts with its title (Start an agent on its page).
+	const [start0] = useState(() =>
+		search.spec
+			? format(n.changeSpec, { spec: search.spec })
+			: ((search.change && search.title) ?? ""),
+	);
 	const [title, setTitle] = useState(start0);
 	const [kind, setKind] = useState<Kind>(search.kind ?? "feature");
 	const [way, setWay] = useState<Way>("agent");
@@ -83,7 +90,10 @@ export function NewFeature() {
 	const [refused, setRefused] = useState<string | null>(null);
 	const [limit, setLimit] = useState("");
 	// The change that a failed try made: a retry with the same title goes on with it.
-	const made = useRef<{ title: string; id: string; docs: Set<string> } | null>(null);
+	// The change of the feature that sent the person here is such a change from the start.
+	const made = useRef<{ title: string; id: string; docs: Set<string> } | null>(
+		search.change ? { title: start0.trim(), id: search.change, docs: new Set() } : null,
+	);
 	const [to, setTo] = useState<ReturnType<typeof featureOfRef>>();
 	// The page opens after the guard is off: it would ask about the text that it just saved.
 	useEffect(() => {
@@ -136,7 +146,7 @@ export function NewFeature() {
 		const usd = limit.trim() === "" ? null : Number(limit);
 		if (usd !== null && !(Number.isFinite(usd) && usd > 0)) throw new Error(r.limitError);
 		const name = title.trim();
-		if (made.current?.title !== name)
+		if (!made.current || (!search.change && made.current.title !== name))
 			made.current = { title: name, id: (await specs.createChange(name)).id, docs: new Set() };
 		const id = made.current.id;
 		// A retry skips the documents that the change already has: it refuses a name twice.
@@ -278,7 +288,11 @@ export function NewFeature() {
 				<Button
 					variant="primary"
 					className="ml-auto min-w-40 disabled:opacity-100"
-					disabled={title.trim() === "" || title.trim() === start0.trim() || off !== undefined}
+					disabled={
+						title.trim() === "" ||
+						(title.trim() === start0.trim() && !search.change) ||
+						off !== undefined
+					}
 					reason={off?.reason}
 					onClick={() => void guard(create)}
 				>

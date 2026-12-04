@@ -188,9 +188,13 @@ const textSearch =
 			keys.filter((k) => s[k] != null && s[k] !== "").map((k) => [k, String(s[k])]),
 		) as { [P in K]?: string };
 
-const kindSearch = (s: Record<string, unknown>): { kind?: "idea"; spec?: string } => ({
+const kindSearch = (
+	s: Record<string, unknown>,
+): { kind?: "idea"; spec?: string; change?: string; title?: string } => ({
 	...(s.kind === "idea" ? { kind: "idea" as const } : {}),
 	...(typeof s.spec === "string" && s.spec ? { spec: s.spec } : {}),
+	...(typeof s.change === "string" && s.change ? { change: s.change } : {}),
+	...(typeof s.title === "string" && s.title ? { title: s.title } : {}),
 });
 
 const pullsSearch = (s: Record<string, unknown>): { q?: string; filter?: "needs" } => ({

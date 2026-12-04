@@ -4,6 +4,7 @@ import { commands, unwrap } from "@/lib/ipc";
 import type { FlowFeature_Serialize } from "@/lib/ipc/bindings";
 import { DEMO_FOLDER, mockState } from "@/lib/ipc/mock";
 import { mountApp } from "@/test/mount";
+import { problemLine } from "./checks";
 
 // Checks of `spec:app-redesign#REQ-023` (picture 022).
 const feature = (f: Partial<FlowFeature_Serialize> & { title: string }): FlowFeature_Serialize => ({
@@ -158,5 +159,15 @@ describe("Checks (REQ-023)", () => {
 		);
 		await waitFor(() => expect(router.state.location.pathname).toBe("/flow/health"));
 		await idle(router);
+	});
+});
+
+describe("problemLine", () => {
+	it("picks the line that names the problem, else the first line", () => {
+		const tail =
+			"30 │ + ····line:·141\n\n  × Formatter would have printed the following content:\n";
+		expect(problemLine(tail)).toBe("× Formatter would have printed the following content:");
+		expect(problemLine("\n  3 files to check\n  done")).toBe("3 files to check");
+		expect(problemLine("")).toBe("");
 	});
 });

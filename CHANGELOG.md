@@ -1,6 +1,10 @@
 # Changelog
 
 ## [0.3.0]
+- Start an agent on a feature that has no ticket keeps the title and the change of the feature: the new feature page opens with the title filled in, and Create goes on with that change.
+- The Changes tab of a run shows the log of each finding: the first line is the title, and the next eight lines show under it with the count of the lines that are left.
+- The Chat of a blocked or paused run no longer shows an agent that types; the events of a run say Shipyard opened again: the run goes on when the app starts again during a run.
+- The Checks tab of a feature shows the line of a failed check that names the problem, not the first line of its output.
 - The section switch of a page stays at the right edge of the title row: its tabs no longer move when the actions of a page change. The five stages of Flow fit the default window.
 - Crew / Sessions no longer says No sessions above a list of sessions of this computer, and a session shows no placeholder as its model. The actions of a step of Setup / Start sit under its choices.
 - Code / History: the message of a commit keeps its room beside a long branch name, and the text of a commit reads as paragraphs, with no short broken lines.

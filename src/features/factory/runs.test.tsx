@@ -19,7 +19,7 @@ const find = async (key: string) => {
 	return r;
 };
 
-const openHappened = async (user: ReturnType<typeof userEvent.setup>) => {
+const openHappened = async (user: ReturnType<typeof userEvent.setup>, shown: () => boolean) => {
 	// "What happened" is in the More menu of the page, next to the title.
 	const title = await waitFor(() => {
 		const h = document.querySelector("[data-run-title]");
@@ -27,8 +27,18 @@ const openHappened = async (user: ReturnType<typeof userEvent.setup>) => {
 		return h;
 	});
 	const row = title.parentElement as HTMLElement;
-	await user.click(within(row).getByRole("button", { name: "More" }));
-	await user.click(await screen.findByRole("menuitem", { name: "What happened" }));
+	// The menu takes no click for a moment after it opens: a click then closes it and selects
+	// nothing. Open it when it is closed, and click the item again until the card shows its lines.
+	await waitFor(
+		async () => {
+			if (shown()) return;
+			if (!screen.queryByRole("menuitem", { name: "What happened" }))
+				await user.click(within(row).getByRole("button", { name: "More" }));
+			await user.click(screen.getByRole("menuitem", { name: "What happened" }));
+			if (!shown()) throw new Error("What happened took no click");
+		},
+		{ timeout: 4000 },
+	);
 };
 
 describe("Factory / Runs", () => {
@@ -340,7 +350,7 @@ describe("Factory / Runs", () => {
 		) as HTMLElement;
 		expect(banner).toHaveTextContent("The same failure came back twice in a row.");
 		// The last lines and what was tried are behind What happened.
-		await openHappened(user);
+		await openHappened(user, () => !!banner.textContent?.includes("Tried: 1 review rounds of 4"));
 		expect(banner).toHaveTextContent("Tried: 1 review rounds of 4");
 		expect(banner).not.toHaveTextContent("also unblocks");
 		const fold = banner.querySelector("details") as HTMLDetailsElement;

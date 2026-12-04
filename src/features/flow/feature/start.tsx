@@ -10,11 +10,15 @@ import { RightButton, useRights } from "@/lib/rights";
 import { useShell } from "@/lib/shell";
 import { useSpecsActions } from "@/lib/specs";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
+import { useFeatures } from "../feature";
 import type { Parts } from "./use-feature";
 
 export const keyOf = (ref?: string) => ref?.replace(/^wi:/, "");
 
-/** "Start an agent": a ticket starts a run of its own; a feature with no ticket goes to the new feature page. */
+/**
+ * "Start an agent": a ticket starts a run of its own; a feature with no ticket goes to the new
+ * feature page, which keeps the title and the change of the feature.
+ */
 export function StartAgent({ parts }: { parts: Parts }) {
 	const { t } = useI18n();
 	const navigate = useNavigate();
@@ -24,6 +28,7 @@ export function StartAgent({ parts }: { parts: Parts }) {
 	const key = keyOf(parts.ticket);
 	// A feature with no ticket starts at `/flow/new`, which shows with the List.
 	const noList = hiddenSection(useRights().level, "flow", "list");
+	const title = useFeatures().data?.find((f) => f.change === parts.change)?.title;
 	if (!key && noList) return null;
 	return (
 		<>
@@ -34,7 +39,10 @@ export function StartAgent({ parts }: { parts: Parts }) {
 				onClick={() =>
 					key
 						? void guard(async () => openRef(`run:${await act.start(key)}`))
-						: void navigate({ to: "/flow/new" })
+						: void navigate({
+								to: "/flow/new",
+								search: parts.change ? { change: parts.change.replace(/^change:/, ""), title } : {},
+							})
 				}
 			>
 				{t.flow.feature.startAgent}

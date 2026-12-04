@@ -32,11 +32,14 @@ type Check = { name: string; state: State; line?: string; url?: string; health?:
 const LABEL = "px-6 pt-3.5 pb-1.5 text-13 font-semibold text-n-11";
 const ROW = "flex min-h-15 items-center gap-3 px-6 font-semibold";
 const MARK = { passing: "pass", failing: "fail", pending: "active", skipped: "open" } as const;
-const firstLine = (s: string) =>
-	s
+/** The line of a failed check: the first one that names the problem. The end of a log can start in the middle of a diff. */
+export const problemLine = (s: string) => {
+	const lines = s
 		.split("\n")
-		.find((l) => l.trim())
-		?.trim() ?? "";
+		.map((l) => l.trim())
+		.filter(Boolean);
+	return lines.find((l) => /error|fail|✖|×/i.test(l)) ?? lines[0] ?? "";
+};
 
 /** The mark of a row: a ring (open), a circle with a tick (pass), a triangle (fail), the open step (active) or a tick. */
 export function Mark({
@@ -138,7 +141,7 @@ function useChecks(parts: Parts): Check[] {
 					{
 						name: (r.label && named[r.label]) || r.name,
 						state: r.last.passed ? ("passing" as const) : ("failing" as const),
-						line: r.last.passed ? undefined : firstLine(r.last.tail),
+						line: r.last.passed ? undefined : problemLine(r.last.tail),
 						health: true,
 					},
 				]

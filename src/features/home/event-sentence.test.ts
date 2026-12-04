@@ -24,6 +24,12 @@ describe("eventSentence", () => {
 		expect(say("unknown", {})).toBe("ACME-1 changed");
 	});
 
+	it("says the restart note of the engine in the language of the person", () => {
+		const note = { restart: "the run is back" };
+		expect(say("note", note)).toBe("Shipyard opened again: the run goes on");
+		expect(say("note", note, fr.home.event)).toBe("Shipyard s’est rouvert : l’exécution continue");
+	});
+
 	it("says the report of a step with the first sentence of the agent, and marks its outcome", () => {
 		const report = {
 			tool: "report",

@@ -290,6 +290,8 @@ export function Chat({ parts }: { parts: Parts }) {
 	const mine = scope && session ? scope.events.filter((e) => e.step === session.id) : [];
 	const talk = transcript(mine).items.length > 0;
 	const waits = scope ? scope.waits.questions.length + scope.waits.approvals.length : 0;
+	// The typing line is for an agent that works: a blocked or paused run waits for the person.
+	const working = !!scope?.active && scope.run.state !== "Blocked" && scope.run.state !== "Paused";
 	if (!(scope || parts.pr || key))
 		return <EmptyState title={t.flow.feature.noChat} extra={<StartAgent parts={parts} />} />;
 	const agent = scope ? agentOf(scope.run, t.factory.agentNames) : "";
@@ -332,7 +334,7 @@ export function Chat({ parts }: { parts: Parts }) {
 							<LinkButton onClick={showChange}>{c.showChange}</LinkButton>
 						</Bubble>
 					) : null}
-					{scope?.active ? (
+					{scope && working ? (
 						<Bubble agent={agent}>
 							<span className="flex items-center gap-2 [&_p]:text-17">
 								<span aria-hidden="true" className="flex gap-1">
@@ -344,7 +346,9 @@ export function Chat({ parts }: { parts: Parts }) {
 							</span>
 						</Bubble>
 					) : null}
-					{scope && !talk && !waits ? <EmptyState title={t.flow.feature.noChat} /> : null}
+					{scope && !talk && !waits && !working ? (
+						<EmptyState title={t.flow.feature.noChat} />
+					) : null}
 					{scope ? <Composer scope={scope} agent={agent} /> : null}
 					{!(scope || parts.pr) ? (
 						<EmptyState title={t.flow.feature.noChat} extra={<StartAgent parts={parts} />} />
