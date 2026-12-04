@@ -11,6 +11,7 @@ function Probe({ everyone = false }: { everyone?: boolean }) {
 			<span data-testid="loading">{String(loading)}</span>
 			<span data-testid="timesheet">{String(timesheet)}</span>
 			<span data-testid="items">{items.map((i) => `${i.kind}:${i.id}:${i.who}`).join("|")}</span>
+			<span data-testid="by">{items.map((i) => `${i.id}=${i.by}`).join("|")}</span>
 		</>
 	);
 }
@@ -54,6 +55,8 @@ describe("useNeedsYou (spec:app-redesign#REQ-007, REQ-008)", () => {
 		for (const m of mine) if (!m.read) await unwrap(commands.messageReadMark(m.run, m.n));
 		renderApp(<Probe />);
 		expect(stop(await ids())).toHaveLength(1);
+		// The card names the agent of the step, as the page of the run does.
+		expect(screen.getByTestId("by").textContent).toContain(`stop:${blocked.id}=Fixer`);
 	});
 
 	it("gives one item for the approvals of one run (spec:app-redesign#REQ-013)", async () => {

@@ -5,6 +5,7 @@ import { usePullState } from "@/features/code/pull-page";
 import { CI_STATUS } from "@/features/code/status";
 import { useRunScope } from "@/features/factory/runs/run-detail";
 import { agentOf, webUrl } from "@/features/factory/runs/run-summary";
+import { payloadOf } from "@/features/home/event-sentence";
 import { hiddenTab } from "@/features/shell/spaces";
 import { useForgeActions, useQuality } from "@/lib/code";
 import { format, useI18n } from "@/lib/i18n";
@@ -123,30 +124,70 @@ function Go({
 	);
 }
 
-/** The checks of the pull request, else the checks that the project declares and has run. */
-function useChecks(parts: Parts): Check[] {
+// A log line can hold terminal colour codes.
+const COLOUR = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, "g");
+
+/** The checks that the run made on its own work: the results of the project checks in its last review. */
+export function gateOf(events: { kind: string; payload: string }[]) {
+	for (const e of events.toReversed()) {
+		const gate = e.kind === "review" ? payloadOf(e.payload).gate : undefined;
+		if (Array.isArray(gate) && gate.length)
+			return gate as { command: string; passed: boolean; counts: string }[];
+	}
+	return [];
+}
+
+/**
+ * The checks of the pull request, else the checks that the run made on its own work, else the checks
+ * that the project declares and has run. `label` names which.
+ */
+function useChecks(parts: Parts): { checks: Check[]; label: string } {
 	const { t } = useI18n();
+	const c = t.flow.look.checks;
 	const pull = usePullState()?.d;
 	const quality = useQuality().data;
+	const scope = useRunScope();
 	if (parts.pr)
-		return (pull?.checks ?? []).map((c) => ({
-			name: c.name,
-			state: c.state as State,
-			url: webUrl(c.url) || undefined,
-		}));
+		return {
+			label: c.host,
+			checks: (pull?.checks ?? []).map((x) => ({
+				name: x.name,
+				state: x.state as State,
+				url: webUrl(x.url) || undefined,
+			})),
+		};
 	const named = t.forge.quality.named as Record<string, string>;
-	return (quality?.checks ?? []).flatMap((r) =>
-		r.last
-			? [
-					{
-						name: (r.label && named[r.label]) || r.name,
-						state: r.last.passed ? ("passing" as const) : ("failing" as const),
-						line: r.last.passed ? undefined : problemLine(r.last.tail),
-						health: true,
-					},
-				]
-			: [],
-	);
+	const nameOf = (r: { label?: string | null; name: string }) =>
+		(r.label && named[r.label]) || r.name;
+	// The run checked its own folder: Changes lists the same failures as findings.
+	const own = scope ? gateOf(scope.events) : [];
+	if (own.length)
+		return {
+			label: c.run,
+			checks: own.map((x) => {
+				const known = quality?.checks.find((r) => r.name === x.command);
+				return {
+					name: known ? nameOf(known) : x.command,
+					state: x.passed ? ("passing" as const) : ("failing" as const),
+					line: x.passed ? undefined : problemLine(x.counts.replace(COLOUR, "")),
+				};
+			}),
+		};
+	return {
+		label: c.project,
+		checks: (quality?.checks ?? []).flatMap((r) =>
+			r.last
+				? [
+						{
+							name: nameOf(r),
+							state: r.last.passed ? ("passing" as const) : ("failing" as const),
+							line: r.last.passed ? undefined : problemLine(r.last.tail),
+							health: true,
+						},
+					]
+				: [],
+		),
+	};
 }
 
 /** The scenarios of the test plan that cite the specs of the change, with the verdict of each. */
@@ -180,7 +221,7 @@ export function Checks({ parts, ci }: { parts: Parts; ci?: string | null }) {
 	const navigate = useNavigate();
 	const { ask } = useShell();
 	const scope = useRunScope();
-	const checks = useChecks(parts);
+	const { checks, label } = useChecks(parts);
 	const scenarios = useScenarios(parts);
 	const stale = useStale();
 	const quality = useQuality().data;
@@ -307,7 +348,7 @@ export function Checks({ parts, ci }: { parts: Parts; ci?: string | null }) {
 				<div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
 					{checks.length ? (
 						<Card className="py-2">
-							<h2 className={LABEL}>{parts.pr ? c.host : c.project}</h2>
+							<h2 className={LABEL}>{label}</h2>
 							<ul className="flex flex-col divide-y divide-n-4">
 								{checks.map((x) => (
 									<li

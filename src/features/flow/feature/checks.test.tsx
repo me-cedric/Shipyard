@@ -160,6 +160,43 @@ describe("Checks (REQ-023)", () => {
 		await waitFor(() => expect(router.state.location.pathname).toBe("/flow/health"));
 		await idle(router);
 	});
+
+	it("shows the checks that the run made on its own work, not the last checks of the project", async () => {
+		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
+		const run = (await unwrap(commands.runsList())).find((r) => r.key === "ACME-2");
+		if (!run) throw new Error("the demo has a run for ACME-2");
+		// The review of the run: one check failed there. Changes lists it as a finding.
+		mockState()
+			.factory.runs.find((x) => x.id === run.id)
+			?.log.push({
+				id: 9998,
+				step: "review",
+				kind: "review",
+				payload: JSON.stringify({
+					gate: [
+						{ command: "pnpm lint", passed: true, counts: "\u001b[32mChecked 900 files\u001b[0m" },
+						{
+							command: "cargo clippy --workspace",
+							passed: false,
+							counts: "\n  error: could not compile `shipyard-app`\n",
+						},
+					],
+				}),
+				ts: Date.now(),
+			});
+		vi.spyOn(commands, "featuresList").mockResolvedValue({
+			status: "ok",
+			data: [feature({ title: "Add the health dot", ticket: "wi:ACME-2", run: `run:${run.id}` })],
+		});
+		const router = mountApp("/flow/feature/wi%3AACME-2?section=checks");
+		const panel = await screen.findByRole("tabpanel", { name: "Checks" });
+		expect(await within(panel).findByText("Checks of this feature")).toBeVisible();
+		expect(within(panel).queryByText("Project checks")).toBeNull();
+		expect(within(panel).getByText("cargo clippy --workspace")).toBeVisible();
+		expect(within(panel).getByText("error: could not compile `shipyard-app`")).toBeVisible();
+		expect(within(panel).getAllByRole("img", { name: "Failing" })).toHaveLength(1);
+		await idle(router);
+	});
 });
 
 describe("problemLine", () => {

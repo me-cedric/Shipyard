@@ -1,7 +1,8 @@
 # Changelog
 
 ## [0.3.0]
-- Today / Needs you keeps a run that stopped for you, blocked or at its limit, until it goes on: the row gives the cause and Open the run.
+- The Checks tab of a feature with a run and no pull request shows the checks that the run made on its own work, under Checks of this feature: a check that Changes lists as a finding no longer shows as Pass.
+- Today / Needs you keeps a run that stopped for you, blocked or at its limit, until it goes on: the row names the agent of the step, gives the cause and Open the run.
 - Start an agent on a feature that has no ticket keeps the title and the change of the feature: the new feature page opens with the title filled in, and Create goes on with that change.
 - The Changes tab of a run shows the log of each finding: the first line is the title, and the next eight lines show under it with the count of the lines that are left.
 - The Chat of a blocked or paused run no longer shows an agent that types; the events of a run say Shipyard opened again: the run goes on when the app starts again during a run.

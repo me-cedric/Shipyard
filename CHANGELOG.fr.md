@@ -1,7 +1,8 @@
 # Journal des modifications
 
 ## [0.3.0]
-- Aujourd'hui / À traiter garde une exécution arrêtée pour vous, bloquée ou à sa limite, jusqu'à ce qu'elle reprenne : la ligne donne la cause et Ouvrir l’exécution.
+- L'onglet Contrôles d'une fonctionnalité avec une exécution et sans pull request montre les contrôles que l'exécution a faits sur son propre travail, sous Contrôles de cette fonctionnalité : un contrôle que Changements liste comme constat ne s'affiche plus comme Réussi.
+- Aujourd'hui / À traiter garde une exécution arrêtée pour vous, bloquée ou à sa limite, jusqu'à ce qu'elle reprenne : la ligne nomme l'agent de l'étape, donne la cause et Ouvrir l’exécution.
 - Lancer un agent sur une fonctionnalité sans ticket garde le titre et le changement de la fonctionnalité : la page de la nouvelle fonctionnalité s'ouvre avec le titre rempli, et Créer continue avec ce changement.
 - L'onglet Changements d'une exécution montre le journal de chaque constat : la première ligne est le titre, et les huit lignes suivantes s'affichent dessous avec le nombre de lignes restantes.
 - La Discussion d'une exécution bloquée ou en pause ne montre plus un agent qui écrit ; les événements d'une exécution disent Shipyard s’est rouvert : l’exécution continue quand l'application redémarre pendant une exécution.

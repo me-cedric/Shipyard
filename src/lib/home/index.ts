@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { listen } from "@tauri-apps/api/event";
 import { useEffect, useMemo, useRef } from "react";
 import { nameOf, stopReason } from "@/features/factory/runs/run-live";
+import { agentOf } from "@/features/factory/runs/run-summary";
 import { routeInbox } from "@/features/home/inbox/routing";
 import { format, type Messages, useI18n } from "@/lib/i18n";
 import {
@@ -312,7 +313,8 @@ export function useNeedsYou(everyone = false) {
 					id: `stop:${item.id}`,
 					kind: "stop",
 					who: "agent",
-					by: named(item.id),
+					// A run can stop between two steps: the agent is then the one of the next step.
+					by: agentOf(item, t.factory.agentNames),
 					key: item.key,
 					title: item.title,
 					text: item.reason ?? item.title,
