@@ -55,7 +55,7 @@ describe("Knowledge / Dashboards", () => {
 			),
 		);
 		mountApp("/knowledge/dashboards");
-		const items = await screen.findByRole("region", { name: "Items by assignee" });
+		const items = await screen.findByRole("region", { name: "Items by owner" });
 		await waitFor(() => expect(items).toHaveTextContent("Issue tracker is not available"));
 	});
 
@@ -231,8 +231,8 @@ describe("Knowledge / Dashboards", () => {
 		mountApp("/knowledge/dashboards");
 		const items = await unwrap(commands.syncItems({}));
 		const open = items.filter((i) => i.category !== "done");
-		const t = await tile("Items by assignee");
-		await pick(user, "Items by assignee", "Show as table");
+		const t = await tile("Items by owner");
+		await pick(user, "Items by owner", "Show as table");
 		const total = async () =>
 			within(await t.findByRole("table"))
 				.getAllByRole("row")

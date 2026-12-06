@@ -208,7 +208,7 @@ export const knowledgeDe: typeof knowledgeEn = {
 			impact: "Auswirkung",
 			"tracker-open": "Offene Elemente",
 			"tracker-status": "Elemente nach Status",
-			"tracker-assignee": "Elemente nach Zuständigem",
+			"tracker-assignee": "Elemente nach Verantwortlichen",
 		},
 		add: "Kachel hinzufügen",
 		edit: "Bearbeiten",
@@ -254,7 +254,7 @@ export const knowledgeDe: typeof knowledgeEn = {
 		},
 		person: "Person",
 		everyone: "Alle",
-		unassigned: "Nicht zugewiesen",
-		col: { type: "Typ", status: "Status", assignee: "Zuständig", count: "Anzahl" },
+		unassigned: "Keine verantwortliche Person",
+		col: { type: "Typ", status: "Status", assignee: "Verantwortlich", count: "Anzahl" },
 	},
 };

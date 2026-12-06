@@ -1,6 +1,9 @@
 # Journal des modifications
 
 ## [0.3.2]
+- La première étape de la visite montre une image : un ticket, un agent, une revue et une coche sur une ligne.
+- Bibliothèque / Ce qui est testé dit Pas encore de test, Réussi et Échec, les mots de Plans de test et de Flux, là où il disait Non couvert, Réussis et En échec.
+- La personne d'un ticket ou d'une fonctionnalité est le Responsable dans toute l'application : le filtre de Flux / Liste, les champs d'un ticket et les tableaux de bord disaient Assigné. Un ticket sans personne dit Sans responsable.
 - Équipe / Droits : le tableau de chaque personne montre le domaine Plan et les mots Non, Voir et Modifier, comme la page d'un rôle. Dépenses nomme un agent arrêté par son étape, comme Flux, et montre une seule fois les jetons du mois. Sessions et Dépenses disent cet ordinateur.
 - Flux : à l'étape Spec sans agent, Lancer un agent est le seul bouton principal de Conception ; une erreur de Lancer un agent s'affiche sous la ligne du titre. La carte d'une exécution arrêtée dit Fonctionnalités finies pour la ligne qui ouvre Finies.
 - Aujourd'hui et Bibliothèque : En cours dit Aucune exécution sur vos tickets quand vous n'en avez pas ; la phrase d'une tuile sans source commence par une majuscule ; un parcours de formation montre le nom de chaque personne à côté des initiales.

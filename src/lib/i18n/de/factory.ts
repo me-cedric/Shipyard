@@ -327,7 +327,7 @@ export const factoryDe: typeof factoryEn = {
 	budgetKey: "Tag oder Mitglied",
 	budgetScope: "Budget für",
 	budgetAmount: "Budget (USD)",
-	noAssignee: "Keine zuständige Person",
+	noAssignee: "Keine verantwortliche Person",
 	budgets: "Budgets",
 	edit: "Bearbeiten",
 	total: "Gesamt",

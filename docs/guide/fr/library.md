@@ -32,7 +32,7 @@ Spécifications liste ce que le produit fait aujourd'hui. Choisissez une spécif
 
 Plans de test s'ouvre sur un plan : une carte par scénario, avec ses étapes, une pastille de résultat et Modifier. Les cartes Exigences et Autres plans de test sont à côté. Écrire les scénarios pour moi et Lancer envoient une demande préparée à l'assistant. Un plan sans scénario s'ouvre sur son texte. Un constat du contrôle ouvre le plan sur son texte, à sa ligne.
 
-Ce qui est testé s'ouvre depuis sa pastille dans la porte Ce qu'il doit faire, à l'adresse `/library/test-plans/coverage`, avec le lien Plans de test pour revenir. Il montre des pastilles de filtre, une carte par état (par exemple Réussis) avec son nombre et ses lignes, le contrôle des scénarios, Écrire les tests manquants et Lancer les tests.
+Ce qui est testé s'ouvre depuis sa pastille dans la porte Ce qu'il doit faire, à l'adresse `/library/test-plans/coverage`, avec le lien Plans de test pour revenir. Il montre des pastilles de filtre, une carte par état (par exemple Réussi) avec son nombre et ses lignes, le contrôle des scénarios, Écrire les tests manquants et Lancer les tests.
 
 ### Questions
 

@@ -278,7 +278,7 @@ describe("Flow / List, Done and Health", () => {
 		expect(await screen.findByRole("textbox", { name: "Bring a ticket by its key" })).toBeVisible();
 		expect(screen.getByRole("button", { name: "Bring" })).toBeVisible();
 		expect(screen.queryByRole("button", { name: "Adopt" })).toBeNull();
-		for (const name of ["Assignee: all", "Label: all", "Agent: all"])
+		for (const name of ["Owner: all", "Label: all", "Agent: all"])
 			expect(screen.getByRole("button", { name })).toBeVisible();
 		await userEvent.click(screen.getByRole("button", { name: "More" }));
 		for (const name of [

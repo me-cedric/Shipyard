@@ -32,7 +32,7 @@ Specs lists what the product does today. Pick a spec on the left to read it on t
 
 Test plans opens on one plan: one card for each scenario, with its steps, a result pill and Edit. The cards Requirements and Other test plans sit beside it. Write the scenarios for me and Run hand a prepared request to the assistant. A plan with no scenario opens in its text. A finding of the check opens the plan in its text, at its line.
 
-What is tested opens from its chip in the door What it must do, at the address `/library/test-plans/coverage`, with the link Test plans back. It shows filter chips, one card for each state (for example Passing) with its count and its rows, the check of the scenarios, Write the missing tests and Run the tests.
+What is tested opens from its chip in the door What it must do, at the address `/library/test-plans/coverage`, with the link Test plans back. It shows filter chips, one card for each state (for example Pass) with its count and its rows, the check of the scenarios, Write the missing tests and Run the tests.
 
 ### Questions
 

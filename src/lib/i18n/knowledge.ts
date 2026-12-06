@@ -207,7 +207,7 @@ export const knowledgeEn = {
 			impact: "Impact",
 			"tracker-open": "Open items",
 			"tracker-status": "Items by status",
-			"tracker-assignee": "Items by assignee",
+			"tracker-assignee": "Items by owner",
 		},
 		add: "Add a tile",
 		edit: "Edit",
@@ -253,8 +253,8 @@ export const knowledgeEn = {
 		},
 		person: "Person",
 		everyone: "Everyone",
-		unassigned: "Unassigned",
-		col: { type: "type", status: "status", assignee: "assignee", count: "count" },
+		unassigned: "No owner",
+		col: { type: "type", status: "status", assignee: "owner", count: "count" },
 	},
 };
 
@@ -512,7 +512,7 @@ export const knowledgeFr: typeof knowledgeEn = {
 		},
 		person: "Personne",
 		everyone: "Tout le monde",
-		unassigned: "Non attribué",
+		unassigned: "Sans responsable",
 		col: { type: "type", status: "statut", assignee: "responsable", count: "nombre" },
 	},
 };

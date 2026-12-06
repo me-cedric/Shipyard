@@ -32,7 +32,7 @@ Especificaciones lista lo que el producto hace hoy. Elige una especificación a 
 
 Planes de pruebas se abre con un plan: una tarjeta por escenario, con sus pasos, una ficha de resultado y Editar. Al lado están las tarjetas Requisitos y Otros planes de pruebas. Escribir los escenarios por mí y Ejecutar envían una petición preparada al asistente. Un plan sin escenario se abre en su texto. Un hallazgo de la comprobación abre el plan en su texto, en su línea.
 
-Qué está probado se abre desde su ficha en la puerta Qué debe hacer, en la dirección `/library/test-plans/coverage`, con el enlace Planes de pruebas para volver. Muestra fichas de filtro, una tarjeta por estado (por ejemplo Correctos) con su número y sus filas, la comprobación de los escenarios, Escribir las pruebas que faltan y Ejecutar las pruebas.
+Qué está probado se abre desde su ficha en la puerta Qué debe hacer, en la dirección `/library/test-plans/coverage`, con el enlace Planes de pruebas para volver. Muestra fichas de filtro, una tarjeta por estado (por ejemplo Correcto) con su número y sus filas, la comprobación de los escenarios, Escribir las pruebas que faltan y Ejecutar las pruebas.
 
 ### Preguntas
 

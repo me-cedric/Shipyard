@@ -260,7 +260,7 @@ export const knowledgeEs: typeof knowledgeEn = {
 		},
 		person: "Persona",
 		everyone: "Todos",
-		unassigned: "Sin asignar",
+		unassigned: "Sin responsable",
 		col: { type: "tipo", status: "estado", assignee: "responsable", count: "cantidad" },
 	},
 };

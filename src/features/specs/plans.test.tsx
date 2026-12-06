@@ -168,13 +168,13 @@ describe("Library / What is tested", () => {
 			"href",
 			"/library/test-plans",
 		);
-		const passing = await card("Passing");
+		const passing = await card("Pass");
 		expect(await passing.findByRole("button", { name: /Keep a session.*auth/ })).toBeVisible();
-		expect(passing.getByRole("heading")).toHaveTextContent("Passing1");
-		const failing = await card("Failing");
+		expect(passing.getByRole("heading")).toHaveTextContent("Pass1");
+		const failing = await card("Fail");
 		expect(failing.getByRole("button", { name: /Login.*auth/ })).toBeVisible();
-		expect(failing.getByRole("heading")).toHaveTextContent("Failing1");
-		expect((await card("Not covered")).getByRole("button", { name: /Sign out/ })).toBeVisible();
+		expect(failing.getByRole("heading")).toHaveTextContent("Fail1");
+		expect((await card("No test yet")).getByRole("button", { name: /Sign out/ })).toBeVisible();
 		expect((await card("Partial")).getByRole("heading")).toHaveTextContent("Partial0");
 		expect((await card("Blocked")).getByRole("heading")).toHaveTextContent("Blocked0");
 		// No ref token on the page.
@@ -185,14 +185,14 @@ describe("Library / What is tested", () => {
 	it("filters the cards by a state", async () => {
 		const user = userEvent.setup();
 		await renderSpecs(<Coverage />);
-		await card("Passing");
+		await card("Pass");
 		const show = within(screen.getByRole("group", { name: "Show" }));
-		await user.click(show.getByRole("button", { name: "Failing" }));
-		expect(await card("Failing")).toBeDefined();
-		expect(screen.queryByRole("region", { name: "Passing" })).toBeNull();
+		await user.click(show.getByRole("button", { name: "Fail" }));
+		expect(await card("Fail")).toBeDefined();
+		expect(screen.queryByRole("region", { name: "Pass" })).toBeNull();
 		expect(screen.queryByRole("region", { name: "Check of the scenarios" })).toBeNull();
 		await user.click(show.getByRole("button", { name: "All" }));
-		expect(await card("Passing")).toBeDefined();
+		expect(await card("Pass")).toBeDefined();
 	});
 
 	it("names each check of the scenarios, and a finding opens its plan at the line", async () => {

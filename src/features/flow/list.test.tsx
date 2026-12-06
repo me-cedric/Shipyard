@@ -37,7 +37,7 @@ const openTicket = async (user: User, key: string) => {
 	fireEvent.contextMenu(await rowOf(key));
 	await user.click(await screen.findByRole("menuitem", { name: "Edit the ticket" }));
 	await screen.findByRole("region", { name: key });
-	await screen.findByRole("combobox", { name: "Assignee" });
+	await screen.findByRole("combobox", { name: "Owner" });
 };
 
 describe("Flow / List: the Recipe and Release rows of a ticket (REQ-003, REQ-004)", () => {
@@ -133,11 +133,11 @@ describe("Flow / List: the tickets of the backlog", () => {
 		await rows();
 		// The filters are three pills in one group: the chosen value is in the name of its pill.
 		const pills = within(screen.getByRole("group", { name: "Filters" }));
-		expect(pills.getByRole("button", { name: "Assignee: all" })).toBeVisible();
-		await pick(user, /^Assignee:/, "Grace Hopper");
+		expect(pills.getByRole("button", { name: "Owner: all" })).toBeVisible();
+		await pick(user, /^Owner:/, "Grace Hopper");
 		await waitFor(() => expect(count()).toBe(3));
-		expect(pills.getByRole("button", { name: "Assignee: Grace Hopper" })).toBeVisible();
-		await pick(user, /^Assignee:/, "All assignees");
+		expect(pills.getByRole("button", { name: "Owner: Grace Hopper" })).toBeVisible();
+		await pick(user, /^Owner:/, "All owners");
 		// The status filter is in More.
 		await pick(user, "More", "In Review");
 		await waitFor(() => expect(count()).toBe(1));
@@ -187,8 +187,8 @@ describe("Flow / List: the tickets of the backlog", () => {
 		mountApp("/flow/list");
 		await rows();
 		await openTicket(user, "ACME-8");
-		await user.click(await screen.findByRole("combobox", { name: "Assignee" }));
-		const names = (await screen.findAllByRole("option")).map((o) => o.textContent ?? "").slice(1); // the first option is the "Unassigned" state
+		await user.click(await screen.findByRole("combobox", { name: "Owner" }));
+		const names = (await screen.findAllByRole("option")).map((o) => o.textContent ?? "").slice(1); // the first option is the "No owner" state
 		// The item is labelled `ui`: the members with that skill come first.
 		expect(names[0]).toMatch(/^(Grace Hopper|Edsger Dijkstra)/);
 		expect(names[1]).toMatch(/^(Grace Hopper|Edsger Dijkstra)/);
@@ -203,7 +203,7 @@ describe("Flow / List: the tickets of the backlog", () => {
 		mountApp("/flow/list");
 		await rows();
 		await openTicket(user, "ACME-3");
-		await user.click(await screen.findByRole("combobox", { name: "Assignee" }));
+		await user.click(await screen.findByRole("combobox", { name: "Owner" }));
 		await user.click(await screen.findByRole("option", { name: /^Ada Lovelace/ }));
 		await waitFor(() =>
 			expect(mockState().sync.mirror.find((t) => t.key === "ACME-3")?.assignee).toBe(
@@ -360,7 +360,7 @@ describe("Flow / List: the tickets of the backlog", () => {
 		await importAll();
 		mountApp("/flow/list");
 		await rows();
-		expect(screen.getByRole("button", { name: "Assigné : tous" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Responsable : tous" })).toBeInTheDocument();
 		expect(screen.getByRole("button", { name: "Étiquette : tous" })).toBeInTheDocument();
 		expect(
 			screen.getByRole("textbox", { name: "Apporter un ticket par sa clé" }),

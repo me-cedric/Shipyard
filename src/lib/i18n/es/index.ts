@@ -675,7 +675,7 @@ export const es: Messages = {
 			unlink: "Desvincular",
 			local: "Ref local",
 			claimed: "Asignado",
-			unassigned: "Sin asignar",
+			unassigned: "Sin responsable",
 		},
 		automation: {
 			title: "Automatización",

@@ -97,7 +97,7 @@ export const rightsDe: typeof rightsEn = {
 		removeRole: "{role} von {name} entfernen",
 	},
 	panel: {
-		backlogHealth: "Tickets ohne Zuständige",
+		backlogHealth: "Tickets ohne Verantwortliche",
 		ready: "Bereite Elemente",
 		roadmap: "Roadmap",
 		plan: "Plan",

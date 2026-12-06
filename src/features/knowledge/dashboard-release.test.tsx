@@ -21,8 +21,8 @@ describe("Release picker of Dashboards", () => {
 			),
 		);
 		const router = mountApp("/knowledge/dashboards");
-		const tile = within(await screen.findByRole("region", { name: "Items by assignee" }));
-		await user.click(await screen.findByRole("button", { name: "More Items by assignee" }));
+		const tile = within(await screen.findByRole("region", { name: "Items by owner" }));
+		await user.click(await screen.findByRole("button", { name: "More Items by owner" }));
 		await user.click(await screen.findByRole("menuitemcheckbox", { name: "Show as table" }));
 		const total = async () =>
 			within(await tile.findByRole("table"))

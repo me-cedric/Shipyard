@@ -54,7 +54,7 @@ test("assigns a member from the ranked list and marks the item for the agent", a
 	// The ticket opens on its page, in the Brief, from the menu of its row.
 	await page.getByRole("button", { name: ticket("ACME-8") }).click({ button: "right" });
 	await page.getByRole("menuitem", { name: "Edit the ticket" }).click();
-	const assignee = page.getByRole("combobox", { name: "Assignee" });
+	const assignee = page.getByRole("combobox", { name: "Owner" });
 	await assignee.click();
 	await expect(page.getByRole("option", { name: /^Grace Hopper/ })).toBeVisible();
 	// Opening the suggestion assigns nobody.

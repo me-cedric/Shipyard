@@ -18,17 +18,17 @@ test("tester", async ({ page }) => {
 		await w.go("Library", "Test plans");
 		// The coverage figures are on the page "What is tested".
 		await w.click(page.getByRole("link", { name: "What is tested" }));
-		await w.see(page.getByRole("heading", { name: /^Passing \d+$/ }), "no coverage figure");
-		await w.see(page.getByRole("heading", { name: /^Not covered \d+$/ }), "no requirement count");
+		await w.see(page.getByRole("heading", { name: /^Pass \d+$/ }), "no coverage figure");
+		await w.see(page.getByRole("heading", { name: /^No test yet \d+$/ }), "no requirement count");
 	});
 
 	await w.step(
 		"Find a requirement without a scenario",
 		"the Broken marker or the Generate button",
 		async () => {
-			// Requirements that no plan cites sit in the card "Not covered".
+			// Requirements that no plan cites sit in the card "No test yet".
 			await w.see(
-				page.getByRole("region", { name: "Not covered" }).getByRole("button").first(),
+				page.getByRole("region", { name: "No test yet" }).getByRole("button").first(),
 				"no visible mark on a requirement without a test",
 			);
 			await w.see(

@@ -31,7 +31,7 @@ export const reviewDe: typeof reviewEn = {
 	question: {
 		body: "Text",
 		delete: "Löschen",
-		noOwner: "Keine zuständige Person",
+		noOwner: "Keine verantwortliche Person",
 	},
 	documents: {
 		search: "Im Text suchen",

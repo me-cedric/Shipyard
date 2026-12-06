@@ -1,12 +1,19 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { format, useI18n } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { useActiveProject } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { Button } from "@/ui/atoms/button";
 import { StepBar } from "@/ui/atoms/step-bar";
+import {
+	CheckIcon,
+	ChevronRightIcon,
+	CpuChipIcon,
+	InboxIcon,
+	MagnifyingGlassIcon,
+} from "@/ui/icons";
 import { Terms } from "@/ui/molecules/term";
 import { ChecklistList, type ItemId } from "./checklist";
 import { PermissionList } from "./permissions";
@@ -22,6 +29,14 @@ const STAGE_PILL = [
 	"bg-accent-soft text-accent-text",
 	"bg-n-3 text-n-11",
 	"bg-success-soft text-success-text",
+];
+
+/** The picture of the first step: idea, agent, review, done. */
+const LOOP_PICTURE = [
+	{ key: "InboxIcon", Icon: InboxIcon, tone: "bg-n-3 text-n-11" },
+	{ key: "CpuChipIcon", Icon: CpuChipIcon, tone: "bg-accent-soft text-accent-text" },
+	{ key: "MagnifyingGlassIcon", Icon: MagnifyingGlassIcon, tone: "bg-n-3 text-n-11" },
+	{ key: "CheckIcon", Icon: CheckIcon, tone: "bg-success-soft text-success-text" },
 ];
 
 /** The settings that a step offers to make in place (REQ-011). The permissions step has its own list. */
@@ -105,6 +120,20 @@ export function Tour() {
 						<BaseDialog.Title className="text-30 font-semibold text-n-12">
 							{o.steps[id].title}
 						</BaseDialog.Title>
+						{id === "loop" ? (
+							<div data-tour-picture aria-hidden="true" className="flex items-center gap-2">
+								{LOOP_PICTURE.map(({ key, Icon, tone }, i) => (
+									<Fragment key={key}>
+										{i > 0 ? <ChevronRightIcon size={16} className="text-n-11" /> : null}
+										<span
+											className={cn("flex size-12 items-center justify-center rounded-lg", tone)}
+										>
+											<Icon size={24} />
+										</span>
+									</Fragment>
+								))}
+							</div>
+						) : null}
 						{id === "run" ? (
 							<ul className="flex flex-wrap gap-2">
 								{[f.idea, f.spec, f.build, f.review, f.ready].map((label, i) => (

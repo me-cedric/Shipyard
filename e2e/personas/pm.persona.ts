@@ -18,12 +18,12 @@ test("project manager", async ({ page }) => {
 
 	await w.step("Filter the board by person", "the Owner pill", async () => {
 		await w.go("Flow", "List");
-		await w.click(page.getByRole("button", { name: "Assignee: all" }));
+		await w.click(page.getByRole("button", { name: "Owner: all" }));
 		await w.click(page.getByRole("menuitemradio", { name: "Grace Hopper" }));
 		await page.keyboard.press("Escape");
 		await w.see(page.getByText("Fix the French menu"), "the filter hides the person's card");
-		await w.click(page.getByRole("button", { name: "Assignee: Grace Hopper" }));
-		await w.click(page.getByRole("menuitemradio", { name: "All assignees" }));
+		await w.click(page.getByRole("button", { name: "Owner: Grace Hopper" }));
+		await w.click(page.getByRole("menuitemradio", { name: "All owners" }));
 		await page.keyboard.press("Escape");
 	});
 
@@ -38,13 +38,13 @@ test("project manager", async ({ page }) => {
 			await w.click(page.getByRole("menuitem", { name: "Edit the ticket" }));
 			const held = page.getByRole("main").getByText("Grace Hopper");
 			// Count when the fields of the ticket are on the page: a late field adds names of its own.
-			await w.see(page.getByRole("combobox", { name: "Assignee" }).last(), "no assignee field");
+			await w.see(page.getByRole("combobox", { name: "Owner" }).last(), "no owner field");
 			const before = await held.count();
-			await w.click(page.getByRole("combobox", { name: "Assignee" }).last());
+			await w.click(page.getByRole("combobox", { name: "Owner" }).last());
 			await w.see(page.getByText("4 d free"), "no free-time hint beside the person");
 			await w.click(page.getByRole("option", { name: /^Grace Hopper/ }));
-			await w.until(() => held.count(), before + 1, "the card does not show the new assignee");
-			const marked = page.getByRole("combobox", { name: "Assignee" }).last();
+			await w.until(() => held.count(), before + 1, "the card does not show the new owner");
+			const marked = page.getByRole("combobox", { name: "Owner" }).last();
 			if (!(await marked.textContent())?.includes("Grace Hopper")) {
 				w.confusing("the assign list shows no mark on the person who holds the ticket");
 			}

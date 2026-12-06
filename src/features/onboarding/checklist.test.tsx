@@ -302,6 +302,7 @@ describe("Get started checklist", () => {
 		// The tour opens by itself after the first project. A replay opens it with no project.
 		openTour();
 		const dialog = await screen.findByRole("dialog", { name: o.steps.loop.title });
+		expect(dialog.querySelector("[data-tour-picture]")).toHaveAttribute("aria-hidden", "true");
 		await user.click(within(dialog).getByRole("button", { name: o.next }));
 		const step = await screen.findByRole("dialog", { name: o.steps.project.title });
 		await user.click(await within(step).findByRole("button", { name: s.action.project }));
