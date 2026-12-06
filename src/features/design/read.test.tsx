@@ -242,7 +242,7 @@ describe("Design / Flows", () => {
 		for (const h of ["From", "To", "Why"])
 			expect(list.getByRole("columnheader", { name: h })).toBeVisible();
 		expect(await bodyRows()).toBe(20);
-		expect(await screen.findByText("Bricks and hosts")).toBeInTheDocument();
+		expect(await screen.findByText("Building blocks and hosts")).toBeInTheDocument();
 		expect(screen.getByRole("link", { name: "Open the full matrix" })).toBeInTheDocument();
 		expect(screen.getByRole("region", { name: "Linked" })).toBeInTheDocument();
 	});
@@ -312,14 +312,14 @@ describe("Design / Flows", () => {
 	it("adds a brick, picks it in a flow with a name and a subnet, and follows a rename", async () => {
 		const user = userEvent.setup();
 		await mountDesign(<Flows />);
-		await user.click(await screen.findByRole("button", { name: "Bricks" }));
-		await user.type(await screen.findByRole("textbox", { name: "Brick name" }), "Web");
-		await user.click(screen.getByRole("button", { name: "Brick" }));
+		await user.click(await screen.findByRole("button", { name: "Building blocks" }));
+		await user.type(await screen.findByRole("textbox", { name: "Building block name" }), "Web");
+		await user.click(screen.getByRole("button", { name: "Building block" }));
 		await waitFor(() => expect(files()["docs/flows/bricks.json"]?.text).toContain('"Web"'));
 		cleanup();
 		await matrix();
 		await rowAction(user, /^Actions of /, "Edit");
-		await user.click(await screen.findByRole("combobox", { name: "Source brick" }));
+		await user.click(await screen.findByRole("combobox", { name: "Source building block" }));
 		await user.click(await screen.findByRole("option", { name: "Web" }));
 		await user.type(screen.getByRole("textbox", { name: "Name" }), "portal");
 		await user.type(screen.getByRole("textbox", { name: "Subnet" }), "10.0.0.0/24");
@@ -333,8 +333,8 @@ describe("Design / Flows", () => {
 		);
 		cleanup();
 		await mountDesign(<Flows />, false);
-		await user.click(await screen.findByRole("button", { name: "Bricks" }));
-		const field = await screen.findByRole("textbox", { name: "Brick name Web" });
+		await user.click(await screen.findByRole("button", { name: "Building blocks" }));
+		const field = await screen.findByRole("textbox", { name: "Building block name Web" });
 		await user.clear(field);
 		await user.type(field, "Frontend");
 		await user.tab();

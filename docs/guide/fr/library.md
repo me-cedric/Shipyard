@@ -91,7 +91,7 @@ Données montre les modèles de données : les tables et les liens entre elles. 
 
 ### Flux réseau
 
-Flux réseau liste les flux réseau en tableau : d'où, vers où, le port et le protocole. Ajoutez, changez ou retirez une ligne, puis enregistrez. Chaque ligne a De, Vers et Pourquoi. Le sélecteur Flux et Briques et la carte Briques et hôtes montrent les autres vues. Ouvrir la matrice complète ouvre `/library/flows/matrix` : une page avec le lien Flux réseau pour revenir, des pastilles de filtre, Trouver un hôte et une ligne par flux (Autoriser ou Refuser), avec Modifier et Retirer dans le menu de la ligne. Un flux sans port dit Tous. Ajouter un flux est dans le menu Plus de la matrice, et Modifier en texte ouvre le fichier.
+Flux réseau liste les flux réseau en tableau : d'où, vers où, le port et le protocole. Ajoutez, changez ou retirez une ligne, puis enregistrez. Chaque ligne a De, Vers et Pourquoi. Le sélecteur Flux et Blocs et la carte Blocs et hôtes montrent les autres vues. Ouvrir la matrice complète ouvre `/library/flows/matrix` : une page avec le lien Flux réseau pour revenir, des pastilles de filtre, Trouver un hôte et une ligne par flux (Autoriser ou Refuser), avec Modifier et Retirer dans le menu de la ligne. Un flux sans port dit Tous. Ajouter un flux est dans le menu Plus de la matrice, et Modifier en texte ouvre le fichier.
 
 Vérifier avec le code cherche dans le code les hôtes qu'il appelle. Une ligne dit Absent du code quand aucun code n'appelle son hôte, et une carte nomme chaque flux refusé que le code utilise, avec Le montrer et Demander le changement.
 

@@ -1,6 +1,10 @@
 # Journal des modifications
 
 ## [0.3.1]
+- Bibliothèque / Flux réseau dit Blocs là où il disait Briques, dans le sélecteur, la carte, les champs et la matrice.
+- Configuration / Cet ordinateur : un outil d'IA dont Shipyard ne peut pas vérifier la connexion dit Non vérifié sur Outils d'IA et connexions, comme sur Modèles et règles, et plus Prêt.
+- Une fonctionnalité à l'étape Spec sans agent montre Lancer un agent comme bouton principal en haut à droite de Cahier et de Conception.
+- Le premier lancement et la page Aucun projet n'est ouvert montrent le navire de l'icône de l'application comme marque.
 - Les mots disent ce qui se passe : la question avant la fermeture d'un projet propose Les laisser travailler et fermer ; Envoyer la revue propose Approuver, Demander des changements et Commenter, dans l'ordre du panneau de revue ; la quatrième vue de Flux s'appelle Finies, et Terminé ne nomme plus que l'état de fin ; le rapport d'impact dit Copier la synthèse.
 - Équipe nomme un agent au travail par son étape, comme la carte de la fonctionnalité dans Flux : Constructeur, et non Worker, sur les cartes Agents et dans En direct.
 - Configuration affiche un nom simple là où elle affichait un identifiant : Travailler par petites étapes pour une règle de travail, et un nom pour chaque pack de règles, dans la liste et sur les tuiles Ajouter.

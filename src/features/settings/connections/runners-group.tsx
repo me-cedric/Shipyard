@@ -11,7 +11,7 @@ import { StatePill } from "@/ui/molecules/setup-controls";
 import { runnerKeys } from "./keys";
 
 /**
- * The agent CLIs on this machine, one row each: ready, or missing with its install. No manual
+ * The agent CLIs on this machine, one row each: its sign-in state, or missing with its install. No manual
  * step. The versions and Detect are in `RunnersMore`.
  */
 export function RunnersGroup() {
@@ -56,6 +56,9 @@ export function RunnersGroup() {
 						</ConfirmButton>
 					) : r.auth === "signedOut" ? (
 						<StatePill state="fix">{t.settings.signIn.signedOut}</StatePill>
+					) : r.auth === "notChecked" ? (
+						// The same word as the sign-in row of Models and rules (`spec:provider-sign-in#REQ-004`).
+						<StatePill state="off">{t.settings.signIn.notChecked}</StatePill>
 					) : (
 						<StatePill state="ready" />
 					)}

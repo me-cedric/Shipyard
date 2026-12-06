@@ -60,7 +60,9 @@ async function expectHeader(space: SpaceId, tab: string, title: string) {
 	// The first run is headed by its step bar, not by a tab icon.
 	if (title === en.projects.job) return expect(slot).toHaveAttribute("role", "img");
 	// Look pass 1: the title row has no icon tile, and a page shows one section switch at most.
-	expect(slot?.querySelector("svg") ?? null).toBeNull();
+	// The page "No project is open" shows the app mark there: it is the mark of the app, not a tab icon.
+	const tile = slot?.matches("[data-app-mark]") ? null : slot?.querySelector("svg");
+	expect(tile ?? null).toBeNull();
 	expect(
 		within(screen.getByRole("main")).queryAllByRole("navigation", { name: en.nav.tabs }).length,
 	).toBeLessThanOrEqual(1);

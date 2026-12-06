@@ -65,7 +65,7 @@ Die Seitenspalte zeigt den Agenten (das KI-Tool, das Modell, den Schritt n von m
 
 ### Auftrag
 
-Auftrag zeigt die Fakten des Tickets und die Spezifikationsänderung des Features als Anforderungskarten, jede mit ihrem Test, und die Tickets des Features. Die Dateien der Änderung öffnen sich auf einer eigenen Seite, mit einem Link zurück zu Auftrag. Ein Formular zeigt jeden Teil der Änderung mit seinem Zustand: fehlt, Entwurf oder fertig. Eine Rohtextansicht gibt es auch. Klicken Sie auf Validieren: Jedes Problem zeigt sich an seinem Teil, mit seiner Zeile. Folgen Sie dem nächsten Schritt, den die App zeigt, zum Beispiel die Arbeit in Tickets aufteilen. Eine Änderung nimmt ihren Titel aus der ersten Überschrift ihres Vorschlags. Die Kennung bleibt der Ordnername. Ein Feature ohne Spezifikation hat Spezifikation schreiben.
+Auftrag zeigt die Fakten des Tickets und die Spezifikationsänderung des Features als Anforderungskarten, jede mit ihrem Test, und die Tickets des Features. Die Dateien der Änderung öffnen sich auf einer eigenen Seite, mit einem Link zurück zu Auftrag. Ein Formular zeigt jeden Teil der Änderung mit seinem Zustand: fehlt, Entwurf oder fertig. Eine Rohtextansicht gibt es auch. Klicken Sie auf Validieren: Jedes Problem zeigt sich an seinem Teil, mit seiner Zeile. Folgen Sie dem nächsten Schritt, den die App zeigt, zum Beispiel die Arbeit in Tickets aufteilen. Eine Änderung nimmt ihren Titel aus der ersten Überschrift ihres Vorschlags. Die Kennung bleibt der Ordnername. Ein Feature ohne Spezifikation hat Spezifikation schreiben. In der Phase Spezifikation ist Agent starten die Hauptschaltfläche oben rechts in Auftrag und Entwurf, solange kein Agent an dem Feature arbeitet.
 
 ### Entwurf
 

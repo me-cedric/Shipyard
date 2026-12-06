@@ -4,12 +4,13 @@ import { type ReactNode, useState } from "react";
 import { CloneDialog } from "@/features/projects/clone-dialog";
 import { useI18n } from "@/lib/i18n";
 import { outcomeError, useActiveProject, useProjectActions, useProjects } from "@/lib/projects";
+import { AppMark } from "@/ui/atoms/app-mark";
 import { Button } from "@/ui/atoms/button";
 import { Card } from "@/ui/molecules/card";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Loading } from "@/ui/molecules/loading";
 import { MenuList } from "@/ui/molecules/menu-button";
-import { MARK, useBare } from "./bare";
+import { useBare } from "./bare";
 
 /**
  * The page of every place that needs a project and has none: one compact centred card, without the
@@ -54,7 +55,7 @@ export function NoProject(_: { title: string; icon: ReactNode }) {
 				aria-labelledby="no-project"
 				className="flex w-full max-w-md flex-col items-center gap-5 py-12 text-center"
 			>
-				<span aria-hidden="true" className={MARK} />
+				<AppMark />
 				<h1 id="no-project" className="text-30 font-semibold text-n-12">
 					{t.workspace.moment.noProject}
 				</h1>

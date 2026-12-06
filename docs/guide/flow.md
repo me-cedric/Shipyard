@@ -65,7 +65,7 @@ The side column shows the agent (the AI tool, the model, the step as n of m, the
 
 ### Brief
 
-Brief shows the facts of the ticket and the spec change of the feature as requirement cards, each with its test, and the tickets of the feature. The files of the change open on a page of their own, with a link back to Brief. A form shows each part of the change with its state: missing, draft or done. A raw text view is also there. Click Validate: each problem shows on its part, with its line. Follow the next step that the app shows, for example split the work into tickets. A change takes its title from the first heading of its proposal. The id stays the folder name. A feature with no spec has Write the spec.
+Brief shows the facts of the ticket and the spec change of the feature as requirement cards, each with its test, and the tickets of the feature. The files of the change open on a page of their own, with a link back to Brief. A form shows each part of the change with its state: missing, draft or done. A raw text view is also there. Click Validate: each problem shows on its part, with its line. Follow the next step that the app shows, for example split the work into tickets. A change takes its title from the first heading of its proposal. The id stays the folder name. A feature with no spec has Write the spec. In the Spec stage, while no agent works on the feature, Start an agent is the main button at the top right of Brief and Design.
 
 ### Design
 

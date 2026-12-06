@@ -65,7 +65,7 @@ La columna lateral muestra el agente (la herramienta de IA, el modelo, el paso n
 
 ### Encargo
 
-Encargo muestra los datos del ticket y el cambio de especificación de la funcionalidad como tarjetas de requisito, cada una con su prueba, y los tickets de la funcionalidad. Los archivos del cambio se abren en una página propia, con un enlace de vuelta a Encargo. Un formulario muestra cada parte del cambio con su estado: falta, borrador o terminada. También hay una vista de texto sin formato. Haz clic en Validar: cada problema se muestra en su parte, con su línea. Sigue el paso siguiente que la aplicación muestra, por ejemplo dividir el trabajo en tickets. Un cambio toma su título del primer encabezado de su propuesta. El identificador sigue siendo el nombre de la carpeta. Una funcionalidad sin especificación tiene Escribir la especificación.
+Encargo muestra los datos del ticket y el cambio de especificación de la funcionalidad como tarjetas de requisito, cada una con su prueba, y los tickets de la funcionalidad. Los archivos del cambio se abren en una página propia, con un enlace de vuelta a Encargo. Un formulario muestra cada parte del cambio con su estado: falta, borrador o terminada. También hay una vista de texto sin formato. Haz clic en Validar: cada problema se muestra en su parte, con su línea. Sigue el paso siguiente que la aplicación muestra, por ejemplo dividir el trabajo en tickets. Un cambio toma su título del primer encabezado de su propuesta. El identificador sigue siendo el nombre de la carpeta. Una funcionalidad sin especificación tiene Escribir la especificación. En la etapa Spec, mientras ningún agente trabaja en la funcionalidad, Iniciar un agente es el botón principal arriba a la derecha de Encargo y Diseño.
 
 ### Diseño
 

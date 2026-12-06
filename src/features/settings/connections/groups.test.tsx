@@ -40,7 +40,8 @@ describe("Settings / Connections / Runners", () => {
 		await user.click(
 			await within(gemini).findByRole("button", { name: /to install Gemini CLI\?$/ }),
 		);
-		await waitFor(() => expect(within(gemini).getByText("Ready")).toBeInTheDocument());
+		// Gemini CLI has no status command: its sign-in is not checked, as on Models and rules.
+		await waitFor(() => expect(within(gemini).getByText("Not checked")).toBeInTheDocument());
 		expect(within(gemini).queryByRole("button", { name: /Install/ })).toBeNull();
 	});
 });

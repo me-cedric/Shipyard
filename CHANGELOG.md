@@ -1,6 +1,10 @@
 # Changelog
 
 ## [0.3.1]
+- Library / Network flows says Building blocks where it said Bricks, in the switch, the card, the fields and the matrix.
+- Setup / This computer: an AI tool whose sign-in Shipyard cannot check says Not checked on AI tools and connections, as on Models and rules, and no longer Ready.
+- A feature in the Spec stage with no agent yet shows Start an agent as the main button at the top right of Brief and Design.
+- The first run and the page No project is open show the ship of the app icon as the app mark.
 - Words say what happens: the question before a project closes offers Keep them working and close; Submit review offers Approve, Ask for changes and Comment, the words and the order of the review panel; the fourth view of Flow is Finished, so Done names only the end state; the impact report says Copy the digest.
 - Crew names an agent at work by its step, as the card of the feature in Flow does: Builder, not Worker, on the Agents cards and in Live.
 - Setup shows a plain name where it showed an id: Work in small steps for a working rule, and Node development container, Guidance for specs and Security scan for the rule packs, on the list and on the Add tiles.

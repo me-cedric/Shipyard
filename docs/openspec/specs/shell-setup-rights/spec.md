@@ -28,7 +28,7 @@ The design shows twelve controls of the shell, Setup, sessions and rights that t
 - REQ-009: Feedback SHALL have Attach a file. The app SHALL still send nothing. Attach a file SHALL show the file in the file manager beside the text of the feedback.
 - REQ-010: The card "Shipyard needs N permissions" SHALL show at the first launch and each time a permission is missing. It SHALL list the missing permissions of the kinds Notifications and Files of your projects, each with Allow, with Later and Allow all. It SHALL NOT probe the keychain.
 - REQ-011: Rights SHALL have a setting for each role that lists the places the role sees. A place that a role does not see SHALL be hidden. Each role SHALL start with the places of the design hidden. A personal role that Shipyard does not know SHALL hide no place. The default rights SHALL NOT change.
-- REQ-012: When a person closes a project while agents work, the app SHALL ask with Cancel, Stop them and close, and Keep them working. Keep them working SHALL let the runs go on with no project open.
+- REQ-012: When a person closes a project while agents work, the app SHALL ask with Cancel, Stop them and close, and Keep them working and close. Keep them working and close SHALL let the runs go on with no project open.
 
 ### Non-Goals
 
@@ -273,7 +273,7 @@ Screen: SCR-025
 
 ### Requirement: REQ-012 Ask before a project closes
 
-When a person closes a project while agents work, the app SHALL ask with Cancel, Stop them and close, and Keep them working. Keep them working SHALL let the runs go on with no project open.
+When a person closes a project while agents work, the app SHALL ask with Cancel, Stop them and close, and Keep them working and close. Keep them working and close SHALL let the runs go on with no project open.
 
 Design control: F46
 
@@ -288,5 +288,5 @@ Screen: SCR-096
 #### Scenario: Keep them
 
 - GIVEN 2 agents work
-- WHEN the person selects Keep them working
+- WHEN the person selects Keep them working and close
 - THEN the project closes and the runs go on

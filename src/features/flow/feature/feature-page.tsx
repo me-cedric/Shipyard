@@ -116,6 +116,13 @@ function Page({
 		!!item &&
 		(ticket || (!parts.change && !parts.pr && (parts.run ? scope?.run.state === "Blocked" : true)));
 	const mode = planning ? "plan" : ticketPage ? "ticket" : undefined;
+	// The Spec stage with no agent yet: Brief and Design show its next step as the main action of
+	// the page. The other sections have it in their empty state.
+	const start =
+		!mode &&
+		feature.stage === "spec" &&
+		!parts.run &&
+		(section === "brief" || section === "design");
 	const happened = useHappenedState();
 	const url = webUrl(scope?.run.url ?? item?.url ?? "");
 	const menu: MenuButtonItem[] = [
@@ -183,6 +190,7 @@ function Page({
 							{feature.title || (pull?.d?.title ?? "")}
 						</h1>
 						{mode === "ticket" && item ? <EditTitle item={item} /> : null}
+						{start ? <StartAgent parts={parts} /> : null}
 						<MenuButton iconOnly label={t.ui.more} icon={<MoreIcon />} items={menu} />
 					</div>
 				</div>

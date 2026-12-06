@@ -46,7 +46,7 @@ Today
 
 Flow and one feature
 
-- REQ-010: Flow SHALL show each feature once, in one of five stages: Idea, Spec, Build, Review, Ready. Each run state of the engine SHALL map to one stage and, when it applies, to one mark: needs you, blocked or stopped. Flow SHALL have four views: Flow, List, Done and Health.
+- REQ-010: Flow SHALL show each feature once, in one of five stages: Idea, Spec, Build, Review, Ready. Each run state of the engine SHALL map to one stage and, when it applies, to one mark: needs you, blocked or stopped. Flow SHALL have four views: Flow, List, Finished and Health.
 - REQ-011: A feature card in Flow SHALL show three facts at most: the title, who works on it, and its state. The attention colour SHALL show only where a person must act.
 - REQ-012: One feature page SHALL join the ticket, the spec change, the agent work, the pull request and the checks of the feature. It SHALL show the stage line and the sections Story, Brief, Design, Changes, Checks and Chat.
 - REQ-013: When an agent needs approvals for one intent, the feature page and Today SHALL show one question that names each effect. The person SHALL be able to approve each effect alone. "Do not ask again for this recipe" SHALL store a durable permission for that recipe.
@@ -256,7 +256,7 @@ Screen: SCR-001
 
 ### Requirement: REQ-010 Five stages
 
-Flow SHALL show each feature once in one of the stages Idea, Spec, Build, Review and Ready, SHALL map each run state to a stage and a mark, and SHALL have the views Flow, List, Done and Health.
+Flow SHALL show each feature once in one of the stages Idea, Spec, Build, Review and Ready, SHALL map each run state to a stage and a mark, and SHALL have the views Flow, List, Finished and Health.
 
 Screen: SCR-006
 
@@ -622,6 +622,7 @@ Screen: SCR-041
 - GIVEN a run, a review and an estimate at work
 - WHEN the person opens each session in Crew / Sessions
 - THEN each one has its own stop
+
 ### Requirement: REQ-034 Library sub-pages with an address
 
 Each sub-page of Library that the design shows as a full page SHALL have its own address under `/library/` and a back link, and SHALL NOT be a dialog or a side panel.

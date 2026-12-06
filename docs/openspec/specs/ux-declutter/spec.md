@@ -92,7 +92,7 @@ Pull requests (third pass, 2026-11-12)
 - REQ-046: The Files changed tab SHALL use the same file rows, tree, counts and diff component as Code / Local changes where they show the same things, and the same collapsed file list as the run page. The diff component SHALL show line numbers.
 - REQ-047: The conversation SHALL show the general comments of the pull request and its review threads, in time order, as Markdown, with the author and the time. A write box SHALL post a general comment. A comment of the forge SHALL show after the forge answers. The conversation SHALL say when a forge returned only the newest comments.
 - REQ-048: A review thread SHALL show its file and line, its comments, and a Resolved mark. A person SHALL reply to a thread and SHALL resolve or reopen it with one click each. A thread with more comments than the forge returned SHALL say so. GitLab and GitHub say when the review threads are cut.
-- REQ-049: A person SHALL add a comment to a line of the new file on the Files changed tab with a button in the line gutter. The button SHALL show on the row that is hovered or current, not on every row; the diff is one tab stop and the arrow keys move the current row. The comment SHALL join a pending review kept on this computer. The page SHALL show the number of pending comments with Submit review and Discard. Submit review SHALL post all of them with one verdict: Comment, Approve or Request changes. A person SHALL also post one comment at once. Comments are on the new side of the diff only. A single comment is posted as a one-comment review. Cancel asks when the box has text. A partial result clears what was sent and keeps the rest.
+- REQ-049: A person SHALL add a comment to a line of the new file on the Files changed tab with a button in the line gutter. The button SHALL show on the row that is hovered or current, not on every row; the diff is one tab stop and the arrow keys move the current row. The comment SHALL join a pending review kept on this computer. The page SHALL show the number of pending comments with Submit review and Discard. Submit review SHALL post all of them with one verdict: Approve, Ask for changes or Comment, in this order and with the words of the review panel. A person SHALL also post one comment at once. Comments are on the new side of the diff only. A single comment is posted as a one-comment review. Cancel asks when the box has text. A partial result clears what was sent and keeps the rest.
 - REQ-050: A pending review SHALL stay on this computer until the person submits or discards it. It SHALL survive a restart. The review SHALL be kept in the local storage of this computer. When the storage refuses a write, the page SHALL say "This comment is not saved on this computer" and keep the comment in memory. A line that the pull request no longer has SHALL keep its comment text visible so that no text is lost, and a comment on a file that left the pull request SHALL stay reachable.
 - REQ-051: When a forge refuses a comment, a reply or a whole review, the page SHALL show the refusal text and SHALL keep every pending comment. A comment that the code host cannot place on a line SHALL go into the review text, and a notice SHALL say so. Azure DevOps SHALL post an inline comment in the review body with its file and line. A pull request with more than 100 files SHALL show them, up to 3000 files.
 - REQ-052: Reply, resolve, inline comment, submit review and general comment SHALL need a click of a person and the right to write to the code host. A person without it SHALL see each control off with its reason.
@@ -711,13 +711,19 @@ A review thread SHALL show its file and line, its comments, and a Resolved mark.
 
 ### Requirement: REQ-049 Inline comments
 
-A person SHALL add a comment to a line of the new file on the Files changed tab with a button in the line gutter. The comment SHALL join a pending review kept on this computer. The page SHALL show the number of pending comments with Submit review and Discard. Submit review SHALL post all of them with one verdict: Comment, Approve or Request changes. A person SHALL also post one comment at once.
+A person SHALL add a comment to a line of the new file on the Files changed tab with a button in the line gutter. The comment SHALL join a pending review kept on this computer. The page SHALL show the number of pending comments with Submit review and Discard. Submit review SHALL post all of them with one verdict: Approve, Ask for changes or Comment, in this order and with the words of the review panel. A person SHALL also post one comment at once.
 
 #### Scenario: Inline comments
 
 - GIVEN two pending comments on two lines
 - WHEN the person clicks Submit review and picks Comment
 - THEN the forge receives one review with both comments and the pending list is empty
+
+#### Scenario: Verdict words
+
+- GIVEN a pull request with one pending comment
+- WHEN the person clicks Submit review
+- THEN the dialog shows Approve, Ask for changes and Comment, in this order
 
 #### Scenario: Gutter button
 - GIVEN the Files changed tab

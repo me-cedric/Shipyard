@@ -325,7 +325,7 @@
     {
       "id": "SCR-029",
       "slug": "no-project",
-      "title": "No project is open: a bare page without the rail and the top row, with one card that holds New project and Open a project (a menu with the recent projects, Projects, Open a folder and Get a project from the code host)",
+      "title": "No project is open: a bare page without the rail and the top row, with one card that holds the app mark, New project and Open a project (a menu with the recent projects, Projects, Open a folder and Get a project from the code host)",
       "artifacts": [
         "spec:shell",
         "spec:ux-declutter",
@@ -337,7 +337,7 @@
     {
       "id": "SCR-030",
       "slug": "first-run",
-      "title": "First run, at a first launch only: a bare page without the rail and the top row, with the step bar, the role question as tiles (with \"I only look\") and Continue, then the start step (open a folder, clone, new project, the recent projects), then the clone step",
+      "title": "First run, at a first launch only: a bare page without the rail and the top row, with the app mark, the step bar, the role question as tiles (with \"I only look\") and Continue, then the start step (open a folder, clone, new project, the recent projects), then the clone step",
       "artifacts": [
         "spec:shell",
         "spec:ux-declutter",
@@ -506,7 +506,7 @@
     {
       "id": "SCR-062",
       "slug": "setup-computer",
-      "title": "Setup / This computer: the cards AI tools, Model providers, MCP servers, Outside agents and Security, and Repair next to the section switch",
+      "title": "Setup / This computer: the cards AI tools (Ready, Signed out or Not checked), Model providers, MCP servers, Outside agents and Security, and Repair next to the section switch",
       "artifacts": [
         "spec:app-redesign",
         "adr:0023"
@@ -623,7 +623,7 @@
     {
       "id": "SCR-073",
       "slug": "library-network-flows",
-      "title": "Library / Network flows: the list From, To and Why, Bricks and hosts with Open the full matrix, the card Linked, the switch Flows and Bricks, Edit as text and Add a flow",
+      "title": "Library / Network flows: the list From, To and Why, Building blocks and hosts with Open the full matrix, the card Linked, the switch Flows and Building blocks, Edit as text and Add a flow",
       "artifacts": [
         "spec:design",
         "spec:app-redesign",
@@ -757,7 +757,7 @@
     {
       "id": "SCR-085",
       "slug": "feature-brief",
-      "title": "Flow / Feature, Brief: what the feature must do as requirement cards with their tests, the ticket and the spec change, Check with the problems found, and the files of the change",
+      "title": "Flow / Feature, Brief: what the feature must do as requirement cards with their tests, the ticket and the spec change, Check with the problems found, the files of the change, and Start an agent at the top right in the Spec stage with no agent",
       "artifacts": [
         "spec:specs",
         "spec:work",

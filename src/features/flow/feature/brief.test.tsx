@@ -22,6 +22,8 @@ describe("Feature page / Brief", () => {
 		);
 		expect(must.getByText("Expire a token").closest("li")).toHaveTextContent("No test yet");
 		expect(must.getByRole("button", { name: "Add a requirement" })).toBeVisible();
+		// The Spec stage with no agent yet: the next step is the one main action of the page.
+		expect(screen.getByRole("button", { name: "Start an agent" })).toBeVisible();
 		expect(must.getByRole("button", { name: "Test plan" })).toBeVisible();
 		const linked = within(screen.getByRole("region", { name: "Linked" }));
 		expect(linked.getByRole("link", { name: "Files of the change" })).toBeVisible();

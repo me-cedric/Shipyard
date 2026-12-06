@@ -20,6 +20,3 @@ export function useBare() {
 		};
 	}, [claim, page]);
 }
-
-/** The app mark of a bare page. */
-export const MARK = "size-14 shrink-0 rounded-lg bg-accent";

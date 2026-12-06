@@ -53,7 +53,7 @@ Delegation only sets a label. It has no run engine, no worktree per agent and no
 - REQ-024: The system SHALL offer a kill switch per run and one global kill switch. The run switch SHALL move the run to `Cancelled`. The global switch SHALL cancel every active run on this machine and stop pickup until a person turns it off.
 - REQ-025: The system SHALL keep four switches in `.shipyard/automation.yaml`: `push`, `pull_request`, `tracker_transition` and `tracker_comment`. All four SHALL be on by default, and a project admin SHALL turn each one off in Settings / Project, group Automation. That group SHALL be the one editor of `.shipyard/automation.yaml`. All on. A force push and a merge still wait for a person. An admin turns a switch off per project, and each write of that switch then waits for one click in Home / Inbox. A person with `project.settings` SHALL also be able to allow exactly the kinds of the effects of one approval question (`transition`, `labels`, `comment`, `push`, `open_pr`, `resolve_threads`) for the runs of one workflow only (`recipe_writes`, `spec:app-redesign#REQ-013`), and to remove each kind of it in that group. A write that already waits SHALL keep its question: a permission applies to the writes that come later. Remove SHALL take effect with Save. A save of that group SHALL never add a kind or a workflow to `recipe_writes`. A push with force with lease SHALL get no such permission.
 - REQ-026: A rejected tracker write is skipped. A rejected push or pull request escalates.
-- REQ-027: Flow SHALL show each feature once in one of the stages Idea, Spec, Build, Review and Ready, each with a count, and SHALL have the views Flow, List, Done and Health. The view SHALL have one primary action. Each feature SHALL sit in the stage that REQ-038 gives. Done SHALL list every ended feature, newest end first.
+- REQ-027: Flow SHALL show each feature once in one of the stages Idea, Spec, Build, Review and Ready, each with a count, and SHALL have the views Flow, List, Finished and Health. The view SHALL have one primary action. Each feature SHALL sit in the stage that REQ-038 gives. Finished SHALL list every ended feature, newest end first.
 - REQ-028: The run view SHALL show the workflow DAG with the live state of each step. It SHALL also show the event tail, the diff of the worktree and the cost. It SHALL offer the kill switch of the run.
 - REQ-029: Factory / Workflows SHALL list the workflows with their steps and SHALL edit the same files as REQ-010. It SHALL show a validation error with its line.
 - REQ-030: Crew SHALL show the live work as rows. A row SHALL show the agent, the feature and its state, and the files and specs that the agent reads and changes, never a raw ref. The raw ref SHALL be the tooltip and the item Copy ref of the menu of the agent. The address of the agents map SHALL open this view.
@@ -670,7 +670,7 @@ A write without its switch SHALL become an approval in Home / Inbox that names t
 
 ### Requirement: REQ-027 Runs view
 
-Flow SHALL show each feature once in one of the stages Idea, Spec, Build, Review and Ready, each with a count, and SHALL have the views Flow, List, Done and Health. The view SHALL have one primary action. Each feature SHALL sit in the stage that REQ-038 gives. Done SHALL list every ended feature, newest end first.
+Flow SHALL show each feature once in one of the stages Idea, Spec, Build, Review and Ready, each with a count, and SHALL have the views Flow, List, Finished and Health. The view SHALL have one primary action. Each feature SHALL sit in the stage that REQ-038 gives. Finished SHALL list every ended feature, newest end first.
 
 Screen: SCR-006
 
@@ -691,14 +691,14 @@ Screen: SCR-006
 
 #### Scenario: Ended run
 - GIVEN a feature whose run is in `Done`
-- WHEN the person opens the view Done
+- WHEN the person opens the view Finished
 - THEN the feature shows in the list
 
 #### Scenario: Failed run
 - GIVEN the latest run of a ticket is in `Failed`
 - WHEN the person opens Flow
 - THEN the feature shows in Build with the mark stopped, and its menu starts the run again
-- AND the run shows in Done
+- AND the run shows in Finished
 
 ### Requirement: REQ-028 Run view
 

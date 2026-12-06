@@ -65,7 +65,7 @@ La colonne latérale montre l'agent (l'outil d'IA, le modèle, l'étape n sur m,
 
 ### Cahier
 
-Cahier montre les faits du ticket et le changement de spec de la fonctionnalité comme des cartes d'exigence, chacune avec son test, et les tickets de la fonctionnalité. Les fichiers du changement s'ouvrent sur une page à part, avec un lien de retour vers Cahier. Un formulaire montre chaque partie du changement avec son état : manquante, brouillon ou terminée. Une vue en texte brut existe aussi. Cliquez sur Valider : chaque problème s'affiche sur sa partie, avec sa ligne. Suivez l'étape suivante que l'application montre, par exemple découper le travail en tickets. Un changement prend son titre dans le premier titre de sa proposition. L'identifiant reste le nom du dossier. Une fonctionnalité sans spec a Écrire la spec.
+Cahier montre les faits du ticket et le changement de spec de la fonctionnalité comme des cartes d'exigence, chacune avec son test, et les tickets de la fonctionnalité. Les fichiers du changement s'ouvrent sur une page à part, avec un lien de retour vers Cahier. Un formulaire montre chaque partie du changement avec son état : manquante, brouillon ou terminée. Une vue en texte brut existe aussi. Cliquez sur Valider : chaque problème s'affiche sur sa partie, avec sa ligne. Suivez l'étape suivante que l'application montre, par exemple découper le travail en tickets. Un changement prend son titre dans le premier titre de sa proposition. L'identifiant reste le nom du dossier. Une fonctionnalité sans spec a Écrire la spec. À l'étape Spec, tant qu'aucun agent ne travaille sur la fonctionnalité, Lancer un agent est le bouton principal en haut à droite de Cahier et de Conception.
 
 ### Conception
 

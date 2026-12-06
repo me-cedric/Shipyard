@@ -2,6 +2,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { format, useI18n } from "@/lib/i18n";
 import { type Theme, usePrefs } from "@/lib/prefs";
 import { AnimatedIcon } from "../atoms/animated-icon";
+import { AppMark } from "../atoms/app-mark";
 import { Avatar } from "../atoms/avatar";
 import { Badge } from "../atoms/badge";
 import { Button } from "../atoms/button";
@@ -308,6 +309,9 @@ function Atoms() {
 			</Row>
 			<Row name="Skeleton">
 				<Skeleton className="h-row w-48" />
+			</Row>
+			<Row name="AppMark">
+				<AppMark />
 			</Row>
 			<Row name="LiveDot, Progress">
 				<LiveDot label={t.status.active} />

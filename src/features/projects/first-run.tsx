@@ -1,12 +1,13 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { type ComponentType, useEffect, useRef, useState } from "react";
-import { MARK, useBare } from "@/features/shell/bare";
+import { useBare } from "@/features/shell/bare";
 import { format, useI18n } from "@/lib/i18n";
 import { commands, pickFolder, unwrap } from "@/lib/ipc";
 import { type Role, usePrefs } from "@/lib/prefs";
 import { outcomeError, type ProjectOutcome, useProjectActions, useProjects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { AppMark } from "@/ui/atoms/app-mark";
 import { Button } from "@/ui/atoms/button";
 import { Input } from "@/ui/atoms/input";
 import { StatusDot } from "@/ui/atoms/status-dot";
@@ -218,7 +219,7 @@ export function FirstRun() {
 
 	return (
 		<div className="flex min-h-full flex-col items-center justify-center gap-9 px-4 py-12">
-			<span aria-hidden="true" className={MARK} />
+			<AppMark />
 			<StepBar
 				total={steps.length}
 				current={steps.indexOf(step) + 1}
