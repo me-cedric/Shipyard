@@ -69,7 +69,7 @@ export const shellFnEs: typeof shellFnEn = {
 		title: "Agentes aún trabajando: {count}",
 		titleOne: "1 agente sigue trabajando",
 		stop: "Detenerlos y cerrar",
-		keep: "Dejarlos trabajar",
+		keep: "Dejarlos trabajar y cerrar",
 		cancel: "Cancelar",
 	},
 };

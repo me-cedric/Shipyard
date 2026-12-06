@@ -2,7 +2,7 @@
 
 Flujo muestra cada funcionalidad una vez, de la idea a la fusión. Una funcionalidad une un ticket del gestor de tickets, un cambio de especificación, el trabajo de un agente y una pull request. La aplicación guarda una copia de los tickets, así que Flujo se abre también sin red.
 
-El selector tiene cuatro secciones: Flujo, Lista, Hecho y Salud. Flujo es el tablero. Tiene cinco etapas:
+El selector tiene cuatro secciones: Flujo, Lista, Finalizadas y Salud. Flujo es el tablero. Tiene cinco etapas:
 
 | Etapa | Qué hay |
 |---|---|
@@ -47,9 +47,9 @@ Lista muestra las mismas funcionalidades en una tabla: el título, la etapa, qui
 - Marcar para el agente: un clic da el ticket a los agentes.
 - Nuevo cambio, en Más, empieza un cambio de especificación. Dale un título sencillo: la aplicación crea el identificador a partir del título. Desde un ticket crea el cambio con el título del ticket, pone el texto del ticket en la propuesta y te lleva a la rama `specs/<id>`, para que el cambio quede aparte del código.
 
-## Hecho
+## Finalizadas
 
-Hecho contiene las funcionalidades listas y el historial de las ejecuciones: cada ejecución terminada y cada ejecución anterior de un ticket, el final más reciente primero. Buscar una funcionalidad terminada tiene su propio campo en Hecho. Más añade o quita columnas. Haz clic en una fila para abrir su funcionalidad. La última ejecución fallida de un ticket queda también en el tablero, con Reintentar.
+Finalizadas contiene las funcionalidades listas y el historial de las ejecuciones: cada ejecución terminada y cada ejecución anterior de un ticket, el final más reciente primero. Buscar una funcionalidad terminada tiene su propio campo en Finalizadas. Más añade o quita columnas. Haz clic en una fila para abrir su funcionalidad. La última ejecución fallida de un ticket queda también en el tablero, con Reintentar.
 
 ## La página de una funcionalidad
 
@@ -83,7 +83,7 @@ La columna estrecha muestra los revisores con sus veredictos, los tickets y las 
 
 Archivos: cada archivo empieza plegado, con su ruta, su estado y sus líneas añadidas y quitadas. Haz clic en un archivo para leer su diff. El árbol de la izquierda tiene un filtro. Expandir todo abre los 30 primeros archivos que coinciden con el filtro, y luego la acción dice «Expandir los 30 siguientes». Marca la casilla de un archivo para marcarlo como visto. El número de archivos vistos queda en este ordenador, para esta pull request y este commit de cabeza.
 
-Comentarios en líneas: el «+» en el margen de una línea añade un comentario a esa línea. Se muestra en las líneas que la pull request añadió o dejó igual, nunca en las líneas quitadas. Añadir a la revisión añade el comentario a tu revisión pendiente. Publicar solo este comentario lo publica enseguida. La revisión pendiente queda en este ordenador hasta que la envías o la descartas, y sobrevive a un reinicio. Enviar revisión abre un diálogo: elige Comentar, Aprobar o Solicitar cambios. Solicitar cambios necesita un texto de revisión. Una revisión acepta 100 comentarios como máximo.
+Comentarios en líneas: el «+» en el margen de una línea añade un comentario a esa línea. Se muestra en las líneas que la pull request añadió o dejó igual, nunca en las líneas quitadas. Añadir a la revisión añade el comentario a tu revisión pendiente. Publicar solo este comentario lo publica enseguida. La revisión pendiente queda en este ordenador hasta que la envías o la descartas, y sobrevive a un reinicio. Enviar revisión abre un diálogo: elige Aprobar, Pedir cambios o Comentar. Pedir cambios necesita un texto de revisión. Una revisión acepta 100 comentarios como máximo.
 
 Un comentario que la plataforma de código no puede colocar en una línea va al texto de la revisión, y un aviso dice cuántos. Cuando la plataforma de código publica solo una parte de la revisión, la página conserva los otros comentarios como pendientes. Azure DevOps pone cada comentario en el texto de la revisión, con su archivo y su línea. Las respuestas, Resolver, el «+», Enviar revisión y Comentar necesitan el derecho de escribir en la plataforma de código. Sin él, cada control está desactivado y dice por qué.
 

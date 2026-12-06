@@ -282,3 +282,15 @@ describe("Settings / Agents and rules: a model for each agent role", () => {
 		await expect(unwrap(commands.roleModelSet("../x", "mid"))).rejects.toBeDefined();
 	});
 });
+
+describe("Settings / Agents and rules: working rules", () => {
+	it("shows a plain name for a known rule and the raw title for an unknown one", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		const rules = mockState().extensions.entries;
+		const known = rules.find((e) => e.id === "small-steps") as (typeof rules)[0];
+		rules.push({ ...known, id: "new-rule", title: "new-rule" });
+		mountApp("/setup/computer?page=models");
+		expect(await screen.findByRole("switch", { name: "Work in small steps" })).toBeInTheDocument();
+		expect(screen.getByRole("switch", { name: "new-rule" })).toBeInTheDocument();
+	});
+});

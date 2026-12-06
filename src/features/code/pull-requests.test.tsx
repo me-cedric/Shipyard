@@ -490,7 +490,7 @@ describe("Code / Now, the pull requests", () => {
 		await toChat();
 		await user.click(await screen.findByRole("button", { name: "Submit review" }));
 		const dialog = await screen.findByRole("dialog");
-		await user.click(within(dialog).getByRole("radio", { name: "Request changes" }));
+		await user.click(within(dialog).getByRole("radio", { name: "Ask for changes" }));
 		await user.click(within(dialog).getByRole("button", { name: "Submit review" }));
 		expect(await within(dialog).findByRole("alert")).toHaveTextContent("some text");
 		await user.click(within(dialog).getByRole("button", { name: "Close" }));
@@ -879,7 +879,7 @@ describe("Pull request conversation", () => {
 		await user.type(screen.getByRole("textbox", { name: "Comment" }), "  ");
 		await user.click(screen.getByRole("button", { name: "Submit review" }));
 		const dialog = await screen.findByRole("dialog");
-		await user.click(within(dialog).getByRole("radio", { name: "Request changes" }));
+		await user.click(within(dialog).getByRole("radio", { name: "Ask for changes" }));
 		await user.click(within(dialog).getByRole("button", { name: "Submit review" }));
 		expect(await within(dialog).findByRole("alert")).toHaveTextContent("some text");
 		await user.click(within(dialog).getByRole("button", { name: "Close" }));

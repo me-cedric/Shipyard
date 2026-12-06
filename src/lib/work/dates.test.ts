@@ -26,6 +26,7 @@ describe("dates", () => {
 		expect(parseDuration("soon")).toBeNull();
 		expect(formatMinutes(150)).toBe("2h30");
 		expect(formatMinutes(45)).toBe("45m");
+		expect(formatMinutes(0)).toBe("0h");
 		expect(formatMinutes(120)).toBe("2h");
 	});
 

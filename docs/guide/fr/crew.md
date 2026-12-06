@@ -2,7 +2,7 @@
 
 L'équipe réunit les personnes et les agents du projet. Le sélecteur a cinq sections : Équipe, Recettes, Sessions, Dépenses et Droits. L'interrupteur Agents actifs est dans l'en-tête d'Équipe : désactivé, il arrête chaque agent et empêche les nouvelles exécutions. Arrêter tous les agents est dans Dépenses : il arrête chaque agent en cours et laisse les agents actifs, donc une nouvelle exécution peut démarrer.
 
-Équipe s'ouvre sur les cartes. Personnes montre chaque personne en carte : le travail en cours, la charge, le rôle, les jours par semaine et les compétences. Agents montre chaque rôle d'agent avec son travail en cours. La page montre aussi les dépenses du travail ouvert et les recettes.
+Équipe s'ouvre sur les cartes. Personnes montre chaque personne en carte : le travail en cours, la charge, le rôle, les jours par semaine et les compétences. Agents montre chaque agent au travail avec son travail en cours. L'agent porte le nom de son étape, par exemple Constructeur, comme sur la carte de la fonctionnalité dans Flux. La page montre aussi les dépenses du travail ouvert et les recettes.
 
 - Cliquez sur Membre pour ajouter une personne. Cliquez sur une carte pour ouvrir la page d'une personne.
 - Sur la page d'une personne, saisissez le nom, l'identifiant, les e-mails et les comptes de l'outil de suivi et de l'hébergeur de code. Choisissez un rôle : les droits du rôle s'affichent avant l'enregistrement. Cochez admin pour les personnes qui gèrent l'équipe. Retirer de l'équipe est sur la même page.

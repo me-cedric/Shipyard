@@ -10,7 +10,7 @@ Die Schaltflächen der Seite sind Projekte importieren (sie öffnet Einrichtung 
 2. Oder klicken Sie auf Ordner öffnen und wählen Sie den Ordner Ihres Projekts. Wenn der Ordner noch kein Projekt ist, klicken Sie auf Zum Projekt machen.
 3. Oder klicken Sie auf Von der Code-Plattform klonen und geben Sie die Adresse an.
 
-Schließen fragt zuerst, wenn Agenten für das Projekt arbeiten: Abbrechen, Stoppen und schließen oder Weiterarbeiten lassen. Weiterarbeiten lassen schließt das Projekt, und die Läufe gehen weiter.
+Schließen fragt zuerst, wenn Agenten für das Projekt arbeiten: Abbrechen, Stoppen und schließen oder Weiterarbeiten lassen und schließen. Weiterarbeiten lassen und schließen schließt das Projekt, und die Läufe gehen weiter.
 
 ## Neues Projekt
 

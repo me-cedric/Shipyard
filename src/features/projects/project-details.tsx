@@ -20,7 +20,8 @@ export function ProjectFolder() {
 	if (!active) return null;
 	return (
 		<SetupRow label={t.projects.details.folder}>
-			<span className="rounded-md border border-n-7 bg-surface-1 px-3.5 py-2 font-mono text-ui">
+			{/* The margin is the chevron and the gap of the rows that open: the boxes end on one line. */}
+			<span className="mr-8 rounded-md border border-n-7 bg-surface-1 px-3.5 py-2 font-mono text-ui">
 				{active.path}
 			</span>
 		</SetupRow>

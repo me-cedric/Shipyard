@@ -20,7 +20,7 @@ export type Verdict = "comment" | "approve" | "request_changes";
 export type ReviewDraft = { text: string; verdict: Verdict; posted: string[] };
 /** The most notes that one review takes (the backend limit). */
 const MAX_NOTES = 100;
-const VERDICTS: Verdict[] = ["comment", "approve", "request_changes"];
+const VERDICTS: Verdict[] = ["approve", "request_changes", "comment"];
 
 /**
  * Submit review (REQ-049, REQ-051): one verdict, the review text and the pending line comments, sent as
@@ -104,13 +104,13 @@ export function SubmitReview({
 		>
 			<fieldset className="flex flex-wrap gap-2 border-0 p-0">
 				<legend className="sr-only">{r.verdict}</legend>
-				{VERDICTS.map((v, i) => (
+				{VERDICTS.map((v) => (
 					<label
 						key={v}
 						className="flex h-8 cursor-pointer items-center gap-2 rounded-lg border bg-surface-2 px-3 text-ui text-n-12 has-disabled:opacity-50 has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-[length:var(--focus-width,2px)] has-focus-visible:outline-accent"
 					>
 						<input
-							ref={i === 0 ? first : undefined}
+							ref={v === verdict ? first : undefined}
 							type="radio"
 							name="review-verdict"
 							value={v}

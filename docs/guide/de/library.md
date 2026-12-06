@@ -91,7 +91,7 @@ Daten zeigt die Datenmodelle: die Tabellen und die Links zwischen ihnen. Tabelle
 
 ### Netzwerkflüsse
 
-Netzwerkflüsse listet die Netzwerkflüsse als Tabelle: von wo, nach wo, der Port und das Protokoll. Fügen Sie eine Zeile hinzu, ändern oder entfernen Sie sie, dann speichern Sie. Jede Zeile hat Von, Nach und Warum. Der Umschalter Flüsse und Bausteine und die Karte Bausteine und Hosts zeigen die anderen Ansichten. Ganze Matrix öffnen öffnet `/library/flows/matrix`: eine Seite mit dem Link Netzwerkflüsse zurück, Filter-Chips, Host finden und einer Zeile je Fluss (Erlauben oder Verweigern), mit Bearbeiten und Entfernen im Zeilenmenü. Fluss hinzufügen steht im Menü Mehr der Matrix, und Als Text bearbeiten öffnet die Datei.
+Netzwerkflüsse listet die Netzwerkflüsse als Tabelle: von wo, nach wo, der Port und das Protokoll. Fügen Sie eine Zeile hinzu, ändern oder entfernen Sie sie, dann speichern Sie. Jede Zeile hat Von, Nach und Warum. Der Umschalter Flüsse und Bausteine und die Karte Bausteine und Hosts zeigen die anderen Ansichten. Ganze Matrix öffnen öffnet `/library/flows/matrix`: eine Seite mit dem Link Netzwerkflüsse zurück, Filter-Chips, Host finden und einer Zeile je Fluss (Erlauben oder Verweigern), mit Bearbeiten und Entfernen im Zeilenmenü. Ein Fluss ohne Port zeigt Alle. Fluss hinzufügen steht im Menü Mehr der Matrix, und Als Text bearbeiten öffnet die Datei.
 
 Mit dem Code abgleichen sucht im Code die Hosts, die er aufruft. Eine Zeile sagt Nicht im Code, wenn kein Code ihren Host aufruft, und eine Karte nennt jeden verweigerten Fluss, den der Code nutzt, mit Anzeigen und Änderung anfragen.
 

@@ -91,7 +91,7 @@ Datos muestra los modelos de datos: las tablas y los enlaces entre ellas. Buscar
 
 ### Flujos de red
 
-Flujos de red lista los flujos de red como tabla: de dónde, a dónde, el puerto y el protocolo. Añade, cambia o quita una fila, y guarda. Cada fila tiene Desde, Hasta y Por qué. El selector Flujos y Bloques y la tarjeta Bloques y hosts muestran las otras vistas. Abrir la matriz completa abre `/library/flows/matrix`: una página con el enlace Flujos de red para volver, fichas de filtro, Buscar un host y una fila por flujo (Permitir o Denegar), con Editar y Quitar en el menú de la fila. Añadir un flujo está en el menú Más de la matriz, y Editar como texto abre el archivo.
+Flujos de red lista los flujos de red como tabla: de dónde, a dónde, el puerto y el protocolo. Añade, cambia o quita una fila, y guarda. Cada fila tiene Desde, Hasta y Por qué. El selector Flujos y Bloques y la tarjeta Bloques y hosts muestran las otras vistas. Abrir la matriz completa abre `/library/flows/matrix`: una página con el enlace Flujos de red para volver, fichas de filtro, Buscar un host y una fila por flujo (Permitir o Denegar), con Editar y Quitar en el menú de la fila. Un flujo sin puerto dice Todos. Añadir un flujo está en el menú Más de la matriz, y Editar como texto abre el archivo.
 
 Comprobar con el código busca en el código los hosts que llama. Una fila dice No está en el código cuando ningún código llama a su host, y una tarjeta nombra cada flujo denegado que el código usa, con Mostrarlo y Pedir el cambio.
 

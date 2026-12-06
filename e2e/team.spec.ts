@@ -88,9 +88,11 @@ test("Crew shows the people and the agents on one page, and the live view shows 
 	await expect(people(page).getByRole("button", { name: /^Grace Hopper/ })).toContainText(
 		/Has room|\d+ days too much work/,
 	);
-	// The agent roles with their current work, then the spend and the recipes.
+	// The agents at work, named by their step as on the Flow card, then the spend and the recipes.
 	const agents = page.getByRole("list", { name: "Agents" });
-	await expect(agents.getByRole("link", { name: /^Worker/ })).toContainText(/\d at work|Needs you/);
+	await expect(agents.getByRole("link", { name: /^Builder/ })).toContainText(
+		/\d at work|Needs you/,
+	);
 	await expect(agents.getByRole("link", { name: "Budgets" })).toHaveAttribute(
 		"href",
 		"/crew/spend",

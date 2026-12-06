@@ -199,6 +199,11 @@ export const doctorEs: typeof doctorEn = {
 		adds: "Añade",
 		changes: "Cambia",
 		rulePacks: "Paquetes de reglas",
+		components: {
+			devcontainers: { node: "Contenedor de desarrollo de Node" },
+			agents: { "openspec-guidance": "Guía para las especificaciones" },
+			"devops-security": { scan: "Análisis de seguridad" },
+		},
 		make: "Hacer un plugin de este proyecto",
 		send: "Enviar a los proyectos hijos",
 		sendBtn: "Enviar",

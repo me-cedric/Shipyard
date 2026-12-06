@@ -2,7 +2,7 @@
 
 Flow shows each feature once, from the idea to the merge. A feature joins a ticket of the issue tracker, a spec change, the work of an agent and a pull request. The app keeps a copy of the tickets, so Flow also opens without a network.
 
-The switch has four sections: Flow, List, Done and Health. Flow is the board. It has five stages:
+The switch has four sections: Flow, List, Finished and Health. Flow is the board. It has five stages:
 
 | Stage | What is there |
 |---|---|
@@ -47,9 +47,9 @@ List shows the same features as one table: the title, the stage, who and the sta
 - Mark for the agent: one click gives the ticket to the agents.
 - New change, in More, starts a spec change. Give it a plain title: the app makes the id from the title. From a ticket makes the change with the ticket title, puts the ticket text in the proposal and moves you to the branch `specs/<id>`, so the change stays apart from the code.
 
-## Done
+## Finished
 
-Done holds the features that are ready, and the history of the runs: each run that ended and each older run of a ticket, newest end first. Find a finished feature has its own field on Done. More adds or removes columns. Click a row to open its feature. The latest failed run of a ticket also stays on the board, with Try again.
+Finished holds the features that are ready, and the history of the runs: each run that ended and each older run of a ticket, newest end first. Find a finished feature has its own field on Finished. More adds or removes columns. Click a row to open its feature. The latest failed run of a ticket also stays on the board, with Try again.
 
 ## The feature page
 
@@ -83,7 +83,7 @@ The narrow column shows the reviewers with their verdicts, the linked tickets an
 
 Files: each file starts collapsed, with its path, its status and its lines added and removed. Click a file to read its diff. The tree on the left has a filter. Expand all opens the first 30 files that match the filter, then the action reads "Expand next 30". Tick the box of a file to mark it as viewed. The count of viewed files stays on this computer, for this pull request and this head commit.
 
-Comments on lines: the "+" in the gutter of a line adds a comment to that line. It shows on lines that the pull request added or left as they were, never on removed lines. Add review comment adds the comment to your pending review. Add single comment posts it at once. The pending review stays on this computer until you submit or discard it, and it survives a restart. Submit review opens a dialog: pick Comment, Approve or Request changes. Request changes needs some review text. A review takes at most 100 comments.
+Comments on lines: the "+" in the gutter of a line adds a comment to that line. It shows on lines that the pull request added or left as they were, never on removed lines. Add review comment adds the comment to your pending review. Add single comment posts it at once. The pending review stays on this computer until you submit or discard it, and it survives a restart. Submit review opens a dialog: pick Approve, Ask for changes or Comment. Ask for changes needs some review text. A review takes at most 100 comments.
 
 A comment that the code host cannot place on a line goes into the text of the review, and a notice says how many. When the code host posts only part of the review, the page keeps the other comments as pending. Azure DevOps puts every comment in the text of the review, with its file and line. Replies, Resolve, the "+", Submit review and Comment need the right to write to the code host. Without it, each control is off and says why.
 
@@ -156,7 +156,7 @@ Docs freshness lists the docs that did not follow the code of the branch, with t
 
 Impacts tells which items a change touches, and proposes an action plan. It opens as a page from the Checks of a feature: click Impacts on other code. It shows the files changed, the code that depends on them and the docs that go stale. Fix the stale docs with an agent starts a run only after your click. The page `/flow/impacts` stays. It needs access to the code.
 
-Full impact report opens the report as a page: the size of the change by Code, Specs, Docs, Tests and People, the action plan and the digest. Write the report again makes a new one. Past reports lists the older ones. Copy the brief copies the brief for an agent.
+Full impact report opens the report as a page: the size of the change by Code, Specs, Docs, Tests and People, the action plan and the digest. Write the report again makes a new one. Past reports lists the older ones. Copy the digest copies the digest for an agent.
 
 ## Pull requests
 

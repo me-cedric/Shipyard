@@ -147,6 +147,7 @@ export const designDe: typeof designEn = {
 		network: "VLAN oder VNET",
 		protocol: "Protokoll",
 		port: "Port",
+		anyPort: "Alle",
 		action: "Aktion",
 		all: "Alle",
 		search: "Suchen",

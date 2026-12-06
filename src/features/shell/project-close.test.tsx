@@ -19,7 +19,7 @@ const setup = async () => {
 const idle = (router: ReturnType<typeof mountApp>) =>
 	waitFor(() => expect(router.state.status).toBe("idle"));
 
-// spec:shell-setup-rights#REQ-012: Cancel, Stop them and close, and Keep them working.
+// spec:shell-setup-rights#REQ-012: Cancel, Stop them and close, and Keep them working and close.
 describe("Ask before a project closes", () => {
 	it("asks with the number of agents and closes nothing on Cancel", async () => {
 		const { user, router, dialog } = await setup();
@@ -39,9 +39,9 @@ describe("Ask before a project closes", () => {
 		await idle(router);
 	});
 
-	it("Keep them working closes the project and the runs go on", async () => {
+	it("Keep them working and close closes the project and the runs go on", async () => {
 		const { user, router, dialog } = await setup();
-		await user.click(dialog.getByRole("button", { name: "Keep them working" }));
+		await user.click(dialog.getByRole("button", { name: "Keep them working and close" }));
 		await waitFor(async () => expect(await unwrap(commands.projectsActive())).toBeNull());
 		expect(mockState().factory.runs.filter((r) => r.state === "Working")).toHaveLength(2);
 		await idle(router);

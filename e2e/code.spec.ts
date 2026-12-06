@@ -208,8 +208,8 @@ test("approves a pull request from Submit review", async ({ page }) => {
 	await page.getByRole("button", { name: "Submit review" }).click();
 	const dialog = page.getByRole("dialog", { name: "Submit review" });
 	// The radio is hidden: a click on its label picks it.
-	await dialog.getByText("Request changes", { exact: true }).click();
-	await expect(dialog.getByRole("radio", { name: "Request changes" })).toBeChecked();
+	await dialog.getByText("Ask for changes", { exact: true }).click();
+	await expect(dialog.getByRole("radio", { name: "Ask for changes" })).toBeChecked();
 	await dialog.getByRole("button", { name: "Submit review" }).click();
 	await expect(dialog.getByRole("alert")).toContainText("some text");
 	await dialog.getByText("Approve", { exact: true }).click();

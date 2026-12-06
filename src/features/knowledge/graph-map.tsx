@@ -86,7 +86,9 @@ export function KnowledgeMap({
 										)}
 										onClick={() => setPicked(m.ref)}
 									>
-										<span className="truncate">{m.title || m.ref}</span>
+										<span className="truncate" title={m.title || m.ref}>
+											{m.title || m.ref}
+										</span>
 									</Chip>
 								))}
 								{all ? null : (

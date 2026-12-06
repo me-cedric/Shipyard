@@ -2,7 +2,7 @@
 
 The crew is the people and the agents of the project. The switch has five sections: Crew, Recipes, Sessions, Spend and Rights. The Agents on switch is in the header of Crew: off stops every agent and stops new runs. Stop all agents is on Spend: it stops each running agent and leaves the agents on, so a new run can start.
 
-Crew opens on the cards. People shows each person as a card: the current work, the load, the role, the days a week and the skills. Agents shows each agent role with its current work. The page also shows the spend on open work and the recipes.
+Crew opens on the cards. People shows each person as a card: the current work, the load, the role, the days a week and the skills. Agents shows each agent at work with its current work. The agent has the name of its step, such as Builder, as on the card of the feature in Flow. The page also shows the spend on open work and the recipes.
 
 - Click Member to add a person. Click a card to open the page of a person.
 - On the page of a person, enter the name, the handle, the e-mails and the accounts of the issue tracker and the code host. Pick a role: the rights of the role show before you save. Set the admin flag for the people who manage the team. Remove from the team is on the same page.

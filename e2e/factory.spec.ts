@@ -23,7 +23,7 @@ test("shows five stage columns with counts, opens a run and stops it", async ({ 
 	await openFactory(page, "Flow");
 	for (const name of ["Idea 0", "Spec 4", "Build 4", "Review 10", "Ready 2"])
 		await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
-	// A finished run stays in Ready, and Done lists it with the ended runs.
+	// A finished run stays in Ready, and Finished lists it with the ended runs.
 	await expect(lane(page, "Ready").getByRole("button", { name: /ACME-11/ })).toBeVisible();
 	await expect(lane(page, "Review").getByRole("button", { name: /ACME-8/ })).toBeVisible();
 
@@ -50,7 +50,7 @@ test("shows five stage columns with counts, opens a run and stops it", async ({ 
 	await expect(agent.getByRole("button", { name: "Stop", exact: true })).toHaveCount(0);
 	await expect(page.getByRole("button", { name: "Start again" })).toBeVisible();
 	await page.getByRole("link", { name: "Flow", exact: true }).first().click();
-	await tabs(page).getByRole("link", { name: "Done" }).click();
+	await tabs(page).getByRole("link", { name: "Finished" }).click();
 	await expect(
 		page
 			.getByRole("list", { name: "History" })
@@ -86,8 +86,8 @@ test("filters the board to Needs me and keeps the choice in the address", async 
 	);
 });
 
-test("Done lists the ended runs, and a row opens the run", async ({ page }) => {
-	await openFactory(page, "Done");
+test("Finished lists the ended runs, and a row opens the run", async ({ page }) => {
+	await openFactory(page, "Finished");
 	await expect(page).toHaveURL(/\/flow\/done$/);
 	const table = page.getByRole("list", { name: "History" });
 	const row = table

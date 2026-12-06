@@ -91,7 +91,7 @@ Data shows the data models: the tables and the links between them. Find a table 
 
 ### Network flows
 
-Network flows lists the network flows as a table: from where, to where, the port and the protocol. Add, change or remove a row, then save. Each row has From, To and Why. The switch Flows and Bricks and the card Bricks and hosts show the other views. Open the full matrix opens `/library/flows/matrix`: a page with the link Network flows back, filter chips, Find a host and one row for each flow (Allow or Deny), with Edit and Remove in the row menu. Add a flow is in the More menu of the matrix, and Edit as text opens the file.
+Network flows lists the network flows as a table: from where, to where, the port and the protocol. Add, change or remove a row, then save. Each row has From, To and Why. The switch Flows and Bricks and the card Bricks and hosts show the other views. Open the full matrix opens `/library/flows/matrix`: a page with the link Network flows back, filter chips, Find a host and one row for each flow (Allow or Deny), with Edit and Remove in the row menu. A flow with no port says Any. Add a flow is in the More menu of the matrix, and Edit as text opens the file.
 
 Check against the code scans the code for the hosts that it calls. A row says Not in the code when no code calls its host, and a card names each flow that is denied while the code uses it, with Show it and Ask for the change.
 

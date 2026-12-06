@@ -24,13 +24,25 @@ const CARD_TITLE = "px-6 pt-3.5 pb-1.5 text-13 font-semibold text-n-11";
 /** The earlier rows that show before "Older news". */
 const EARLIER = 5;
 
-/** The five switches of picture 062, each with the sources that it turns on or off. Setup / Me holds the switch of each source. */
-const SWITCHES: { id: keyof Messages["home"]["tellOn"] | "budget"; sources: EventSource[] }[] = [
-	{ id: "needsMe", sources: ["question", "approval"] },
-	{ id: "finishes", sources: ["run-ended"] },
-	{ id: "review", sources: ["review-draft"] },
-	{ id: "budget", sources: ["budget"] },
-	{ id: "sync", sources: ["sync-failure"] },
+/** The five switches of picture 062, each with the sources that it turns on or off: the words and sources of the matching switch of Setup / Me. */
+const SWITCHES: {
+	id: string;
+	text: (t: Messages, percent: number) => string;
+	sources: EventSource[];
+}[] = [
+	{ id: "needsMe", text: (t) => t.personal.setup.notify.agent, sources: ["question", "approval"] },
+	{ id: "finishes", text: (t) => t.notifications.source["run-ended"], sources: ["run-ended"] },
+	{
+		id: "review",
+		text: (t) => t.personal.setup.notify.review,
+		sources: ["review-draft", "pr-checks"],
+	},
+	{
+		id: "budget",
+		text: (t, percent) => format(t.shellFn.notify.budget, { percent }),
+		sources: ["budget"],
+	},
+	{ id: "sync", text: (t) => t.notifications.source["sync-failure"], sources: ["sync-failure"] },
 ];
 
 /** One news row (picture 062): who, the title, the feature and one action. Dismiss removes the row. */
@@ -126,10 +138,7 @@ function NewsRow({ row, time, unread }: { row: Notice; time: string; unread: boo
 /** The switches of the notifications (picture 062): off adds the source to `notifyOff`, as in Setup / Me. */
 function TellMe() {
 	const { t } = useI18n();
-	// The words of the budget switch are the ones of Setup / Me.
 	const percent = useBudgetStatus().data?.warnPercent ?? 80;
-	const text = (id: (typeof SWITCHES)[number]["id"]) =>
-		id === "budget" ? format(t.shellFn.notify.budget, { percent }) : t.home.tellOn[id];
 	const [off, setOff] = useState<EventSource[]>([]);
 	useEffect(() => {
 		unwrap(commands.prefsGet())
@@ -159,13 +168,13 @@ function TellMe() {
 			<h2 id={title} className={CARD_TITLE}>
 				{t.home.tellMe}
 			</h2>
-			{SWITCHES.map(({ id, sources }) => (
+			{SWITCHES.map(({ id, text, sources }) => (
 				<Row key={id}>
 					<span aria-hidden="true" className="mr-auto font-semibold">
-						{text(id)}
+						{text(t, percent)}
 					</span>
 					<Switch
-						label={text(id)}
+						label={text(t, percent)}
 						iconOnly
 						checked={!sources.some((x) => off.includes(x))}
 						onCheckedChange={(on) => toggle(sources, on)}

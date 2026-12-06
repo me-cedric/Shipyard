@@ -51,7 +51,10 @@ test("approvals wait for a click, and the runs show the review, CI and merge sta
 	await page.getByRole("link", { name: "Flow", exact: true }).first().click();
 	const ready = lane(page, "Review").getByRole("button", { name: /ACME-8/ });
 	await expect(ready).toContainText("Ready to merge");
-	await page.getByRole("navigation", { name: "Tabs" }).getByRole("link", { name: "Done" }).click();
+	await page
+		.getByRole("navigation", { name: "Tabs" })
+		.getByRole("link", { name: "Finished" })
+		.click();
 	await expect(
 		page
 			.getByRole("list", { name: "History" })

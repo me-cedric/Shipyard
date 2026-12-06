@@ -124,7 +124,7 @@ export function SyncMark({
 							</Link>
 						) : null}
 						<BranchSelector />
-						<div className="flex flex-wrap gap-2">
+						<div className="grid grid-cols-2 gap-2">
 							<Button variant="primary" onClick={sync.run} disabled={sync.disabled}>
 								<AnimatedIcon icon={ArrowPathIcon} size={14} spin={syncing} />
 								{sync.label}{" "}

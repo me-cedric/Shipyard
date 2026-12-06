@@ -428,6 +428,7 @@ function RolesCard() {
 								</span>
 								<fieldset disabled={gate.disabled} title={gate.reason} className="shrink-0">
 									<ValueSelect
+										className="min-w-28"
 										label={format(f.tier, { name })}
 										value={r.model ?? "mid"}
 										onValueChange={(v) => void set(r.id, v)}
@@ -467,17 +468,20 @@ function RulesCard({ children }: { children: ReactNode }) {
 		});
 	return (
 		<SetupCard id="compass-pattern" title={t.personal.setup.rules}>
-			{rules.map((e) => (
-				<SetupRow key={e.id} label={e.title}>
-					<Toggle
-						label={e.title}
-						checked={e.state !== "absent"}
-						disabled={gate.disabled}
-						reason={gate.reason}
-						onCheckedChange={(on) => void set(e.id, on)}
-					/>
-				</SetupRow>
-			))}
+			{rules.map((e) => {
+				const title = (t.personal.setup.ruleNames as Record<string, string>)[e.id] ?? e.title;
+				return (
+					<SetupRow key={e.id} label={title}>
+						<Toggle
+							label={title}
+							checked={e.state !== "absent"}
+							disabled={gate.disabled}
+							reason={gate.reason}
+							onCheckedChange={(on) => void set(e.id, on)}
+						/>
+					</SetupRow>
+				);
+			})}
 			<ErrorNotice error={failure} className="px-6" />
 			<Row className="gap-2.5">{children}</Row>
 		</SetupCard>

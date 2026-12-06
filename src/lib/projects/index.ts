@@ -176,7 +176,7 @@ export function useProjectActions() {
 
 	/**
 	 * No project is active: the app shows the first run, with the recent projects. While agents work
-	 * it asks first: Cancel, Stop them and close, or Keep them working (`shell-setup-rights` REQ-012).
+	 * it asks first: Cancel, Stop them and close, or Keep them working and close (`shell-setup-rights` REQ-012).
 	 */
 	const close = useCallback(async () => {
 		const runs = await unwrap(commands.projectsCloseState());

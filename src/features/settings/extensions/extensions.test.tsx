@@ -83,10 +83,10 @@ describe("Settings / Extensions", () => {
 		const user = userEvent.setup();
 		await mountTab("plugins");
 		// The three catalog groups are the rule packs of the page, one toggle for each.
-		for (const name of ["node", "openspec-guidance", "scan"])
+		for (const name of ["Node development container", "Guidance for specs", "Security scan"])
 			expect(await screen.findByRole("switch", { name: `Enable ${name}` })).toBeInTheDocument();
-		await user.click(await screen.findByRole("button", { name: "node" }));
-		const panel = await screen.findByRole("complementary", { name: "node" });
+		await user.click(await screen.findByRole("button", { name: "Node development container" }));
+		const panel = await screen.findByRole("complementary", { name: "Node development container" });
 		await within(panel).findByText(".devcontainer/devcontainer.json");
 		expect(mockState().extensions.files).not.toContain(".devcontainer/devcontainer.json");
 		await user.click(within(panel).getByRole("button", { name: "Deploy" }));
@@ -95,11 +95,22 @@ describe("Settings / Extensions", () => {
 		);
 	});
 
+	it("shows the raw name of a component that has no plain name", async () => {
+		const first = mockState().extensions.catalog[0] as NonNullable<
+			ReturnType<typeof mockState>["extensions"]["catalog"][0]
+		>;
+		mockState().extensions.catalog.push({ ...first, id: "agents/new-thing", name: "new-thing" });
+		await mountTab("plugins");
+		expect(await screen.findByRole("switch", { name: "Enable new-thing" })).toBeInTheDocument();
+	});
+
 	it("a rule-pack switch opens the file preview and writes nothing", async () => {
 		const user = userEvent.setup();
 		await mountTab("plugins");
-		await user.click(await screen.findByRole("switch", { name: "Enable node" }));
-		const panel = await screen.findByRole("complementary", { name: "node" });
+		await user.click(
+			await screen.findByRole("switch", { name: "Enable Node development container" }),
+		);
+		const panel = await screen.findByRole("complementary", { name: "Node development container" });
 		await within(panel).findByText(".devcontainer/devcontainer.json");
 		expect(mockState().extensions.files).not.toContain(".devcontainer/devcontainer.json");
 	});

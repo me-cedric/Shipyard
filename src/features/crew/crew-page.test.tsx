@@ -30,13 +30,13 @@ describe("Crew", () => {
 		await waitFor(() => expect(ada).toHaveTextContent("Cache the project list"));
 		await waitFor(() => expect(ada).toHaveTextContent(/\d+ days too much work|Has room/));
 		const agents = within(screen.getByRole("list", { name: "Agents" }));
-		// Two units build ACME-2: the role of their step has the work, and a plan waits for a person.
+		// Two units build ACME-2: the agent of their step (as on the Flow card) has the work, and a plan waits for a person.
 		await waitFor(() =>
-			expect(agents.getByRole("link", { name: /^Worker/ })).toHaveTextContent(
+			expect(agents.getByRole("link", { name: /^Builder/ })).toHaveTextContent(
 				"Add export endpoint",
 			),
 		);
-		expect(agents.getByRole("link", { name: /^Worker/ })).toHaveTextContent(/\d at work/);
+		expect(agents.getByRole("link", { name: /^Builder/ })).toHaveTextContent(/\d at work/);
 		expect(agents.getByRole("link", { name: /^Planner/ })).toHaveTextContent(
 			"Write the onboarding guide",
 		);

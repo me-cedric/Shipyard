@@ -35,7 +35,7 @@ El panel de la barra de menús muestra las mismas cosas que te esperan.
 
 Novedades contiene las notificaciones. El título da su número. Cada fila muestra quién, el título, la funcionalidad y una acción según su tipo: Revisar, Presupuesto, Sincronizar de nuevo o Abrir. Un control quita la fila. Las filas más antiguas están tras Novedades anteriores. Marcar todo como leído y Borrar actúan sobre la lista. Ninguna otra página contiene una lista de notificaciones.
 
-Avísame cuando tiene cinco interruptores: Un agente me necesita, Un agente termina, Una persona pide una revisión, Un presupuesto está cerca de su límite y La sincronización tiene un problema. Más en Configuración abre Configuración / Yo, que tiene un interruptor para cada origen de notificaciones.
+Avísame cuando tiene cinco interruptores: Un agente me necesita, Ejecución terminada, Una revisión me espera, Un presupuesto llega al 80 % y Sincronización fallida. Son las palabras y los orígenes de Configuración / Yo. Más en Configuración abre Configuración / Yo, que tiene un interruptor para cada origen de notificaciones.
 
 ## Actividad
 

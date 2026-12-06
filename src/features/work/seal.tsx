@@ -165,9 +165,7 @@ export function SealCard({ state }: { state: Seal }) {
 					</RightButton>
 				</div>
 				<ErrorNotice error={failure ?? error} />
-				<Badge variant="success" className="self-start">
-					{p.sealNote}
-				</Badge>
+				<Badge className="self-start">{p.sealNote}</Badge>
 			</form>
 		</Card>
 	);

@@ -57,8 +57,8 @@ describe("Settings / Extensions: undeploy, plugins and child projects", () => {
 	it("undeploys a deployed component from the inspector", async () => {
 		const user = userEvent.setup();
 		await mountTab("plugins");
-		await user.click(await screen.findByRole("button", { name: "scan" }));
-		const panel = await screen.findByRole("complementary", { name: "scan" });
+		await user.click(await screen.findByRole("button", { name: "Security scan" }));
+		const panel = await screen.findByRole("complementary", { name: "Security scan" });
 		await user.click(await within(panel).findByRole("button", { name: "Undeploy" }));
 		await waitFor(() =>
 			expect(mockState().extensions.catalog.find((c) => c.name === "scan")?.state).toBe("absent"),

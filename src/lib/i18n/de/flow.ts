@@ -20,7 +20,7 @@ export const flowDe: typeof flowEn = {
 		pulls: pullsDe,
 	},
 	newAction: "Neues Feature",
-	views: { flow: "Ablauf", list: "Liste", done: "Erledigt", health: "Zustand" },
+	views: { flow: "Ablauf", list: "Liste", done: "Abgeschlossen", health: "Zustand" },
 	health: {
 		fixOne: "1 Prüfung braucht eine Korrektur",
 		fixMany: "{count} Prüfungen brauchen eine Korrektur",

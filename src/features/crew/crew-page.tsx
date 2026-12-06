@@ -6,7 +6,7 @@ import { NoProject } from "@/features/shell/no-project";
 import { tabIcon } from "@/features/shell/spaces";
 import { SealBar } from "@/features/work/seal";
 import { parseMemberWeek } from "@/features/work/week-focus";
-import { ENDED, useRoles, useRuns, useUsage, useWorkflows } from "@/lib/factory";
+import { ENDED, useRuns, useUsage, useWorkflows } from "@/lib/factory";
 import { format, useI18n } from "@/lib/i18n";
 import { useActiveProject } from "@/lib/projects";
 import { useRights } from "@/lib/rights";
@@ -56,7 +56,6 @@ export function CrewPage() {
 	const team = useTeam();
 	const seal = useSealState().data;
 	const agents = useAgentRows();
-	const roles = useRoles().data ?? [];
 	const runs = useRuns().data ?? [];
 	const usage = useUsage().data;
 	const recipes = useWorkflows().data ?? [];
@@ -244,26 +243,22 @@ export function CrewPage() {
 						)}
 						<h2 className={H2}>{c.agents}</h2>
 						<ul aria-label={c.agents} className={GRID}>
-							{/* Only a role with work has a card. Each card opens the live rows. */}
-							{roles.map((role) => {
-								const mine = working.filter((r) => r.role === role.id);
-								if (mine.length === 0) return null;
+							{/* Only an agent with work has a card, named by its step as on the Flow card. Each card opens the live rows. */}
+							{[...new Set(working.map((r) => r.step ?? r.session.step))].map((id) => {
+								const mine = working.filter((r) => (r.step ?? r.session.step) === id);
+								const agent = nameOf(id, t.factory.agentNames);
 								const titles = [...new Set(mine.map((r) => r.title))];
 								return (
-									<li key={role.id}>
+									<li key={id}>
 										<Link
 											to="/crew/crew"
 											search={{ view: "live" } as never}
 											className={`${CARD} ${HOVER}`}
 										>
 											<span aria-hidden="true" className="flex">
-												<Avatar
-													agent
-													name={nameOf(role.id)}
-													className="size-14 rounded-field text-17"
-												/>
+												<Avatar agent name={agent} className="size-14 rounded-field text-17" />
 											</span>
-											<span className={NAME}>{nameOf(role.id)}</span>
+											<span className={NAME}>{agent}</span>
 											<span className="text-n-11">
 												{titles.length > 1
 													? format(c.more, { title: titles[0] ?? "", count: titles.length - 1 })

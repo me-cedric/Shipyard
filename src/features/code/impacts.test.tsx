@@ -212,7 +212,7 @@ describe("Code / Impacts", () => {
 		const plan = screen.getByRole("region", { name: "Action plan" });
 		expect(within(plan).getAllByRole("listitem")).toHaveLength(2);
 		await waitFor(() => expect(screen.getByText(/moves the release/)).toBeVisible());
-		await user.click(screen.getByRole("button", { name: "Copy the brief" }));
+		await user.click(screen.getByRole("button", { name: "Copy the digest" }));
 		expect(writeText).toHaveBeenCalledWith(expect.stringContaining("moves the release"));
 		await idle(router);
 	});

@@ -2,7 +2,7 @@
 
 Das Team sind die Personen und die Agenten des Projekts. Der Umschalter hat fünf Abschnitte: Team, Rezepte, Sitzungen, Ausgaben und Rechte. Der Schalter Agenten an steht im Kopf von Team: Aus stoppt jeden Agenten und verhindert neue Läufe. Alle Agenten anhalten steht bei Ausgaben: Es stoppt jeden laufenden Agenten und lässt die Agenten an, sodass ein neuer Lauf starten kann.
 
-Team öffnet sich mit den Karten. Personen zeigt jede Person als Karte: die aktuelle Arbeit, die Auslastung, die Rolle, die Tage pro Woche und die Fähigkeiten. Agenten zeigt jede Agenten-Rolle mit ihrer aktuellen Arbeit. Die Seite zeigt auch die Ausgaben für offene Arbeit und die Rezepte.
+Team öffnet sich mit den Karten. Personen zeigt jede Person als Karte: die aktuelle Arbeit, die Auslastung, die Rolle, die Tage pro Woche und die Fähigkeiten. Agenten zeigt jeden arbeitenden Agenten mit seiner aktuellen Arbeit. Der Agent trägt den Namen seines Schritts, zum Beispiel Umsetzer, wie auf der Karte des Features in Ablauf. Die Seite zeigt auch die Ausgaben für offene Arbeit und die Rezepte.
 
 - Klicken Sie auf Mitglied, um eine Person hinzuzufügen. Klicken Sie auf eine Karte, um die Seite einer Person zu öffnen.
 - Geben Sie auf der Seite einer Person den Namen, das Kürzel, die E-Mails und die Konten des Ticketsystems und der Code-Plattform ein. Wählen Sie eine Rolle: Die Rechte der Rolle zeigen sich vor dem Speichern. Setzen Sie die Markierung Admin für die Personen, die das Team verwalten. Aus dem Team entfernen steht auf derselben Seite.

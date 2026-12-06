@@ -124,6 +124,7 @@ export function FlowMatrix({
 				| "sourceName"
 				| "destinationName"
 				| "subnet"
+				| "anyPort"
 				// The column heads, when they differ from the field names.
 				| "from"
 				| "to"
@@ -347,7 +348,7 @@ export function FlowMatrix({
 										) : null}
 									</td>
 									<td className={CELL}>{r.protocol}</td>
-									<td className={cn(CELL, "font-mono")}>{r.port}</td>
+									<td className={cn(CELL, "font-mono")}>{r.port || labels.anyPort}</td>
 									<td className={CELL}>
 										<Badge variant={TINT[r.action] ?? "neutral"}>{actionName(r.action)}</Badge>
 									</td>

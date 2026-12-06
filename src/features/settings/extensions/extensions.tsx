@@ -67,6 +67,9 @@ const waiting = {
 
 const GROUPS: CatalogGroup[] = ["devcontainers", "agents", "devops-security"];
 const CHANGES: PluginChange[] = ["new", "changed", "same", "removed"];
+/** The plain name of a rule pack: the text of its id (`group/name`), else the raw name. */
+const plainName = (names: object, c: { group: string; name: string }) =>
+	(names as Record<string, Record<string, string>>)[c.group]?.[c.name] ?? c.name;
 const CHANGE_BADGE: Record<PluginChange, "success" | "neutral" | "danger"> = {
 	new: "success",
 	changed: "neutral",
@@ -577,31 +580,34 @@ export function Extensions({ view = "main" }: { view?: "main" | "plugins" }) {
 						{GROUPS.map((g) =>
 							(catalog.data ?? [])
 								.filter((c) => c.group === g)
-								.map((c) => (
-									<SetupRow
-										key={c.id}
-										label={
-											<button
-												type="button"
-												data-nav=""
-												onClick={() => openDetail(c.name, <ComponentDetail key={c.id} id={c.id} />)}
-												className="rounded-sm text-left font-normal hover:underline"
-											>
-												{c.name}
-											</button>
-										}
-									>
-										<Toggle
-											label={format(x.plugin.enable, { name: c.name })}
-											{...gate("project.settings")}
-											checked={c.state !== "absent"}
-											// The switch opens the inspector: the files show first, then a gated button writes.
-											onCheckedChange={() =>
-												openDetail(c.name, <ComponentDetail key={c.id} id={c.id} />)
+								.map((c) => {
+									const name = plainName(d.components, c);
+									return (
+										<SetupRow
+											key={c.id}
+											label={
+												<button
+													type="button"
+													data-nav=""
+													onClick={() => openDetail(name, <ComponentDetail key={c.id} id={c.id} />)}
+													className="rounded-sm text-left font-normal hover:underline"
+												>
+													{name}
+												</button>
 											}
-										/>
-									</SetupRow>
-								)),
+										>
+											<Toggle
+												label={format(x.plugin.enable, { name: name })}
+												{...gate("project.settings")}
+												checked={c.state !== "absent"}
+												// The switch opens the inspector: the files show first, then a gated button writes.
+												onCheckedChange={() =>
+													openDetail(name, <ComponentDetail key={c.id} id={c.id} />)
+												}
+											/>
+										</SetupRow>
+									);
+								}),
 						)}
 					</SetupCard>
 				</div>
@@ -678,20 +684,23 @@ export function Extensions({ view = "main" }: { view?: "main" | "plugins" }) {
 			{errorLine}
 			<h2 className="px-4 text-17 font-semibold text-n-12">{d.add}</h2>
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(min(220px,100%),1fr))] gap-3.5 px-4">
-				{offered.map((c) => (
-					<section key={c.id} aria-label={c.name} className={tile}>
-						{tileIcon(<PuzzlePieceIcon size={20} />)}
-						<span className="text-17 font-semibold text-n-12">{c.name}</span>
-						<Button
-							variant="secondary"
-							className="w-full"
-							aria-label={`${d.addBtn}: ${c.name}`}
-							onClick={() => openDetail(c.name, <ComponentDetail key={c.id} id={c.id} />)}
-						>
-							{d.addBtn}
-						</Button>
-					</section>
-				))}
+				{offered.map((c) => {
+					const name = plainName(d.components, c);
+					return (
+						<section key={c.id} aria-label={name} className={tile}>
+							{tileIcon(<PuzzlePieceIcon size={20} />)}
+							<span className="text-17 font-semibold text-n-12">{name}</span>
+							<Button
+								variant="secondary"
+								className="w-full"
+								aria-label={`${d.addBtn}: ${name}`}
+								onClick={() => openDetail(name, <ComponentDetail key={c.id} id={c.id} />)}
+							>
+								{d.addBtn}
+							</Button>
+						</section>
+					);
+				})}
 				<section id="plugin-add" aria-label={d.folder} className={tile}>
 					{tileIcon(<PlusIcon size={20} />)}
 					<span className="text-17 font-semibold text-n-12">{d.folder}</span>

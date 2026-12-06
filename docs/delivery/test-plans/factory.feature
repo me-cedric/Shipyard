@@ -498,7 +498,7 @@ Feature: factory
   @spec:factory#REQ-027
   Scenario: Runs view: Ended run
     Given a feature whose run is in `Done`
-    When the person opens the view Done
+    When the person opens the view Finished
     Then the feature shows in the list
 
   @spec:factory#REQ-027
@@ -506,7 +506,7 @@ Feature: factory
     Given the latest run of a ticket is in `Failed`
     When the person opens Flow
     Then the feature shows in Build with the mark stopped, and its menu starts the run again
-    And the run shows in Done
+    And the run shows in Finished
 
   @spec:factory#REQ-027
   Scenario: Runs view: One card for one feature
@@ -736,7 +736,7 @@ Feature: factory
   @spec:factory#REQ-038
   Scenario: Run lanes: Cancelled run
     Given a run that a person stopped
-    When the person opens the view Done
+    When the person opens the view Finished
     Then the run shows in the list
 
   @spec:factory#REQ-038

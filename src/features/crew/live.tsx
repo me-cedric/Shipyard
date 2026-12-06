@@ -1,6 +1,6 @@
 import { useQueries } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { nameOf } from "@/features/factory/runs/run-live";
 import { featureHref, needsPerson, stateText, useFeatures } from "@/features/flow/feature";
 import { factoryKeys, useRuns, useSessions } from "@/lib/factory";
@@ -22,8 +22,8 @@ export type AgentRow = {
 	/** The ref of the session, `run:<run>/<step>`: it opens the run at this unit. */
 	id: string;
 	session: SessionView;
-	/** The role of its step in the workflow, when the workflow file is valid. */
-	role?: string;
+	/** The id of its step in the run: the agent is named by it, as on the Flow card. */
+	step?: string;
 	/** The title of the ticket of the run. */
 	title: string;
 	feature?: Feature;
@@ -41,30 +41,21 @@ export const byRun = (rows: AgentRow[]) => [
 /** A session that has not ended (the rule of Crew / Sessions). */
 export const atWork = (r: AgentRow) => r.session.state === "running" || r.session.state === "gate";
 
-/** The sessions of the project, each with its role, its feature and its refs. The data of the agents map of before. */
+/** The sessions of the project, each with its step, its feature and its refs. The data of the agents map of before. */
 export function useAgentRows() {
 	const runs = useRuns();
 	const sessions = useSessions();
 	const features = useFeatures().data;
-	const ids = useMemo(() => [...new Set((runs.data ?? []).map((r) => r.workflow))], [runs.data]);
-	// The same cache as the run page: the parsed workflow says which role runs a step.
-	const flows = useQueries({
-		queries: ids.map((id) => ({
-			queryKey: factoryKeys.workflow(id),
-			queryFn: async () => (await unwrap(commands.workflowGet(id))).workflow,
-		})),
-	});
 	const rows = (sessions.data ?? []).map((s): AgentRow => {
 		const run = runs.data?.find((r) => r.id === s.run);
-		// A unit of a step that fans out has its own id: the role is the one of its step.
+		// A unit of a step that fans out has its own id: the agent has the name of its step.
 		const step = run?.steps.find((x) => x.id === s.step || x.units.some((u) => u.id === s.step));
 		const feature = features?.find((f) => f.run === `run:${s.run}` || f.ticket === `wi:${s.key}`);
 		const files = new Set(run?.findings.flatMap((x) => (x.path ? [`doc:${x.path}`] : [])));
 		return {
 			id: `run:${s.run}/${s.step}`,
 			session: s,
-			role: flows[ids.indexOf(run?.workflow ?? "")]?.data?.steps.find((x) => x.id === step?.id)
-				?.role,
+			step: step?.id,
 			title: run?.title ?? s.key,
 			feature,
 			run: run?.id,
@@ -172,7 +163,7 @@ export function LiveRows({ rows, ready }: { rows: AgentRow[]; ready: boolean }) 
 						</thead>
 						<tbody>
 							{shown.map((r) => {
-								const name = nameOf(r.role ?? r.session.step, t.factory.agentNames);
+								const name = nameOf(r.step ?? r.session.step, t.factory.agentNames);
 								const wait = r.feature && needsPerson(r.feature);
 								const on = r.session.state === "running" && !wait;
 								// shortcut: the first six refs show; the feature page lists each changed file.

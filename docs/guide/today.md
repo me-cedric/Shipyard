@@ -35,7 +35,7 @@ The menu bar panel shows the same things that need you.
 
 News holds the notifications. The title gives their count. Each row shows who, the title, the feature and one action for its kind: Review, Budget, Sync again or Open. A control removes the row. Older rows sit behind Older news. Mark all as read and Clear act on the list. No other page holds a list of notifications.
 
-Tell me when has five switches: An agent needs me, An agent finishes, A person asks for a review, A budget is near its limit and The sync has a problem. More in Setup opens Setup / Me, which has one switch for each source of notifications.
+Tell me when has five switches: An agent needs me, Run ended, A review waits for me, A budget reaches 80% and Failed sync. They are the words and the sources of Setup / Me. More in Setup opens Setup / Me, which has one switch for each source of notifications.
 
 ## Activity
 

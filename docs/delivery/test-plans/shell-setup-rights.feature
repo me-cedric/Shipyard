@@ -136,6 +136,6 @@ Feature: shell-setup-rights
   @spec:shell-setup-rights#REQ-012
   Scenario: Project close: Keep them
     Given 2 agents work
-    When the person selects Keep them working
+    When the person selects Keep them working and close
     Then the project closes
     And the runs go on

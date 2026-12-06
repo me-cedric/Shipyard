@@ -124,7 +124,13 @@ describe("the review bar and Submit review", () => {
 		await toSection(user, "Chat");
 		await user.click(await screen.findByRole("button", { name: "Submit review" }));
 		let dialog = await screen.findByRole("dialog");
-		await user.click(within(dialog).getByRole("radio", { name: "Request changes" }));
+		// spec:ux-declutter#REQ-049: the words and the order of the review panel.
+		expect(
+			within(dialog)
+				.getAllByRole("radio")
+				.map((x) => x.closest("label")?.textContent),
+		).toEqual(["Approve", "Ask for changes", "Comment"]);
+		await user.click(within(dialog).getByRole("radio", { name: "Ask for changes" }));
 		await user.click(within(dialog).getByRole("button", { name: "Submit review" }));
 		expect(await within(dialog).findByRole("alert")).toHaveTextContent("some text");
 		await user.type(within(dialog).getByRole("textbox", { name: "Review text" }), "rename it");
@@ -190,7 +196,7 @@ describe("a partial result, the kept text and the close guard", () => {
 		dialog = await dialogOf();
 		expect(within(dialog).getByRole("radio", { name: "Comment" })).toBeChecked();
 		expect(within(dialog).getByRole("radio", { name: "Approve" })).toBeDisabled();
-		expect(within(dialog).getByRole("radio", { name: "Request changes" })).toBeDisabled();
+		expect(within(dialog).getByRole("radio", { name: "Ask for changes" })).toBeDisabled();
 		expect(within(dialog).getByRole("textbox", { name: "Review text" })).toHaveValue("");
 		expect(within(dialog).getByText(/The review was posted/)).toBeVisible();
 		await user.click(within(dialog).getByRole("button", { name: "Submit review" }));
@@ -223,14 +229,14 @@ describe("a partial result, the kept text and the close guard", () => {
 		const { router } = await open();
 		await user.click(await barSubmit());
 		let dialog = await dialogOf();
-		await user.click(within(dialog).getByRole("radio", { name: "Request changes" }));
+		await user.click(within(dialog).getByRole("radio", { name: "Ask for changes" }));
 		await user.type(within(dialog).getByRole("textbox", { name: "Review text" }), "draft text");
 		await user.keyboard("{Escape}");
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 		await user.click(await barSubmit());
 		dialog = await dialogOf();
 		expect(within(dialog).getByRole("textbox", { name: "Review text" })).toHaveValue("draft text");
-		expect(within(dialog).getByRole("radio", { name: "Request changes" })).toBeChecked();
+		expect(within(dialog).getByRole("radio", { name: "Ask for changes" })).toBeChecked();
 		await user.click(within(dialog).getByRole("button", { name: "Close" }));
 		await idle(router);
 	});

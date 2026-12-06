@@ -357,14 +357,14 @@ describe("Flow / List, Done and Health", () => {
 		expect(within(tabs).getByRole("link", { name: "Health", current: "page" })).toBeVisible();
 	});
 
-	it("draws Flow, List, Done and Health in one section switch", async () => {
+	it("draws Flow, List, Finished and Health in one section switch", async () => {
 		await open("/flow/flow");
 		const tabs = screen.getByRole("navigation", { name: "Tabs" });
 		expect(
 			within(tabs)
 				.getAllByRole("link")
 				.map((l) => l.textContent),
-		).toEqual(["Flow", "List", "Done", "Health"]);
+		).toEqual(["Flow", "List", "Finished", "Health"]);
 	});
 
 	it.each([

@@ -2,7 +2,7 @@
 
 Flux montre chaque fonctionnalité une fois, de l'idée à la fusion. Une fonctionnalité réunit un ticket de l'outil de suivi, un changement de spec, le travail d'un agent et une pull request. L'application garde une copie des tickets, donc Flux s'ouvre aussi sans réseau.
 
-Le sélecteur a quatre sections : Flux, Liste, Terminé et Santé. Flux est le tableau. Il a cinq étapes :
+Le sélecteur a quatre sections : Flux, Liste, Finies et Santé. Flux est le tableau. Il a cinq étapes :
 
 | Étape | Ce qui s'y trouve |
 |---|---|
@@ -47,9 +47,9 @@ Liste montre les mêmes fonctionnalités dans un tableau : le titre, l'étape, q
 - Marquer pour l'agent : un clic donne le ticket aux agents.
 - Nouveau changement, dans Plus, commence un changement de spec. Donnez-lui un titre simple : l'application crée l'identifiant à partir du titre. Depuis un ticket crée le changement avec le titre du ticket, met le texte du ticket dans la proposition et vous place sur la branche `specs/<id>`, pour que le changement reste à part du code.
 
-## Terminé
+## Finies
 
-Terminé contient les fonctionnalités prêtes et l'historique des exécutions : chaque exécution terminée et chaque exécution plus ancienne d'un ticket, la fin la plus récente d'abord. Trouver une fonctionnalité terminée a son propre champ dans Terminé. Plus ajoute ou retire des colonnes. Cliquez sur une ligne pour ouvrir sa fonctionnalité. La dernière exécution en échec d'un ticket reste aussi sur le tableau, avec Réessayer.
+Finies contient les fonctionnalités prêtes et l'historique des exécutions : chaque exécution terminée et chaque exécution plus ancienne d'un ticket, la fin la plus récente d'abord. Trouver une fonctionnalité terminée a son propre champ dans Finies. Plus ajoute ou retire des colonnes. Cliquez sur une ligne pour ouvrir sa fonctionnalité. La dernière exécution en échec d'un ticket reste aussi sur le tableau, avec Réessayer.
 
 ## La page d'une fonctionnalité
 
@@ -83,7 +83,7 @@ La colonne étroite montre les relecteurs avec leurs avis, les tickets et les ex
 
 Fichiers : chaque fichier commence replié, avec son chemin, son statut et ses lignes ajoutées et retirées. Cliquez sur un fichier pour lire son diff. L'arbre à gauche a un filtre. Tout déplier ouvre les 30 premiers fichiers qui correspondent au filtre, puis l'action devient « Déplier les 30 suivants ». Cochez la case d'un fichier pour le marquer comme vu. Le nombre de fichiers vus reste sur cet ordinateur, pour cette pull request et ce commit de tête.
 
-Commentaires sur les lignes : le « + » dans la marge d'une ligne ajoute un commentaire à cette ligne. Il s'affiche sur les lignes que la pull request a ajoutées ou laissées telles quelles, jamais sur les lignes retirées. Ajouter à la revue ajoute le commentaire à votre revue en attente. Publier ce commentaire seul le publie tout de suite. La revue en attente reste sur cet ordinateur jusqu'à l'envoi ou l'abandon, et elle survit à un redémarrage. Envoyer la revue ouvre une boîte de dialogue : choisissez Commenter, Approuver ou Demander des changements. Demander des changements exige un texte de revue. Une revue prend 100 commentaires au plus.
+Commentaires sur les lignes : le « + » dans la marge d'une ligne ajoute un commentaire à cette ligne. Il s'affiche sur les lignes que la pull request a ajoutées ou laissées telles quelles, jamais sur les lignes retirées. Ajouter à la revue ajoute le commentaire à votre revue en attente. Publier ce commentaire seul le publie tout de suite. La revue en attente reste sur cet ordinateur jusqu'à l'envoi ou l'abandon, et elle survit à un redémarrage. Envoyer la revue ouvre une boîte de dialogue : choisissez Approuver, Demander des changements ou Commenter. Demander des changements exige un texte de revue. Une revue prend 100 commentaires au plus.
 
 Un commentaire que l'hébergeur de code ne peut pas placer sur une ligne va dans le texte de la revue, et un avis dit combien. Quand l'hébergeur de code ne publie qu'une partie de la revue, la page garde les autres commentaires en attente. Azure DevOps met chaque commentaire dans le texte de la revue, avec son fichier et sa ligne. Les réponses, Résoudre, le « + », Envoyer la revue et Commenter demandent le droit d'écrire sur l'hébergeur de code. Sans lui, chaque commande est désactivée et dit pourquoi.
 
@@ -156,7 +156,7 @@ La fraîcheur des docs liste les docs qui n'ont pas suivi le code de la branche,
 
 Impacts dit quels éléments un changement touche, et propose un plan d'action. Il s'ouvre comme une page depuis les Contrôles d'une fonctionnalité : cliquez sur Impacts sur le reste du code. Il montre les fichiers modifiés, le code qui en dépend et les docs qui deviennent périmées. Corriger les documents périmés avec un agent ne lance une exécution qu'après votre clic. La page `/flow/impacts` reste. Elle demande l'accès au code.
 
-Rapport d'impact complet ouvre le rapport comme une page : la taille du changement par Code, Spécifications, Documents, Tests et Personnes, le plan d'action et le résumé. Écrire le rapport de nouveau en crée un autre. Rapports passés liste les plus anciens. Copier le brief copie le brief pour un agent.
+Rapport d'impact complet ouvre le rapport comme une page : la taille du changement par Code, Spécifications, Documents, Tests et Personnes, le plan d'action et le résumé. Écrire le rapport de nouveau en crée un autre. Rapports passés liste les plus anciens. Copier la synthèse copie la synthèse pour un agent.
 
 ## Pull requests
 

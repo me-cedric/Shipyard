@@ -2,7 +2,7 @@
 
 Ablauf zeigt jedes Feature einmal, von der Idee bis zum Merge. Ein Feature verbindet ein Ticket des Ticketsystems, eine Spezifikationsänderung, die Arbeit eines Agenten und einen Pull Request. Die App hält eine Kopie der Tickets, sodass Ablauf sich auch ohne Netz öffnet.
 
-Der Umschalter hat vier Abschnitte: Ablauf, Liste, Erledigt und Zustand. Ablauf ist das Board. Es hat fünf Phasen:
+Der Umschalter hat vier Abschnitte: Ablauf, Liste, Abgeschlossen und Zustand. Ablauf ist das Board. Es hat fünf Phasen:
 
 | Phase | Was dort steht |
 |---|---|
@@ -47,9 +47,9 @@ Liste zeigt dieselben Features als eine Tabelle: den Titel, die Phase, wer und d
 - Für den Agenten markieren: Ein Klick gibt das Ticket an die Agenten.
 - Neue Änderung, unter Mehr, beginnt eine Spezifikationsänderung. Geben Sie ihr einen einfachen Titel: Die App bildet die Kennung aus dem Titel. Aus einem Ticket legt die Änderung mit dem Titel des Tickets an, setzt den Text des Tickets in den Vorschlag und bringt Sie auf den Branch `specs/<id>`, damit die Änderung vom Code getrennt bleibt.
 
-## Erledigt
+## Abgeschlossen
 
-Erledigt enthält die fertigen Features und den Verlauf der Läufe: jeden beendeten Lauf und jeden älteren Lauf eines Tickets, das neueste Ende zuerst. Fertiges Feature finden hat ein eigenes Feld bei Erledigt. Mehr fügt Spalten hinzu oder entfernt sie. Klicken Sie auf eine Zeile, um ihr Feature zu öffnen. Der letzte fehlgeschlagene Lauf eines Tickets bleibt auch auf dem Board, mit Erneut versuchen.
+Abgeschlossen enthält die fertigen Features und den Verlauf der Läufe: jeden beendeten Lauf und jeden älteren Lauf eines Tickets, das neueste Ende zuerst. Fertiges Feature finden hat ein eigenes Feld bei Abgeschlossen. Mehr fügt Spalten hinzu oder entfernt sie. Klicken Sie auf eine Zeile, um ihr Feature zu öffnen. Der letzte fehlgeschlagene Lauf eines Tickets bleibt auch auf dem Board, mit Erneut versuchen.
 
 ## Die Seite eines Features
 
@@ -83,7 +83,7 @@ Die schmale Spalte zeigt die Prüfer mit ihren Urteilen, die verknüpften Ticket
 
 Dateien: Jede Datei beginnt eingeklappt, mit ihrem Pfad, ihrem Status und ihren hinzugefügten und entfernten Zeilen. Klicken Sie auf eine Datei, um ihren Diff zu lesen. Der Baum links hat einen Filter. Alle ausklappen öffnet die ersten 30 Dateien, die zum Filter passen, dann heißt die Aktion „Nächste 30 ausklappen“. Haken Sie das Kästchen einer Datei an, um sie als gesehen zu markieren. Die Zahl der gesehenen Dateien bleibt auf diesem Computer, für diesen Pull Request und diesen Head-Commit.
 
-Kommentare an Zeilen: Das „+“ am Rand einer Zeile fügt dieser Zeile einen Kommentar hinzu. Es zeigt sich an Zeilen, die der Pull Request hinzugefügt oder unverändert gelassen hat, nie an entfernten Zeilen. Zum Review hinzufügen fügt den Kommentar Ihrem ausstehenden Review hinzu. Einzelnen Kommentar senden sendet ihn sofort. Das ausstehende Review bleibt auf diesem Computer, bis Sie es senden oder verwerfen, und es übersteht einen Neustart. Review senden öffnet einen Dialog: Wählen Sie Kommentieren, Freigeben oder Änderungen anfordern. Änderungen anfordern braucht einen Review-Text. Ein Review nimmt höchstens 100 Kommentare.
+Kommentare an Zeilen: Das „+“ am Rand einer Zeile fügt dieser Zeile einen Kommentar hinzu. Es zeigt sich an Zeilen, die der Pull Request hinzugefügt oder unverändert gelassen hat, nie an entfernten Zeilen. Zum Review hinzufügen fügt den Kommentar Ihrem ausstehenden Review hinzu. Einzelnen Kommentar senden sendet ihn sofort. Das ausstehende Review bleibt auf diesem Computer, bis Sie es senden oder verwerfen, und es übersteht einen Neustart. Review senden öffnet einen Dialog: Wählen Sie Freigeben, Änderungen anfordern oder Kommentieren. Änderungen anfordern braucht einen Review-Text. Ein Review nimmt höchstens 100 Kommentare.
 
 Ein Kommentar, den die Code-Plattform nicht an einer Zeile platzieren kann, geht in den Text des Reviews, und ein Hinweis sagt, wie viele. Wenn die Code-Plattform nur einen Teil des Reviews sendet, behält die Seite die anderen Kommentare als ausstehend. Azure DevOps setzt jeden Kommentar in den Text des Reviews, mit Datei und Zeile. Antworten, Lösen, das „+“, Review senden und Kommentieren brauchen das Recht, auf die Code-Plattform zu schreiben. Ohne es ist jedes Bedienelement aus und sagt, warum.
 
@@ -156,7 +156,7 @@ Die Aktualität der Doku listet die Dokumente, die dem Code des Branches nicht g
 
 Auswirkungen sagt, welche Elemente eine Änderung berührt, und schlägt einen Aktionsplan vor. Die Seite öffnet sich aus den Prüfungen eines Features: Klicken Sie auf Auswirkungen auf anderen Code. Sie zeigt die geänderten Dateien, den Code, der davon abhängt, und die Docs, die veralten. Veraltete Dokumente mit einem Agenten korrigieren startet einen Lauf erst nach Ihrem Klick. Die Seite `/flow/impacts` bleibt. Sie braucht Zugriff auf den Code.
 
-Vollständiger Auswirkungsbericht öffnet den Bericht als Seite: die Größe der Änderung nach Code, Spezifikationen, Dokumenten, Tests und Personen, den Aktionsplan und die Zusammenfassung. Den Bericht neu schreiben macht einen neuen. Frühere Berichte listet die älteren. Den Auftrag kopieren kopiert den Auftrag für einen Agenten.
+Vollständiger Auswirkungsbericht öffnet den Bericht als Seite: die Größe der Änderung nach Code, Spezifikationen, Dokumenten, Tests und Personen, den Aktionsplan und die Zusammenfassung. Den Bericht neu schreiben macht einen neuen. Frühere Berichte listet die älteren. Die Zusammenfassung kopieren kopiert die Zusammenfassung für einen Agenten.
 
 ## Pull Requests
 

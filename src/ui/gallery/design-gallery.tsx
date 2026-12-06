@@ -84,6 +84,7 @@ const LABELS = {
 		network: "Network",
 		protocol: "Protocol",
 		port: "Port",
+		anyPort: "Any",
 		action: "Action",
 		all: "All",
 		search: "Search",

@@ -37,7 +37,7 @@ export function conversation(d: PullDetail): Item[] {
 }
 
 /**
- * The write box, one textarea. Comment posts a general comment. Submit review opens the dialog with the text (Approve and Request changes live there). The draft lives in the page, so a tab change keeps it.
+ * The write box, one textarea. Comment posts a general comment. Submit review opens the dialog with the text (Approve and Ask for changes live there). The draft lives in the page, so a tab change keeps it.
  */
 function Reply({
 	d,

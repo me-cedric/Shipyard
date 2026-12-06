@@ -10,7 +10,7 @@ The buttons of the page are Import projects (it opens Setup / This project), Ope
 2. Or click Open a folder and choose the folder of your project. When the folder is not a project yet, click Make it a project.
 3. Or click Clone from the code host and give its address.
 
-Close asks first when agents work for the project: Cancel, Stop them and close, or Keep them working. Keep them working closes the project and the runs go on.
+Close asks first when agents work for the project: Cancel, Stop them and close, or Keep them working and close. Keep them working and close closes the project and the runs go on.
 
 ## New project
 

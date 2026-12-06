@@ -20,7 +20,7 @@ export const flowEs: typeof flowEn = {
 		pulls: pullsEs,
 	},
 	newAction: "Nueva funcionalidad",
-	views: { flow: "Flujo", list: "Lista", done: "Hecho", health: "Salud" },
+	views: { flow: "Flujo", list: "Lista", done: "Finalizadas", health: "Salud" },
 	health: {
 		fixOne: "1 control necesita una corrección",
 		fixMany: "{count} controles necesitan una corrección",

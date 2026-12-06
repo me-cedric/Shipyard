@@ -287,15 +287,15 @@ function Register() {
 											{e.issues.length ? (
 												<StatusDot status="warning" label={e.issues.join(", ")} />
 											) : null}
-											<Badge>{kindOne[q.kind] ?? q.kind}</Badge>
-											<Badge variant={STATE_TONE[q.status] ?? "neutral"}>
-												{states[q.status] ?? q.status}
-											</Badge>
 											{q.status === "answered" && q.specRef ? (
 												<Button aria-label={`${p.foldLong}: ${q.title}`} onClick={() => setFold(e)}>
 													{p.foldLong}
 												</Button>
 											) : null}
+											<Badge>{kindOne[q.kind] ?? q.kind}</Badge>
+											<Badge variant={STATE_TONE[q.status] ?? "neutral"}>
+												{states[q.status] ?? q.status}
+											</Badge>
 										</Row>
 									</li>
 								);

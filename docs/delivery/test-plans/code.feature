@@ -207,7 +207,7 @@ Feature: code
   @spec:code#REQ-021
   Scenario: Submit review: Request changes needs text
     Given a pending review
-    When a person picks Request changes with no review text
+    When a person picks Ask for changes with no review text
     Then the system refuses and asks for the text
 
   @spec:code#REQ-020

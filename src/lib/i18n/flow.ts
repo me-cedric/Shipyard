@@ -20,7 +20,7 @@ export const flowEn = {
 		pulls: pullsEn,
 	},
 	newAction: "New feature",
-	views: { flow: "Flow", list: "List", done: "Done", health: "Health" },
+	views: { flow: "Flow", list: "List", done: "Finished", health: "Health" },
 	health: {
 		fixOne: "1 gate needs a fix",
 		fixMany: "{count} gates need a fix",
@@ -148,7 +148,7 @@ export const flowFr: typeof flowEn = {
 		pulls: pullsFr,
 	},
 	newAction: "Nouvelle fonctionnalité",
-	views: { flow: "Flux", list: "Liste", done: "Terminé", health: "Santé" },
+	views: { flow: "Flux", list: "Liste", done: "Finies", health: "Santé" },
 	health: {
 		fixOne: "1 contrôle à corriger",
 		fixMany: "{count} contrôles à corriger",

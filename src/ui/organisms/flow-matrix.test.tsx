@@ -52,6 +52,11 @@ function setup(props = {}) {
 }
 
 describe("FlowMatrix", () => {
+	it("shows the word for any port when the port is empty", () => {
+		setup({ rows: [{ ...rows[0], port: "" }], labels: { ...labels, anyPort: "Any" } });
+		expect(screen.getByText("Any")).toBeInTheDocument();
+	});
+
 	it("filters rows by text", async () => {
 		setup();
 		expect(screen.getAllByRole("row")).toHaveLength(3);

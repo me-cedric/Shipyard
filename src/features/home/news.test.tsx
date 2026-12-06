@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { en } from "@/lib/i18n/en";
 import { commands, unwrap } from "@/lib/ipc";
 import { mockState } from "@/lib/ipc/mock";
 import { mountApp } from "@/test/mount";
@@ -54,13 +55,21 @@ describe("Today / News (spec:app-redesign#REQ-008)", () => {
 		mountApp("/today/news");
 		const card = within(await screen.findByRole("region", { name: "Tell me when" }));
 		expect(card.getAllByRole("switch")).toHaveLength(5);
-		const sync = card.getByRole("switch", { name: "The sync has a problem" });
+		const sync = card.getByRole("switch", { name: "Failed sync" });
 		await waitFor(() => expect(sync).toBeChecked());
 		await user.click(sync);
 		await waitFor(() => expect(mockState().prefs.notifyOff).toEqual(["sync-failure"]));
 		expect(sync).not.toBeChecked();
 		await user.click(sync);
 		await waitFor(() => expect(mockState().prefs.notifyOff).toEqual([]));
+		// The words and the sources of Setup / Me: the review switch holds two sources.
+		const review = card.getByRole("switch", { name: en.personal.setup.notify.review });
+		await user.click(review);
+		await waitFor(() =>
+			expect([...mockState().prefs.notifyOff].sort()).toEqual(["pr-checks", "review-draft"]),
+		);
+		expect(card.getByRole("switch", { name: en.personal.setup.notify.agent })).toBeChecked();
+		expect(card.getByRole("switch", { name: en.notifications.source["run-ended"] })).toBeChecked();
 	});
 
 	it("opens the notification settings of Setup with one link", async () => {

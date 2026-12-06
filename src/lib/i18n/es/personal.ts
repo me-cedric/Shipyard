@@ -54,6 +54,7 @@ export const personalEs: typeof personalEn = {
 		otherTools: "Otras herramientas de IA",
 		roles: "Roles de los agentes",
 		rules: "Reglas de trabajo de los agentes",
+		ruleNames: { "small-steps": "Trabajar en pasos pequeños" },
 		editText: "Editar como texto",
 		projectRules: "Reglas del proyecto",
 		allows: "Lo que permite el sistema",

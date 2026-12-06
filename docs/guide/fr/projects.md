@@ -10,7 +10,7 @@ Les boutons de la page sont Importer des projets (il ouvre Configuration / Ce pr
 2. Ou cliquez sur Ouvrir un dossier et choisissez le dossier de votre projet. Quand le dossier n'est pas encore un projet, cliquez sur En faire un projet.
 3. Ou cliquez sur Cloner depuis l'hébergeur de code et donnez son adresse.
 
-Fermer demande d'abord quand des agents travaillent pour le projet : Annuler, Les arrêter et fermer, ou Les laisser travailler. Les laisser travailler ferme le projet et les exécutions continuent.
+Fermer demande d'abord quand des agents travaillent pour le projet : Annuler, Les arrêter et fermer, ou Les laisser travailler et fermer. Les laisser travailler et fermer ferme le projet et les exécutions continuent.
 
 ## Nouveau projet
 

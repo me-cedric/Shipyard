@@ -43,6 +43,8 @@ export function parseDuration(text: string): number | null {
 export const formatMinutes = (minutes: number) => {
 	const h = Math.floor(minutes / 60);
 	const m = minutes % 60;
+	// A zero in a column of hours reads as hours.
+	if (minutes === 0) return "0h";
 	if (h === 0) return `${m}m`;
 	return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, "0")}`;
 };

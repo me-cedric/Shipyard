@@ -54,7 +54,7 @@ export function parsePlan(text: string) {
 }
 
 const COLUMN = "flex min-w-0 flex-1 basis-64 flex-col gap-2.5 rounded-xl p-5";
-const CHIP = "flex min-h-control items-center rounded-md bg-surface-1 px-3 text-ui";
+const CHIP = "flex min-h-control items-center rounded-md bg-n-3 px-3 text-ui";
 
 /** The rows of the docs chain that wait, and the base that they count from. */
 export function useChain(base: string) {
@@ -197,7 +197,7 @@ export function ImpactsPage({
 				)}
 				{showDocs ? <ChainWatch base={current} /> : null}
 				<div className="flex flex-wrap items-stretch gap-4">
-					<section aria-label={i.files} className={`${COLUMN} bg-n-3`}>
+					<section aria-label={i.files} className={`${COLUMN} bg-surface-2 shadow-2`}>
 						<h2 className="text-17 font-semibold text-n-12">{i.files}</h2>
 						{files.slice(0, 3).map((p) => (
 							<span key={p} className={CHIP}>
@@ -205,18 +205,18 @@ export function ImpactsPage({
 							</span>
 						))}
 						{more > 0 ? (
-							<span className={CHIP}>
+							<span className="px-3 text-ui text-n-11">
 								{more === 1 ? i.moreOne : format(i.moreMany, { count: more })}
 							</span>
 						) : null}
 					</section>
-					<section aria-label={i.depends} className={`${COLUMN} bg-n-3`}>
+					<section aria-label={i.depends} className={`${COLUMN} bg-surface-2 shadow-2`}>
 						<h2 className="text-17 font-semibold text-n-12">{i.depends}</h2>
 						<span className="text-ui text-n-11">{i.unknown}</span>
 					</section>
 					<section
 						aria-label={i.docs}
-						className={`${COLUMN} ${rows.length ? "bg-warning-soft" : "bg-n-3"}`}
+						className={`${COLUMN} ${rows.length ? "bg-warning-soft" : "bg-surface-2 shadow-2"}`}
 					>
 						<h2 className="text-17 font-semibold text-n-12">{i.docs}</h2>
 						{rows.map((r) => (

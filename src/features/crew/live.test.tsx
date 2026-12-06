@@ -48,7 +48,7 @@ describe("Crew / Live", () => {
 			HTMLElement,
 			HTMLElement,
 		];
-		// The agent is the role of the step, and it names the ref of its session.
+		// The agent is named by its step, and it names the ref of its session.
 		await waitFor(() => expect(within(agent).getByRole("button")).toHaveTextContent("Reviewer"));
 		expect(within(agent).getByRole("button")).toHaveAttribute("title", `run:${run.id}/review`);
 		expect(within(feature).getByRole("link", { name: new RegExp(run.title) })).toHaveAttribute(

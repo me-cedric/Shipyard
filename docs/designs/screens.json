@@ -64,7 +64,7 @@
     {
       "id": "SCR-006",
       "slug": "factory",
-      "title": "Flow: each feature once in five stages (Idea, Spec, Build, Review, Ready), the views Flow, List, Done and Health, the filter All, Needs me and Mine, New, and More with Find a feature, Start from a ticket and Agents on; a card shows the title, who works on it and its state, and its menu has the other actions",
+      "title": "Flow: each feature once in five stages (Idea, Spec, Build, Review, Ready), the views Flow, List, Finished and Health, the filter All, Needs me and Mine, New, and More with Find a feature, Start from a ticket and Agents on; a card shows the title, who works on it and its state, and its menu has the other actions",
       "artifacts": [
         "spec:factory",
         "spec:ux-declutter",
@@ -279,7 +279,7 @@
     {
       "id": "SCR-031",
       "slug": "runs-history",
-      "title": "Flow / Done: each ended feature and run, newest end first, with Find a finished feature, the end state and the columns in More; a row opens the feature page",
+      "title": "Flow / Finished: each ended feature and run, newest end first, with Find a finished feature, the end state and the columns in More; a row opens the feature page",
       "artifacts": [
         "spec:factory",
         "spec:ux-declutter"
@@ -371,7 +371,7 @@
     {
       "id": "SCR-035",
       "slug": "submit-review",
-      "title": "Flow / Feature, Changes, Submit review: the verdicts Comment, Approve and Request changes, the review text with Preview, and the list of pending comments",
+      "title": "Flow / Feature, Changes, Submit review: the verdicts Approve, Ask for changes and Comment, the review text with Preview, and the list of pending comments",
       "artifacts": [
         "spec:code",
         "spec:ux-declutter",
@@ -434,7 +434,7 @@
     {
       "id": "SCR-041",
       "slug": "crew",
-      "title": "Crew: the people as cards with their current work, role, days a week, skills and the days of too much work or Has room; the agent roles as cards with their work; the spend on open work; the recipes; the Agents on switch; a person card opens the member page; Live and Add a person are in the More menu (design picture 004, /crew/crew)",
+      "title": "Crew: the people as cards with their current work, role, days a week, skills and the days of too much work or Has room; the agents at work as cards, named by their step as on the Flow card; the spend on open work; the recipes; the Agents on switch; a person card opens the member page; Live and Add a person are in the More menu (design picture 004, /crew/crew)",
       "artifacts": [
         "spec:app-redesign",
         "adr:0023"
@@ -880,7 +880,7 @@
     {
       "id": "SCR-096",
       "slug": "close-guard",
-      "title": "Close guard: the question before the app closes while agents work, with Stop them and close and Keep them working; it also names the unsaved drafts; closing a project while agents work asks with Cancel, Stop them and close, and Keep them working",
+      "title": "Close guard: the question before the app closes while agents work, with Stop them and close and Keep them working; it also names the unsaved drafts; closing a project while agents work asks with Cancel, Stop them and close, and Keep them working and close",
       "artifacts": [
         "spec:shell",
         "spec:app-redesign",

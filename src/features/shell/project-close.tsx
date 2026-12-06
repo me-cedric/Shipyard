@@ -5,7 +5,7 @@ import { dropProjectCloseAsk, useProjectCloseAsk } from "@/lib/projects/close-as
 import { Button } from "@/ui/atoms/button";
 import { Dialog } from "@/ui/organisms/dialog";
 
-/** The question of a project close while agents work: Cancel, Stop them and close, Keep them working. */
+/** The question of a project close while agents work: Cancel, Stop them and close, Keep them working and close. */
 export function ProjectCloseAsk() {
 	const { t } = useI18n();
 	const m = t.shellFn.close;

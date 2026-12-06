@@ -55,6 +55,7 @@ export const personalDe: typeof personalEn = {
 		otherTools: "Weitere KI-Tools",
 		roles: "Rollen der Agenten",
 		rules: "Arbeitsregeln der Agenten",
+		ruleNames: { "small-steps": "In kleinen Schritten arbeiten" },
 		editText: "Als Text bearbeiten",
 		projectRules: "Projektregeln",
 		allows: "Was das System erlaubt",

@@ -136,7 +136,7 @@ test("developer", async ({ page }) => {
 		);
 		await w.click(page.getByRole("button", { name: "Submit review" }));
 		const dialog = page.getByRole("dialog", { name: "Submit review" });
-		await w.see(dialog.getByText("Request changes", { exact: true }), "no review verdicts");
+		await w.see(dialog.getByText("Ask for changes", { exact: true }), "no review verdicts");
 		await w.click(dialog.getByText("Approve", { exact: true }));
 		await w.click(dialog.getByRole("button", { name: "Submit review" }));
 		await w.until(() => dialog.count(), 0, "the review dialog stays open");

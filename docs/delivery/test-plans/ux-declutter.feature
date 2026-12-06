@@ -396,6 +396,12 @@ Feature: ux-declutter
     When the person clicks Cancel
     Then the page asks before it discards the text
 
+  @spec:ux-declutter#REQ-049
+  Scenario: Inline comments: Verdict words
+    Given a pull request with one pending comment
+    When the person clicks Submit review
+    Then the dialog shows Approve, Ask for changes and Comment, in this order
+
   @spec:ux-declutter#REQ-050
   Scenario: Pending review is kept: Restart
     Given a pending comment and a restart

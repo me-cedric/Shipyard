@@ -54,12 +54,6 @@ export const homeEn = {
 	olderNews: "Older news",
 	queueMore: "{count} more",
 	tellMe: "Tell me when",
-	tellOn: {
-		needsMe: "An agent needs me",
-		finishes: "An agent finishes",
-		review: "A person asks for a review",
-		sync: "The sync has a problem",
-	},
 	newsAct: { review: "Review", budget: "Budget", sync: "Sync again" },
 	featuresReady: "{done} of {total} features ready",
 	roles: {
@@ -196,12 +190,6 @@ export const homeFr: typeof homeEn = {
 	olderNews: "Nouvelles plus anciennes",
 	queueMore: "{count} de plus",
 	tellMe: "Me prévenir quand",
-	tellOn: {
-		needsMe: "Un agent a besoin de moi",
-		finishes: "Un agent termine",
-		review: "Une personne demande une relecture",
-		sync: "La synchronisation a un problème",
-	},
 	newsAct: { review: "Relire", budget: "Budget", sync: "Synchroniser encore" },
 	featuresReady: "{done} fonctionnalités prêtes sur {total}",
 	roles: {

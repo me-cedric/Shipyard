@@ -14,7 +14,7 @@ const side = (p: Page) => p.getByRole("navigation", { name: "Sidebar" });
 const PLACE: Record<string, string> = {
 	Flow: "Flow",
 	List: "Flow",
-	Done: "Flow",
+	Finished: "Flow",
 	Questions: "Library",
 	Architecture: "Library",
 	Learn: "Library",
@@ -287,7 +287,7 @@ const scenes: Scene[] = [
 	{
 		name: "runs-history",
 		run: async (p) => {
-			await open(p, "Done");
+			await open(p, "Finished");
 			await p.getByRole("list", { name: "History" }).waitFor();
 		},
 	},
@@ -372,7 +372,7 @@ const scenes: Scene[] = [
 	// The card of the missing permissions: the one scene that keeps it open.
 	{ name: "permissions-moment", light: true, run: (p) => p.getByRole("dialog").waitFor() },
 	{ name: "projects", run: openProjects },
-	// Close the open project while agents work: the question with Cancel, Stop them and close, and Keep them working.
+	// Close the open project while agents work: the question with Cancel, Stop them and close, and Keep them working and close.
 	{
 		name: "close-guard",
 		run: async (p) => {

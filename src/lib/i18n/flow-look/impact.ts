@@ -26,7 +26,7 @@ export const impactEn = {
 	nothingStale: "Nothing goes stale",
 	pastReports: "Past reports",
 	again: "Write the report again",
-	copyBrief: "Copy the brief",
+	copyBrief: "Copy the digest",
 	size: { code: "Code", specs: "Specs", docs: "Docs", tests: "Tests", people: "People" },
 	level: { none: "None", low: "Small", medium: "Medium", high: "Large" },
 	health: {
@@ -73,7 +73,7 @@ export const impactFr: typeof impactEn = {
 	nothingStale: "Rien ne devient périmé",
 	pastReports: "Rapports passés",
 	again: "Écrire le rapport de nouveau",
-	copyBrief: "Copier le brief",
+	copyBrief: "Copier la synthèse",
 	size: {
 		code: "Code",
 		specs: "Spécifications",
@@ -126,7 +126,7 @@ export const impactDe: typeof impactEn = {
 	nothingStale: "Nichts veraltet",
 	pastReports: "Frühere Berichte",
 	again: "Den Bericht neu schreiben",
-	copyBrief: "Den Auftrag kopieren",
+	copyBrief: "Die Zusammenfassung kopieren",
 	size: {
 		code: "Code",
 		specs: "Spezifikationen",

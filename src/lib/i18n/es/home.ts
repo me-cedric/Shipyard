@@ -55,12 +55,6 @@ export const homeEs: typeof homeEn = {
 	olderNews: "Novedades anteriores",
 	queueMore: "{count} más",
 	tellMe: "Avísame cuando",
-	tellOn: {
-		needsMe: "Un agente me necesita",
-		finishes: "Un agente termina",
-		review: "Una persona pide una revisión",
-		sync: "La sincronización tiene un problema",
-	},
 	newsAct: { review: "Revisar", budget: "Presupuesto", sync: "Sincronizar de nuevo" },
 	featuresReady: "{done} de {total} funcionalidades listas",
 	roles: {

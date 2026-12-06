@@ -196,6 +196,11 @@ export const doctorEn = {
 		adds: "Adds",
 		changes: "Changes",
 		rulePacks: "Rule packs",
+		components: {
+			devcontainers: { node: "Node development container" },
+			agents: { "openspec-guidance": "Guidance for specs" },
+			"devops-security": { scan: "Security scan" },
+		} as Record<string, Record<string, string>>,
 		make: "Make a plugin from this project",
 		send: "Send to the child projects",
 		sendBtn: "Send",
@@ -428,6 +433,11 @@ export const doctorFr: typeof doctorEn = {
 		adds: "Ajoute",
 		changes: "Modifie",
 		rulePacks: "Paquets de règles",
+		components: {
+			devcontainers: { node: "Conteneur de développement Node" },
+			agents: { "openspec-guidance": "Consignes pour les spécifications" },
+			"devops-security": { scan: "Analyse de sécurité" },
+		},
 		make: "Faire un plugin depuis ce projet",
 		send: "Envoyer aux projets enfants",
 		sendBtn: "Envoyer",

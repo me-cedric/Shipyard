@@ -2,7 +2,7 @@
 
 El equipo son las personas y los agentes del proyecto. El selector tiene cinco secciones: Equipo, Recetas, Sesiones, Gasto y Derechos. El interruptor Agentes activos está en la cabecera de Equipo: desactivado detiene cada agente e impide las ejecuciones nuevas. Detener todos los agentes está en Gasto: detiene cada agente en marcha y deja los agentes activos, así que una ejecución nueva puede empezar.
 
-Equipo se abre con las tarjetas. Personas muestra cada persona como tarjeta: el trabajo actual, la carga, el rol, los días por semana y las competencias. Agentes muestra cada rol de agente con su trabajo actual. La página muestra también el gasto del trabajo abierto y las recetas.
+Equipo se abre con las tarjetas. Personas muestra cada persona como tarjeta: el trabajo actual, la carga, el rol, los días por semana y las competencias. Agentes muestra cada agente en trabajo con su trabajo actual. El agente lleva el nombre de su paso, por ejemplo Constructor, como en la tarjeta de la funcionalidad en Flujo. La página muestra también el gasto del trabajo abierto y las recetas.
 
 - Haz clic en Miembro para añadir una persona. Haz clic en una tarjeta para abrir la página de una persona.
 - En la página de una persona, escribe el nombre, el identificador, los correos y las cuentas del gestor de tickets y de la plataforma de código. Elige un rol: los derechos del rol se muestran antes de guardar. Marca admin para las personas que gestionan el equipo. Quitar del equipo está en la misma página.
