@@ -133,6 +133,8 @@ export function PermissionsCard() {
 	const m = t.onboarding;
 	const list = usePermissions().data ?? [];
 	const opener = list.find((p) => p.settings);
+	const qc = useQueryClient();
+	const open = list.filter((p) => p.state === "notAsked");
 	return (
 		<SetupCard id="section-permissions" title={t.personal.setup.allows}>
 			{list.map((p) => (
@@ -140,16 +142,23 @@ export function PermissionsCard() {
 					<PermissionControl permission={p} />
 				</SetupRow>
 			))}
-			{opener ? (
+			{opener || open.length > 1 ? (
 				<Row className="justify-end">
-					<Button
-						className="min-h-control"
-						onClick={() =>
-							void unwrap(commands.permissionsOpenSettings(opener.kind)).catch(logError)
-						}
-					>
-						{m.permissions.settings}
-					</Button>
+					{open.length > 1 ? (
+						<Button className="min-h-control" onClick={() => void askAll(qc, list)}>
+							{m.permissions.allowAll}
+						</Button>
+					) : null}
+					{opener ? (
+						<Button
+							className="min-h-control"
+							onClick={() =>
+								void unwrap(commands.permissionsOpenSettings(opener.kind)).catch(logError)
+							}
+						>
+							{m.permissions.settings}
+						</Button>
+					) : null}
 				</Row>
 			) : null}
 		</SetupCard>

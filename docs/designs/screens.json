@@ -120,7 +120,7 @@
     {
       "id": "SCR-011",
       "slug": "projects",
-      "title": "Projects: the page behind the project switch of the rail, with the open project as a card (what needs you, the agents at work, Open and Close), Opened before with a card for each earlier project (Open, Remove from the list, Details), Import projects, Open a folder, Clone from the code host and New project",
+      "title": "Projects: the page behind the project switch of the rail, with the open project as a card (what needs you, the agents at work, Open and Close), Opened before with a card for each earlier project (Open, Remove from the list, Details), Import projects, Open a folder, Get a project from the code host and New project",
       "artifacts": [
         "spec:projects",
         "spec:app-redesign",
@@ -769,7 +769,7 @@
     {
       "id": "SCR-086",
       "slug": "feature-design",
-      "title": "Flow / Feature, Design: the screens and the design files that the feature links, with Link a screen",
+      "title": "Flow / Feature, Design: the screens and the design files that the feature links, with Link a screen, and Start an agent at the top right in the Spec stage with no agent",
       "artifacts": [
         "spec:design",
         "spec:app-redesign",

@@ -183,6 +183,22 @@ describe("Setup scopes (spec:app-redesign#REQ-024)", () => {
 		expect(router.state.location.pathname).toBe("/setup/me");
 	});
 
+	it("asks for two permissions with Allow all in Setup / This computer", async () => {
+		const user = userEvent.setup();
+		await open();
+		mockState().permissions = [
+			{ kind: "notifications", state: "notAsked", settings: false },
+			{ kind: "files", state: "notAsked", settings: false },
+		];
+		mountApp("/setup/computer?page=logs");
+		await user.click(
+			await screen.findByRole("button", { name: en.onboarding.permissions.allowAll }),
+		);
+		await waitFor(() =>
+			expect(mockState().permissions.every((p) => p.state !== "notAsked")).toBe(true),
+		);
+	});
+
 	it("sends a link to the permissions under Me to This computer for a role that sees it", async () => {
 		const router = mountApp("/setup/me#permission-notifications");
 		await waitFor(() =>

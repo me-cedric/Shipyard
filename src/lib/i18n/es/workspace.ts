@@ -103,7 +103,6 @@ export const workspaceEs: typeof workspaceEn = {
 		agentsNone: "Ningún agente trabajando",
 		importProjects: "Importar proyectos",
 		openFolder: "Abrir una carpeta",
-		cloneHost: "Clonar desde la plataforma de código",
 		removeList: "Quitar de la lista",
 		branch: "Rama",
 		lastCommit: "Último commit",

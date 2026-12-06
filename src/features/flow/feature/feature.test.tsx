@@ -421,7 +421,7 @@ describe("Feature page events (REQ-015)", () => {
 		expect(
 			await screen.findByRole("link", { name: "Blocked: the agent cannot go on" }),
 		).toHaveAttribute("href", expect.stringContaining("/flow/flow"));
-		expect(screen.getByRole("link", { name: "Stopped and cancelled features" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Finished features" })).toHaveAttribute(
 			"href",
 			"/flow/done",
 		);
@@ -431,7 +431,7 @@ describe("Feature page events (REQ-015)", () => {
 		router = mountApp("/flow/feature/wi%3AACME-9?ticket=true");
 		expect(await screen.findByRole("button", { name: "Edit the title" })).toBeVisible();
 		expect(screen.queryByRole("link", { name: "Blocked: the agent cannot go on" })).toBeNull();
-		expect(screen.queryByRole("link", { name: "Stopped and cancelled features" })).toBeNull();
+		expect(screen.queryByRole("link", { name: "Finished features" })).toBeNull();
 		await idle(router);
 	});
 

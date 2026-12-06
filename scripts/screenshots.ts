@@ -628,6 +628,10 @@ const scenes: Scene[] = [
 	{
 		name: "feature-ticket",
 		run: async (p) => {
+			// The ticket page needs a work item: connect the mock issue tracker and sync first.
+			await p.evaluate(
+				`(async () => { const call = window.__TAURI_INTERNALS__.invoke; const c = await call("connections_add", { draft: { name: "Issue tracker", group: "tracker", kind: "linear", url: "", user: null } }); await call("connections_set_secret", { id: c.id, secret: "demo" }); await call("sync_now"); })()`,
+			);
 			await go(p, "/flow/feature/wi:ACME-9?ticket=true");
 			await p.getByRole("heading", { level: 1 }).first().waitFor();
 		},

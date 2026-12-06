@@ -138,7 +138,7 @@ describe("Crew / Sessions: the list", () => {
 		await withTracker();
 		const router = mountApp("/crew/sessions");
 		const here = async () =>
-			(await screen.findByRole("region", { name: "On this machine" })).querySelectorAll(
+			(await screen.findByRole("region", { name: "On this computer" })).querySelectorAll(
 				"[aria-pressed]",
 			);
 		const more = await screen.findByRole("button", { name: /^Show all \d+$/ });
@@ -173,7 +173,7 @@ describe("Crew / Sessions: the list", () => {
 			],
 		});
 		const router = mountApp("/crew/sessions");
-		const here = await screen.findByRole("region", { name: "On this machine" });
+		const here = await screen.findByRole("region", { name: "On this computer" });
 		expect(await within(here).findByText(run.title)).toBeVisible();
 		await idle(router);
 		vi.restoreAllMocks();

@@ -31,6 +31,7 @@ export const homeEs: typeof homeEn = {
 	recipe: "No volver a preguntar por la receta {recipe}",
 	effectsWait: "{count} por aprobar",
 	workingNow: "En curso",
+	workingNone: "Ninguna ejecución en tus tickets",
 	newsTitle: "{count} novedades",
 	newsToday: "Hoy",
 	newsEarlier: "Antes",

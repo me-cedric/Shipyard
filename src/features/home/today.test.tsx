@@ -295,7 +295,7 @@ describe("Home / Today", () => {
 		vi.spyOn(commands, "runsList").mockResolvedValue(ok([]));
 		mountApp("/home/today");
 		const agents = within(await screen.findByRole("region", { name: "Working now" }));
-		expect(agents.getByText("No active run")).toBeInTheDocument();
+		expect(agents.getByText("No run on your tickets")).toBeInTheDocument();
 		expect(agents.getByText("Spend today")).toBeInTheDocument();
 		vi.restoreAllMocks();
 	});
@@ -314,7 +314,7 @@ describe("Home / Today", () => {
 		);
 		mountApp("/home/today");
 		const agents = within(await screen.findByRole("region", { name: /^Working now/ }));
-		expect(await agents.findByText("No active run")).toBeInTheDocument();
+		expect(await agents.findByText("No run on your tickets")).toBeInTheDocument();
 		vi.restoreAllMocks();
 	});
 

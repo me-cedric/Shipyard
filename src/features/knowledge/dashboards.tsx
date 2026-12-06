@@ -95,17 +95,18 @@ export function Tile({
 	const { pinned, toggle } = usePins();
 	const name = useTileName(kind);
 	const p = pin ? { ...pin, kind, ...(person ? { person } : {}) } : null;
+	const offText = format(t.knowledge.dashboards.off, {
+		// The engine names a source by its id (quality): show the tile name, not the id.
+		name:
+			(data?.off && (t.knowledge.dashboards.kind as Record<string, string>)[data.off]) ||
+			data?.off ||
+			name,
+	});
 	return (
 		<TileCard
 			title={title || name}
 			data={data}
-			offText={format(t.knowledge.dashboards.off, {
-				// The engine names a source by its id (quality): show the tile name, not the id.
-				name:
-					(data?.off && (t.knowledge.dashboards.kind as Record<string, string>)[data.off]) ||
-					data?.off ||
-					name,
-			})}
+			offText={offText.charAt(0).toLocaleUpperCase() + offText.slice(1)}
 			labels={useTileLabels()}
 			pinned={p ? pinned(p) : undefined}
 			onPin={p ? () => toggle(p) : undefined}

@@ -156,7 +156,7 @@ function Head({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /** Design: the screens, the diagrams, the design tokens and the decisions that the feature cites. */
-export function Design({ parts }: { parts: Parts }) {
+export function Design({ parts, start }: { parts: Parts; start?: boolean }) {
 	const { t } = useI18n();
 	const b = t.flow.look.brief;
 	const navigate = useNavigate();
@@ -189,7 +189,7 @@ export function Design({ parts }: { parts: Parts }) {
 								{b.openScreens}
 							</Button>
 							{change ? <LinkDesign kind="screen" change={change} /> : null}
-							{first ? <DesignToCode screen={first} primary /> : null}
+							{first ? <DesignToCode screen={first} primary={!start} /> : null}
 						</Head>
 						{screens.length ? (
 							<ul className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-3.5">

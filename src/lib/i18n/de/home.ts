@@ -31,6 +31,7 @@ export const homeDe: typeof homeEn = {
 	recipe: "Für das Rezept {recipe} nicht mehr fragen",
 	effectsWait: "{count} zur Freigabe",
 	workingNow: "Gerade in Arbeit",
+	workingNone: "Kein Lauf auf Ihren Tickets",
 	newsTitle: "{count} Neuigkeiten",
 	newsToday: "Heute",
 	newsEarlier: "Früher",

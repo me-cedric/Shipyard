@@ -123,7 +123,7 @@ describe("Factory tabs", () => {
 		const rows = await unwrap(commands.sessionsList());
 		expect(rows.length).toBeGreaterThan(0);
 		router = mountApp("/crew/sessions");
-		const here = await screen.findByRole("region", { name: "On this machine" });
+		const here = await screen.findByRole("region", { name: "On this computer" });
 		const live = rows.filter((r) => r.state === "running" || r.state === "gate");
 		if (live.length > 0)
 			expect(await within(here).findAllByRole("button", { name: /\S/ })).not.toHaveLength(0);

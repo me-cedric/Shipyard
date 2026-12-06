@@ -22,7 +22,7 @@ describe("Factory / machine-wide AI sessions and spend", () => {
 		const user = userEvent.setup();
 		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
 		router = mountApp("/crew/sessions");
-		const here = await screen.findByRole("region", { name: "On this machine" });
+		const here = await screen.findByRole("region", { name: "On this computer" });
 		expect(await within(here).findByText("Fix the login")).toBeInTheDocument();
 		expect(within(here).getByText("Done")).toBeInTheDocument();
 		// A finished session has no process: only the two running ones can stop.
@@ -53,7 +53,7 @@ describe("Factory / machine-wide AI sessions and spend", () => {
 	it("Sessions: a stop of a process that is gone shows the reason", async () => {
 		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
 		router = mountApp("/crew/sessions");
-		await screen.findByRole("region", { name: "On this machine" });
+		await screen.findByRole("region", { name: "On this computer" });
 		await expect(unwrap(commands.machineSessionStop(1, true))).rejects.toMatchObject({
 			details: expect.stringContaining("no AI session runs"),
 		});

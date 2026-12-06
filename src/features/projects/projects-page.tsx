@@ -191,7 +191,7 @@ export function ProjectsPage() {
 							{w.openFolder}
 						</Button>
 						<Button className="min-h-control" onClick={() => setCloning(true)}>
-							{w.cloneHost}
+							{t.projects.clone}
 						</Button>
 						<Button variant="primary" className="min-h-control" onClick={create}>
 							<PlusIcon size={14} />

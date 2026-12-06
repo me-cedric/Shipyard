@@ -186,11 +186,15 @@ export function MachineUsage({
 						tone: "info",
 						trend: chart.map((l) => l.usd),
 					},
-					{
-						label: t.factory.tokens,
-						value: <CountUp value={rows.reduce((a, r) => a + (r.tokens ?? 0), 0)} />,
-						tone: "accent",
-					},
+					...(prices
+						? [
+								{
+									label: t.extras.usage.tokensMonth,
+									value: <CountUp value={monthTokens} />,
+									tone: "accent" as const,
+								},
+							]
+						: []),
 					{
 						label: m.overBudget,
 						value: String(

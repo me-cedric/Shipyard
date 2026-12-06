@@ -2,13 +2,13 @@
 
 Proyectos lista los proyectos de este ordenador. Haz clic en el nombre del proyecto en lo alto de la barra lateral, y luego en Proyectos, para abrirla. La página muestra el proyecto abierto como una tarjeta, con lo que te espera y los agentes en curso, y después los proyectos abiertos antes en Abiertos antes.
 
-Los botones de la página son Importar proyectos (abre Configuración / Este proyecto), Abrir una carpeta, Clonar desde la plataforma de código y Nuevo proyecto. También puedes soltar una carpeta en la página. Una tarjeta tiene Abrir, y Cerrar para el proyecto abierto o Quitar de la lista para otro. El botón de tres puntos Detalles muestra la carpeta, la plataforma de código, la rama y el último commit del proyecto.
+Los botones de la página son Importar proyectos (abre Configuración / Este proyecto), Abrir una carpeta, Traer un proyecto de la plataforma de código y Nuevo proyecto. También puedes soltar una carpeta en la página. Una tarjeta tiene Abrir, y Cerrar para el proyecto abierto o Quitar de la lista para otro. El botón de tres puntos Detalles muestra la carpeta, la plataforma de código, la rama y el último commit del proyecto.
 
 ## Abrir un proyecto
 
 1. Haz clic en Abrir en una tarjeta de Abiertos antes para abrir ese proyecto.
 2. O haz clic en Abrir una carpeta y elige la carpeta de tu proyecto. Cuando la carpeta no es todavía un proyecto, haz clic en Convertir en proyecto.
-3. O haz clic en Clonar desde la plataforma de código y da su dirección.
+3. O haz clic en Traer un proyecto de la plataforma de código y da su dirección.
 
 Cerrar pregunta primero cuando hay agentes trabajando para el proyecto: Cancelar, Detenerlos y cerrar, o Dejarlos trabajar y cerrar. Dejarlos trabajar y cerrar cierra el proyecto y las ejecuciones siguen.
 

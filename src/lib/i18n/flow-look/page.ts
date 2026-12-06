@@ -46,7 +46,7 @@ export const pageEn = {
 		toTracker: "Goes to the issue tracker",
 		send: "Send",
 		blockedRow: "Blocked: the agent cannot go on",
-		stoppedRow: "Stopped and cancelled features",
+		stoppedRow: "Finished features",
 	},
 	// The Story names no ticket: the page is the feature.
 	event: {
@@ -134,7 +134,7 @@ export const pageFr: typeof pageEn = {
 		toTracker: "Part vers l’outil de suivi",
 		send: "Envoyer",
 		blockedRow: "Bloqué : l’agent ne peut pas continuer",
-		stoppedRow: "Fonctionnalités arrêtées et annulées",
+		stoppedRow: "Fonctionnalités finies",
 	},
 	event: {
 		states: {
@@ -221,7 +221,7 @@ export const pageDe: typeof pageEn = {
 		toTracker: "Geht an das Ticketsystem",
 		send: "Senden",
 		blockedRow: "Blockiert: Der Agent kann nicht weiter",
-		stoppedRow: "Gestoppte und abgebrochene Features",
+		stoppedRow: "Abgeschlossene Features",
 	},
 	event: {
 		states: {
@@ -308,7 +308,7 @@ export const pageEs: typeof pageEn = {
 		toTracker: "Va al gestor de tickets",
 		send: "Enviar",
 		blockedRow: "Bloqueado: el agente no puede seguir",
-		stoppedRow: "Funcionalidades detenidas y canceladas",
+		stoppedRow: "Funcionalidades finalizadas",
 	},
 	event: {
 		states: {

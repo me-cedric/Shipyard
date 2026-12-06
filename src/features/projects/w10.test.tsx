@@ -101,7 +101,7 @@ describe("Projects", () => {
 		await open("/mock/alpha");
 		const router = mountApp("/projects");
 		await screen.findByRole("list", { name: "In use" });
-		for (const name of ["Import projects", "Open a folder", "Clone from the code host"]) {
+		for (const name of ["Import projects", "Open a folder", "Get a project from the code host"]) {
 			const button = screen.getByRole("button", { name });
 			expect(button).toHaveClass("min-h-control");
 			expect(button.querySelector("svg")).toBeNull();
@@ -116,7 +116,9 @@ describe("Projects", () => {
 		await screen.findByRole("navigation", { name: "Steps" });
 		await user.click(screen.getByRole("button", { name: "Back" }));
 		await waitFor(() => expect(router.state.location.pathname).toBe("/projects"));
-		await user.click(await screen.findByRole("button", { name: "Clone from the code host" }));
+		await user.click(
+			await screen.findByRole("button", { name: "Get a project from the code host" }),
+		);
 		const clone = await screen.findByRole("dialog", { name: "Get a project from the code host" });
 		await user.click(within(clone).getByRole("button", { name: "Close" }));
 		await user.click(screen.getByRole("button", { name: "Import projects" }));

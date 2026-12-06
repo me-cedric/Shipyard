@@ -178,7 +178,7 @@ test("makes a workflow from a preset, changes an effort in the form and saves it
 
 test("lists every AI session on the computer and stops a running one", async ({ page }) => {
 	await openFactory(page, "Sessions");
-	const machine = page.getByRole("region", { name: "On this machine" });
+	const machine = page.getByRole("region", { name: "On this computer" });
 	await expect(machine.getByText("Fix the login")).toBeVisible();
 	await page.getByRole("button", { name: "Stop Fix the login" }).click();
 	await page.getByRole("button", { name: "Stop Fix the login?" }).click();
@@ -189,7 +189,7 @@ test("shows the spend of the computer as a chart and keeps a monthly budget", as
 	await openFactory(page, "Spend");
 	await expect(page).toHaveURL(/\/crew\/spend$/);
 	// The chart by day is on the usage page: Spend, How agents do, More, Usage.
-	await page.getByRole("link", { name: "Use of this machine" }).click();
+	await page.getByRole("link", { name: "Use of this computer" }).click();
 	await page.getByRole("button", { name: "More", exact: true }).click();
 	await page.getByRole("menuitem", { name: "Usage", exact: true }).click();
 	await expect(page).toHaveURL(/\/crew\/spend\?page=usage$/);

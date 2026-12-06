@@ -78,7 +78,7 @@ export function WorkingNow() {
 			<h3 id={title} className="px-5 pt-3.5 pb-1.5 text-17 font-semibold text-n-12">
 				{t.home.workingNow}
 			</h3>
-			{live.length === 0 ? <p className="px-5 py-3 text-n-11">{t.shell.runsNone}</p> : null}
+			{live.length === 0 ? <p className="px-5 py-3 text-n-11">{t.home.workingNone}</p> : null}
 			{live.map((r) => {
 				const feature = features.find((f) => f.run === r.reference);
 				// A run with no feature yet is in the build stage: an agent works on it.

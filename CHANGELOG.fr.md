@@ -1,6 +1,10 @@
 # Journal des modifications
 
 ## [0.3.2]
+- Équipe / Droits : le tableau de chaque personne montre le domaine Plan et les mots Non, Voir et Modifier, comme la page d'un rôle. Dépenses nomme un agent arrêté par son étape, comme Flux, et montre une seule fois les jetons du mois. Sessions et Dépenses disent cet ordinateur.
+- Flux : à l'étape Spec sans agent, Lancer un agent est le seul bouton principal de Conception ; une erreur de Lancer un agent s'affiche sous la ligne du titre. La carte d'une exécution arrêtée dit Fonctionnalités finies pour la ligne qui ouvre Finies.
+- Aujourd'hui et Bibliothèque : En cours dit Aucune exécution sur vos tickets quand vous n'en avez pas ; la phrase d'une tuile sans source commence par une majuscule ; un parcours de formation montre le nom de chaque personne à côté des initiales.
+- Projets dit Récupérer un projet de l’hébergeur de code, comme la page Aucun projet n'est ouvert. La carte des autorisations de Configuration a Tout autoriser quand deux autorisations ou plus n'ont pas été demandées.
 - Bibliothèque / Flux réseau dit Blocs là où il disait Briques, dans le sélecteur, la carte, les champs et la matrice.
 - Configuration / Cet ordinateur : un outil d'IA dont Shipyard ne peut pas vérifier la connexion dit Non vérifié sur Outils d'IA et connexions, comme sur Modèles et règles, et plus Prêt.
 - Une fonctionnalité à l'étape Spec sans agent montre Lancer un agent comme bouton principal en haut à droite de Cahier et de Conception.

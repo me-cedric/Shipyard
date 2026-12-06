@@ -1,9 +1,9 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { nameOf } from "@/features/factory/runs/run-live";
+import { agentOf } from "@/features/factory/runs/run-summary";
 import { DEFAULT_BUDGET, doStop, stopAction } from "@/features/flow/stop-action";
 import { NoProject } from "@/features/shell/no-project";
 import { useGuard } from "@/features/work/guard";
-import { useFactoryWrites, useRunActions, useRuns, useUsage, useWorkflow } from "@/lib/factory";
+import { useFactoryWrites, useRunActions, useRuns, useUsage } from "@/lib/factory";
 import { format, useI18n } from "@/lib/i18n";
 import type { RunView } from "@/lib/ipc";
 import { useActiveProject } from "@/lib/projects";
@@ -43,23 +43,20 @@ export function Spend() {
 	return <SpendMain />;
 }
 
-/** The agent that stopped: the role of the newest step that started. */
+/** The agent that stopped: named by its step, as on the Flow card. */
 function Alert({ run }: { run: RunView }) {
 	const { t } = useI18n();
 	const s = t.factory.spendPage;
 	const act = useRunActions();
 	const { gate } = useRights();
 	const { failure, run: guard } = useGuard();
-	const flow = useWorkflow(run.workflow).data;
-	const step = [...run.steps].reverse().find((x) => x.state !== "pending");
-	const role = flow?.steps.find((x) => x.id === step?.id)?.role;
 	const to = (run.budgetUsd ?? 0) + DEFAULT_BUDGET;
 	return (
 		<>
 			{/* The card title is an h3: this h2 keeps the heading order under the page h1. */}
 			<h2 className="sr-only">{t.factory.spend}</h2>
 			<AttentionCard
-				who={format(s.stopped, { agent: role ? nameOf(role) : t.factory.agent })}
+				who={format(s.stopped, { agent: agentOf(run, t.factory.agentNames) })}
 				title={format(s.reached, { feature: run.title })}
 			>
 				<div className="flex flex-wrap gap-2.5">

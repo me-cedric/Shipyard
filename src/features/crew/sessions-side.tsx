@@ -27,7 +27,7 @@ export const modelName = (m?: string | null) =>
 		.replace(/-[\d.-]+$/, "");
 const known = (s: string): s is keyof typeof SHAPE => s in SHAPE;
 
-/** The AI sessions of this computer, started by Shipyard or not, each with its stop. Rows of the card "On this machine". */
+/** The AI sessions of this computer, started by Shipyard or not, each with its stop. Rows of the card "On this computer". */
 export function MachineRows() {
 	const { t } = useI18n();
 	const m = t.factory.machine;

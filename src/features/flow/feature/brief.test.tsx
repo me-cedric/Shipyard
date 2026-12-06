@@ -123,6 +123,7 @@ describe("Feature page / Design", () => {
 		expect(await screens.findByRole("button", { name: "Home" })).toBeVisible();
 		expect(screens.getByRole("button", { name: "Checkout" })).toBeVisible();
 		expect(screens.getByRole("button", { name: "Design to code" })).toBeVisible();
+		expect(screen.queryByRole("button", { name: "Start an agent" })).toBeNull();
 		expect(
 			within(screen.getByRole("region", { name: "Diagrams" })).getByRole("button", {
 				name: "context",
@@ -174,6 +175,8 @@ describe("Feature page / Design", () => {
 		expect(await screens.findByRole("button", { name: "Home" })).toBeVisible();
 		expect(screens.getByRole("button", { name: "Open the screens" })).toBeVisible();
 		expect(screens.getByRole("button", { name: "Design to code" })).toBeVisible();
+		expect(screen.getByRole("button", { name: "Start an agent" })).toBeVisible();
+		expect(screens.getByRole("button", { name: "Design to code" })).not.toHaveClass("bg-primary");
 		const diagrams = within(screen.getByRole("region", { name: "Diagrams" }));
 		expect(diagrams.getByRole("button", { name: "Context" })).toBeVisible();
 		expect(

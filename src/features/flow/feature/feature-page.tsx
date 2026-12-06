@@ -235,7 +235,7 @@ function Page({
 						</div>
 					) : null}
 					{section === "brief" ? <Brief parts={parts} onBack={toFlow} /> : null}
-					{section === "design" ? <Design parts={parts} /> : null}
+					{section === "design" ? <Design parts={parts} start={start} /> : null}
 					{section === "changes" ? <Changes parts={parts} /> : null}
 					{section === "checks" ? <Checks parts={parts} ci={feature.checks} /> : null}
 					{section === "chat" ? <Chat parts={parts} /> : null}

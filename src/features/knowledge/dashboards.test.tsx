@@ -56,7 +56,7 @@ describe("Knowledge / Dashboards", () => {
 		);
 		mountApp("/knowledge/dashboards");
 		const items = await screen.findByRole("region", { name: "Items by assignee" });
-		await waitFor(() => expect(items).toHaveTextContent("issue tracker is not available"));
+		await waitFor(() => expect(items).toHaveTextContent("Issue tracker is not available"));
 	});
 
 	it("saves a moved tile to the file", async () => {

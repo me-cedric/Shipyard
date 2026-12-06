@@ -2,13 +2,13 @@
 
 Projekte listet die Projekte auf diesem Computer. Klicken Sie auf den Projektnamen oben in der Seitenleiste, dann auf Projekte, um die Seite zu öffnen. Sie zeigt das offene Projekt als Karte, mit dem, was auf Sie wartet, und den Agenten bei der Arbeit, dann die zuvor geöffneten Projekte unter Zuvor geöffnet.
 
-Die Schaltflächen der Seite sind Projekte importieren (sie öffnet Einrichtung / Dieses Projekt), Ordner öffnen, Von der Code-Plattform klonen und Neues Projekt. Sie können auch einen Ordner auf die Seite ziehen. Eine Karte hat Öffnen, und Schließen für das offene Projekt oder Aus der Liste entfernen für ein anderes. Die Schaltfläche mit drei Punkten Details zeigt den Ordner, die Code-Plattform, den Branch und den letzten Commit des Projekts.
+Die Schaltflächen der Seite sind Projekte importieren (sie öffnet Einrichtung / Dieses Projekt), Ordner öffnen, Projekt von der Code-Plattform holen und Neues Projekt. Sie können auch einen Ordner auf die Seite ziehen. Eine Karte hat Öffnen, und Schließen für das offene Projekt oder Aus der Liste entfernen für ein anderes. Die Schaltfläche mit drei Punkten Details zeigt den Ordner, die Code-Plattform, den Branch und den letzten Commit des Projekts.
 
 ## Ein Projekt öffnen
 
 1. Klicken Sie auf Öffnen auf einer Karte unter Zuvor geöffnet, um dieses Projekt zu öffnen.
 2. Oder klicken Sie auf Ordner öffnen und wählen Sie den Ordner Ihres Projekts. Wenn der Ordner noch kein Projekt ist, klicken Sie auf Zum Projekt machen.
-3. Oder klicken Sie auf Von der Code-Plattform klonen und geben Sie die Adresse an.
+3. Oder klicken Sie auf Projekt von der Code-Plattform holen und geben Sie die Adresse an.
 
 Schließen fragt zuerst, wenn Agenten für das Projekt arbeiten: Abbrechen, Stoppen und schließen oder Weiterarbeiten lassen und schließen. Weiterarbeiten lassen und schließen schließt das Projekt, und die Läufe gehen weiter.
 

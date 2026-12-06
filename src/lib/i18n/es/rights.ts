@@ -87,7 +87,6 @@ export const rightsEs: typeof rightsEn = {
 			costs: "Presupuestos",
 			plan: "Plan y estimaciones",
 		},
-		level: { none: "Oculto", read: "Lectura", write: "Lectura y escritura" },
 		merge: "Fusión",
 		approve: "Aprobar las acciones de los agentes",
 		edit: "Editar",

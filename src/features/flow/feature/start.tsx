@@ -47,7 +47,8 @@ export function StartAgent({ parts }: { parts: Parts }) {
 			>
 				{t.flow.feature.startAgent}
 			</RightButton>
-			<ErrorNotice error={failure} />
+			{/* order-last: the error goes under the title row, after the More button. */}
+			<ErrorNotice error={failure} className="order-last basis-full" />
 		</>
 	);
 }

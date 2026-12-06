@@ -284,7 +284,7 @@ export function LearnPaths({
 								return (
 									<li key={m.handle} className="flex items-center gap-3">
 										<Avatar name={m.name} size="s" />
-										<span className="sr-only">{m.name}</span>
+										<span className="w-32 shrink-0 truncate text-14 text-n-12">{m.name}</span>
 										<Progress value={finished} max={Math.max(total, 1)} label={m.name} />
 										<span className="shrink-0 text-14 text-n-12">
 											{format(k.of, { n: finished, count: total })}

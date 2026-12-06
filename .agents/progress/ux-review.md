@@ -166,3 +166,10 @@ State: the code of `main` is at `3cb8949f`, CI green on five jobs, the build of 
    - AI tools and connections says Not checked for a tool with no status command, as Models and rules does (`spec:provider-sign-in#REQ-004`).
    - The spec change `update-plain-words` is archived as `2026-12-06-update-plain-words`.
    - The blocked run Security scan findings stays with the owner, who stops and starts it in the app.
+10. Last pass on the released 0.3.2 tree (`4c6f365f`), 2026-12-06:
+   - Method: fresh pictures of the 131 screens, five screen reviewers by area and one reviewer of the 0.3.2 diff, then five judges. 40 claims: 21 skipped with a reason, 16 fixed, 3 for the owner.
+   - Fixed in Crew: the table of each person has the Plan area and the words No, See and Change (`spec:shell-setup-rights#REQ-004`); the Spend alert names the agent by its step; one tile for the tokens of the month; Sessions and Spend say this computer.
+   - Fixed in Flow: Design to code is not a second main button beside Start an agent; the error of Start an agent goes under the title row; the stop card says Finished features; the picture of the ticket page shows the ticket.
+   - Fixed in Today, Library, Projects and Setup: No run on your tickets; a capital letter on the sentence of a tile with no source; names on a learning path; Get a project from the code host on Projects; Allow all on the permissions card of Setup.
+   - `factory/runs/run-summary.tsx` is now used by three features and is listed in `SHARED_IN_FEATURE` of `src/ui/layers.test.ts` with its reason.
+   - For the owner: the tour shows no picture though `spec:onboarding#REQ-002` asks for one; No test yet against Not covered, and Pass against Passing, for one state on two Library screens; Assignee on the List against Owner on the feature.

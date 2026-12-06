@@ -41,6 +41,8 @@ const SHARED_IN_FEATURE: Record<string, string> = {
 		"The export list of each page: each item calls a backend command of the reports feature.",
 	"factory/runs/run-live.tsx":
 		"The words and rows of a run event: they read the event sentences of the home feature.",
+	"factory/runs/run-summary.tsx":
+		"The name of the agent and the main action of a run: they build on the words of run-live.",
 	"onboarding/checklist.tsx":
 		"The Get started list: it reads the state of the other features and links to their pages.",
 };

@@ -86,6 +86,7 @@ describe("Knowledge / Learn: paths and feeds", () => {
 			.getAllByRole("listitem")
 			.find((li) => li.textContent?.includes("Ada Lovelace"));
 		expect(ada).toHaveTextContent("3 of 3");
+		expect(within(team).getByText("Ada Lovelace")).not.toHaveClass("sr-only");
 		const experts = screen.getByRole("list", { name: "Experts" });
 		expect(experts).toHaveTextContent("Ada Lovelace");
 		expect(experts).toHaveTextContent("Onboarding");

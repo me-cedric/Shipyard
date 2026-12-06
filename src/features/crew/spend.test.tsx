@@ -36,7 +36,7 @@ describe("Crew / Spend", () => {
 		expect(limits.getByText("Each feature")).toBeInTheDocument();
 		expect(limits.getByText("80%")).toBeInTheDocument();
 		expect(limits.getByRole("link", { name: "All budgets" })).toBeInTheDocument();
-		for (const name of ["Success rate", "Requests of one run", "Use of this machine"])
+		for (const name of ["Success rate", "Requests of one run", "Use of this computer"])
 			expect(main.getByRole("link", { name })).toBeInTheDocument();
 		// The agents switch lives on the Crew section, not here.
 		expect(main.queryByRole("switch", { name: "Agents on" })).toBeNull();
@@ -57,6 +57,7 @@ describe("Crew / Spend", () => {
 		expect(
 			within(card).getByRole("heading", { name: `${run.title} reached its limit` }),
 		).toBeVisible();
+		expect(within(card).getByText("Fixer stopped")).toBeVisible();
 		await user.click(
 			within(card).getByRole("button", { name: `Raise to $${(before + 2).toFixed(2)}` }),
 		);

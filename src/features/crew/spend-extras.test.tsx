@@ -90,6 +90,7 @@ describe("Crew / Spend / How agents do", () => {
 		await screen.findByRole("table", { name: "Usage" });
 		await screen.findByRole("table", { name: /computer|machine/i });
 		expect(screen.getAllByText("$12.34").length).toBeGreaterThan(0);
+		expect(screen.getAllByText("Tokens this month")).toHaveLength(1);
 		await togglePrices(user);
 		expect(screen.queryByText("$12.34")).toBeNull();
 		expect(screen.getByText("Tokens this month")).toBeInTheDocument();

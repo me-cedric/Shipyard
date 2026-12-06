@@ -2,13 +2,13 @@
 
 Projects lists the projects on this computer. Click the project name at the top of the rail, then Projects, to open it. The page shows the open project as a card, with what needs you and the agents at work, then the projects opened before under Opened before.
 
-The buttons of the page are Import projects (it opens Setup / This project), Open a folder, Clone from the code host and New project. You can also drop a folder on the page. A card has Open, and Close for the open project or Remove from the list for another. The three-dot button Details shows the folder, the code host, the branch and the last commit of the project.
+The buttons of the page are Import projects (it opens Setup / This project), Open a folder, Get a project from the code host and New project. You can also drop a folder on the page. A card has Open, and Close for the open project or Remove from the list for another. The three-dot button Details shows the folder, the code host, the branch and the last commit of the project.
 
 ## Open a project
 
 1. Click Open on a card of Opened before to open that project.
 2. Or click Open a folder and choose the folder of your project. When the folder is not a project yet, click Make it a project.
-3. Or click Clone from the code host and give its address.
+3. Or click Get a project from the code host and give its address.
 
 Close asks first when agents work for the project: Cancel, Stop them and close, or Keep them working and close. Keep them working and close closes the project and the runs go on.
 

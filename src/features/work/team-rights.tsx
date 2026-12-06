@@ -95,7 +95,17 @@ export function RoleRights({ role }: { role: string }) {
 }
 
 type Area = Exclude<keyof Access, "merge" | "approve">;
-const AREAS: Area[] = ["work", "specs", "design", "knowledge", "code", "runs", "settings", "costs"];
+const AREAS: Area[] = [
+	"work",
+	"specs",
+	"design",
+	"plan",
+	"knowledge",
+	"code",
+	"runs",
+	"settings",
+	"costs",
+];
 const LEVELS: Level[] = ["none", "read", "write"];
 const RANK: Record<Level, number> = { none: 0, read: 1, write: 2 };
 
@@ -223,7 +233,7 @@ function LevelCell({ k, access }: { k: Area | "merge" | "approve"; access: Acces
 				tone={access[k] ? "text-success-text" : "text-n-10"}
 			/>
 		);
-	return <Mark label={r.level[access[k]]} {...LEVEL_LOOK[access[k]]} text />;
+	return <Mark label={r.pick[access[k]]} {...LEVEL_LOOK[access[k]]} text />;
 }
 
 /** A framed table that scrolls sideways when its columns are wider than the page; the keyboard reaches it. */

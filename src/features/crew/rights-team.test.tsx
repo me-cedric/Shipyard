@@ -98,7 +98,7 @@ describe("Crew / Rights: the team file", () => {
 		const router = mountApp("/crew/rights?page=levels");
 		const members = () => screen.findByRole("table", { name: "Members" });
 		const before = within(within(await members()).getByRole("row", { name: "grace levels" }));
-		expect(before.queryAllByRole("img", { name: "Read and write" })).toHaveLength(0);
+		expect(before.queryAllByRole("img", { name: "Change" })).toHaveLength(0);
 		await router.navigate({ to: "/crew/rights" });
 		await user.click(await screen.findByRole("button", { name: "Roles of Grace Hopper: Viewer" }));
 		await user.click(await screen.findByRole("menuitemcheckbox", { name: "Developer" }));
@@ -124,7 +124,7 @@ describe("Crew / Rights: the team file", () => {
 		// Developer adds writes.
 		await router.navigate({ to: "/crew/rights", search: { page: "levels" } as never });
 		const grown = within(await members()).getByRole("row", { name: "grace levels" });
-		expect(within(grown).getAllByRole("img", { name: "Read and write" }).length).toBeGreaterThan(3);
+		expect(within(grown).getAllByRole("img", { name: "Change" }).length).toBeGreaterThan(3);
 		// The row holds its content: no fixed height, no absolute place.
 		expect(grown.style.height).toBe("");
 		expect(grown.closest("[data-index]")).toBeNull();

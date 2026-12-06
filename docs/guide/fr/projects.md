@@ -2,13 +2,13 @@
 
 Projets liste les projets de cet ordinateur. Cliquez sur le nom du projet en haut de la barre latérale, puis sur Projets, pour l'ouvrir. La page montre le projet ouvert sous forme de carte, avec ce qui vous attend et les agents au travail, puis les projets ouverts avant sous Ouverts avant.
 
-Les boutons de la page sont Importer des projets (il ouvre Configuration / Ce projet), Ouvrir un dossier, Cloner depuis l'hébergeur de code et Nouveau projet. Vous pouvez aussi déposer un dossier sur la page. Une carte a Ouvrir, et Fermer pour le projet ouvert ou Retirer de la liste pour un autre. Le bouton à trois points Détails montre le dossier, l'hébergeur de code, la branche et le dernier commit du projet.
+Les boutons de la page sont Importer des projets (il ouvre Configuration / Ce projet), Ouvrir un dossier, Récupérer un projet de l’hébergeur de code et Nouveau projet. Vous pouvez aussi déposer un dossier sur la page. Une carte a Ouvrir, et Fermer pour le projet ouvert ou Retirer de la liste pour un autre. Le bouton à trois points Détails montre le dossier, l'hébergeur de code, la branche et le dernier commit du projet.
 
 ## Ouvrir un projet
 
 1. Cliquez sur Ouvrir sur une carte de Ouverts avant pour ouvrir ce projet.
 2. Ou cliquez sur Ouvrir un dossier et choisissez le dossier de votre projet. Quand le dossier n'est pas encore un projet, cliquez sur En faire un projet.
-3. Ou cliquez sur Cloner depuis l'hébergeur de code et donnez son adresse.
+3. Ou cliquez sur Récupérer un projet de l’hébergeur de code et donnez son adresse.
 
 Fermer demande d'abord quand des agents travaillent pour le projet : Annuler, Les arrêter et fermer, ou Les laisser travailler et fermer. Les laisser travailler et fermer ferme le projet et les exécutions continuent.
 
