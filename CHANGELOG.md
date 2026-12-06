@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.2]
+## [0.3.3]
 - The first step of the tour shows a picture: a ticket, an agent, a review and a check mark in a row.
 - Library / What is tested says No test yet, Pass and Fail, the words of Test plans and of Flow, where it said Not covered, Passing and Failing.
 - The person of a ticket or a feature is the Owner in the whole app: the filter of Flow / List, the fields of a ticket and the dashboards said Assignee. A ticket with no person says No owner.
@@ -8,6 +8,8 @@
 - Flow: in the Spec stage with no agent, Start an agent is the one main button of Design; an error of Start an agent shows under the title row. The card of a stopped run says Finished features for the row that opens Finished.
 - Today and Library: Working now says No run on your tickets when you have none; the sentence of a tile with no source starts with a capital letter; a learning path shows the name of each person beside the initials.
 - Projects says Get a project from the code host, as the page No project is open does. The permissions card of Setup has Allow all when two or more permissions are not asked.
+
+## [0.3.2]
 - Library / Network flows says Building blocks where it said Bricks, in the switch, the card, the fields and the matrix.
 - Setup / This computer: an AI tool whose sign-in Shipyard cannot check says Not checked on AI tools and connections, as on Models and rules, and no longer Ready.
 - A feature in the Spec stage with no agent yet shows Start an agent as the main button at the top right of Brief and Design.

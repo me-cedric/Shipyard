@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## [0.3.2]
+## [0.3.3]
 - La première étape de la visite montre une image : un ticket, un agent, une revue et une coche sur une ligne.
 - Bibliothèque / Ce qui est testé dit Pas encore de test, Réussi et Échec, les mots de Plans de test et de Flux, là où il disait Non couvert, Réussis et En échec.
 - La personne d'un ticket ou d'une fonctionnalité est le Responsable dans toute l'application : le filtre de Flux / Liste, les champs d'un ticket et les tableaux de bord disaient Assigné. Un ticket sans personne dit Sans responsable.
@@ -8,6 +8,8 @@
 - Flux : à l'étape Spec sans agent, Lancer un agent est le seul bouton principal de Conception ; une erreur de Lancer un agent s'affiche sous la ligne du titre. La carte d'une exécution arrêtée dit Fonctionnalités finies pour la ligne qui ouvre Finies.
 - Aujourd'hui et Bibliothèque : En cours dit Aucune exécution sur vos tickets quand vous n'en avez pas ; la phrase d'une tuile sans source commence par une majuscule ; un parcours de formation montre le nom de chaque personne à côté des initiales.
 - Projets dit Récupérer un projet de l’hébergeur de code, comme la page Aucun projet n'est ouvert. La carte des autorisations de Configuration a Tout autoriser quand deux autorisations ou plus n'ont pas été demandées.
+
+## [0.3.2]
 - Bibliothèque / Flux réseau dit Blocs là où il disait Briques, dans le sélecteur, la carte, les champs et la matrice.
 - Configuration / Cet ordinateur : un outil d'IA dont Shipyard ne peut pas vérifier la connexion dit Non vérifié sur Outils d'IA et connexions, comme sur Modèles et règles, et plus Prêt.
 - Une fonctionnalité à l'étape Spec sans agent montre Lancer un agent comme bouton principal en haut à droite de Cahier et de Conception.
