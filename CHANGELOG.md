@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.1]
+## [0.3.2]
 - Library / Network flows says Building blocks where it said Bricks, in the switch, the card, the fields and the matrix.
 - Setup / This computer: an AI tool whose sign-in Shipyard cannot check says Not checked on AI tools and connections, as on Models and rules, and no longer Ready.
 - A feature in the Spec stage with no agent yet shows Start an agent as the main button at the top right of Brief and Design.
@@ -10,6 +10,8 @@
 - Setup shows a plain name where it showed an id: Work in small steps for a working rule, and Node development container, Guidance for specs and Security scan for the rule packs, on the list and on the Add tiles.
 - Today / News: the Tell me when switches use the words and the sources of Setup / Me; the review switch also covers the checks of a pull request.
 - Small fixes from the second look at the review: an empty port in the flow matrix says Any; the three columns of an impact page are cards, and the count of more files reads as a count; a cut name on the Library map shows in full on hover; a zero in a time column says 0h; the Folder box of Setup / Project, the tier buttons of the agent roles, the chips of an answered question and the four buttons of the Sync card line up; the note under Seal is no longer green.
+
+## [0.3.1]
 - A review of all 131 screens fixed 56 defects. Crew: a session row says Stop in a word, Waiting has one colour, an ended session names its agent, the rights table shows the word of each level, the Each month limit stays on one row, and the total of the spend chart is the total of its seven days.
 - Words are plainer: New file for a file that Git does not know, Code style for the lint check, Limit of each feature and Limits reached on Spend, days too much work on a person card, In use on a project card, Ask questions for the first step of a recipe, Unused code on the map of the code, Findings on the health of this computer.
 - Code and Flow: Open the pull request is off, with the reason, for a project with no code host; the Commit card shows the label of the kind of change; Run all is no longer a second primary button beside a fix; the People card of a feature lists people only; the history of the runs has a Result column.

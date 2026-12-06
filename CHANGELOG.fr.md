@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## [0.3.1]
+## [0.3.2]
 - Bibliothèque / Flux réseau dit Blocs là où il disait Briques, dans le sélecteur, la carte, les champs et la matrice.
 - Configuration / Cet ordinateur : un outil d'IA dont Shipyard ne peut pas vérifier la connexion dit Non vérifié sur Outils d'IA et connexions, comme sur Modèles et règles, et plus Prêt.
 - Une fonctionnalité à l'étape Spec sans agent montre Lancer un agent comme bouton principal en haut à droite de Cahier et de Conception.
@@ -10,6 +10,8 @@
 - Configuration affiche un nom simple là où elle affichait un identifiant : Travailler par petites étapes pour une règle de travail, et un nom pour chaque pack de règles, dans la liste et sur les tuiles Ajouter.
 - Aujourd'hui / Nouvelles : les interrupteurs de Me prévenir quand utilisent les mots et les sources de Configuration / Moi ; l'interrupteur de revue couvre aussi les contrôles d'une pull request.
 - Petites corrections du second regard sur la revue : un port vide dans la matrice des flux dit Tous ; les trois colonnes d'une page d'impact sont des cartes, et le nombre de fichiers en plus se lit comme un nombre ; un nom coupé sur la carte de la Bibliothèque s'affiche en entier au survol ; un zéro dans une colonne de temps dit 0h ; la case Dossier de Configuration / Projet, les boutons de niveau des rôles d'agent, les pastilles d'une question répondue et les quatre boutons de la carte Synchroniser sont alignés ; la note sous Sceller n'est plus verte.
+
+## [0.3.1]
 - Une revue des 131 écrans a corrigé 56 défauts. Équipe : une ligne de session dit Arrêter en toutes lettres, En attente a une seule couleur, une session terminée nomme son agent, le tableau des droits affiche le mot de chaque niveau, la limite Chaque mois reste sur une ligne, et le total du graphique des dépenses est le total de ses sept jours.
 - Les mots sont plus simples : Nouveau fichier pour un fichier que Git ne connaît pas, Style du code pour le contrôle lint, Limite de chaque fonctionnalité et Limites atteintes dans Dépenses, jours de travail en trop sur la carte d'une personne, En cours sur la carte d'un projet, Poser des questions pour la première étape d'une recette, Code inutilisé sur la carte du code, Constats dans la santé de cet ordinateur.
 - Code et Flux : Ouvrir la pull request est désactivé, avec la raison, pour un projet sans hébergeur de code ; la carte Commit affiche le libellé du type de changement ; Tout lancer n'est plus un second bouton principal à côté d'une correction ; la carte Personnes d'une fonctionnalité liste seulement des personnes ; l'historique des exécutions a une colonne Résultat.
