@@ -1,4 +1,4 @@
-# release: a tag `v*` builds the app for macOS (Apple silicon and Intel), Windows and Linux, and
+# release: a tag `v*` builds the app for macOS (one file for Apple and Intel chips), Windows and Linux, and
 # attaches the installers to a draft GitHub release. A person reads the draft and publishes it.
 
 name: release
@@ -21,10 +21,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # One macOS file runs on Apple chips and on Intel chips: nobody chooses the wrong one.
           - os: macos-latest
-            target: aarch64-apple-darwin
-          - os: macos-latest
-            target: x86_64-apple-darwin
+            target: universal-apple-darwin
+            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
           - os: windows-latest
@@ -48,7 +48,7 @@ jobs:
         with:
           # A pinned commit has no branch name, so the toolchain is named here.
           toolchain: stable
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.rust-targets || matrix.target }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: ${{ matrix.target }}
@@ -56,6 +56,7 @@ jobs:
       - uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # action-v0.6.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SIDECAR_TARGET: ${{ matrix.target }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Shipyard ${{ github.ref_name }}
@@ -67,6 +68,12 @@ jobs:
             Shipyard ${{ github.ref_name }}. The changes are in CHANGELOG.md (English) and CHANGELOG.fr.md (French).
 
             The installers are not signed with a developer certificate yet.
-            - macOS: open the app once with right-click, Open. Or run `xattr -dr com.apple.quarantine /Applications/Shipyard.app`.
+            - macOS: one file for Apple chips and Intel chips. Open the app once with right-click, Open. Or run `xattr -dr com.apple.quarantine /Applications/Shipyard.app`.
             - Windows: on the SmartScreen screen, choose More info, then Run anyway.
             - Linux: use the .AppImage, the .deb or the .rpm.
+      - name: Check that the macOS app holds both chips
+        if: runner.os == 'macOS'
+        run: |
+          for f in target/universal-apple-darwin/release/bundle/macos/Shipyard.app/Contents/MacOS/*; do
+            lipo "$f" -verify_arch arm64 x86_64
+          done

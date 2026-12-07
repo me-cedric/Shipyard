@@ -277,8 +277,7 @@ Download the installer for your system from [GitHub Releases](https://github.com
 
 | System | File |
 | --- | --- |
-| macOS, Apple silicon | `.dmg` for `aarch64` |
-| macOS, Intel | `.dmg` for `x64` |
+| macOS, Apple and Intel chips | `.dmg` |
 | Windows | `.msi` or `.exe` |
 | Linux | `.AppImage`, `.deb` or `.rpm` |
 

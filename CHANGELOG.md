@@ -1,6 +1,7 @@
 # Changelog
 
 ## [0.3.3]
+- The macOS download is one file that runs on Apple chips and on Intel chips. There were two files, and the Intel one on an Apple chip made macOS warn that the app will not open in the next macOS.
 - What's new shows the changes of the version after an update. It showed the install notes of the release page.
 - The menu bar panel has even spacing: 16 px around the content, 12 px between the header, the cards and the buttons, and the Log button sits 8 px from the edges of its card.
 - Each step of the tour shows a picture made from the icons and the colours of the app, not only the first one. In Spanish, a ticket that an agent took says Tomada and one that no agent took says Sin tomar, so that it does not read as Sin responsable.
