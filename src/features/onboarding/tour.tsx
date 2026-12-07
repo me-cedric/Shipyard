@@ -1,6 +1,6 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { type ComponentType, Fragment, useEffect, useRef, useState } from "react";
 import { format, useI18n } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { useActiveProject } from "@/lib/projects";
@@ -8,11 +8,19 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/ui/atoms/button";
 import { StepBar } from "@/ui/atoms/step-bar";
 import {
+	ArrowDownTrayIcon,
+	BellIcon,
 	CheckIcon,
 	ChevronRightIcon,
+	CodeBracketIcon,
 	CpuChipIcon,
+	CurrencyIcon,
+	FolderOpenIcon,
 	InboxIcon,
+	LinkIcon,
 	MagnifyingGlassIcon,
+	PlusIcon,
+	ShieldCheckIcon,
 } from "@/ui/icons";
 import { Terms } from "@/ui/molecules/term";
 import { ChecklistList, type ItemId } from "./checklist";
@@ -31,13 +39,66 @@ const STAGE_PILL = [
 	"bg-success-soft text-success-text",
 ];
 
-/** The picture of the first step: idea, agent, review, done. */
-const LOOP_PICTURE = [
-	{ key: "InboxIcon", Icon: InboxIcon, tone: "bg-n-3 text-n-11" },
-	{ key: "CpuChipIcon", Icon: CpuChipIcon, tone: "bg-accent-soft text-accent-text" },
-	{ key: "MagnifyingGlassIcon", Icon: MagnifyingGlassIcon, tone: "bg-n-3 text-n-11" },
-	{ key: "CheckIcon", Icon: CheckIcon, tone: "bg-success-soft text-success-text" },
-];
+const PLAIN = "bg-n-3 text-n-11";
+const MAIN = "bg-accent-soft text-accent-text";
+const GOOD = "bg-success-soft text-success-text";
+
+/**
+ * The picture of a step (REQ-002), made from the icons and the colours of the app. `chain` joins the
+ * tiles in order. The last step shows the stages of a feature as its picture.
+ */
+const PICTURE: Partial<
+	Record<
+		StepId,
+		{
+			chain?: boolean;
+			tiles: { key: string; Icon: ComponentType<{ size?: number }>; tone: string }[];
+		}
+	>
+> = {
+	// Idea, agent, review, done.
+	loop: {
+		chain: true,
+		tiles: [
+			{ key: "idea", Icon: InboxIcon, tone: PLAIN },
+			{ key: "agent", Icon: CpuChipIcon, tone: MAIN },
+			{ key: "review", Icon: MagnifyingGlassIcon, tone: PLAIN },
+			{ key: "done", Icon: CheckIcon, tone: GOOD },
+		],
+	},
+	// Open a folder, clone, or start a new project.
+	project: {
+		tiles: [
+			{ key: "folder", Icon: FolderOpenIcon, tone: MAIN },
+			{ key: "clone", Icon: ArrowDownTrayIcon, tone: PLAIN },
+			{ key: "new", Icon: PlusIcon, tone: PLAIN },
+		],
+	},
+	// The issue tracker, the link, the code host.
+	connect: {
+		tiles: [
+			{ key: "tickets", Icon: InboxIcon, tone: PLAIN },
+			{ key: "link", Icon: LinkIcon, tone: MAIN },
+			{ key: "code", Icon: CodeBracketIcon, tone: PLAIN },
+		],
+	},
+	// The AI tool, the budget, the limits.
+	ai: {
+		tiles: [
+			{ key: "tool", Icon: CpuChipIcon, tone: MAIN },
+			{ key: "budget", Icon: CurrencyIcon, tone: PLAIN },
+			{ key: "limits", Icon: ShieldCheckIcon, tone: PLAIN },
+		],
+	},
+	// Notifications, folders, allowed.
+	permissions: {
+		tiles: [
+			{ key: "notices", Icon: BellIcon, tone: PLAIN },
+			{ key: "folders", Icon: FolderOpenIcon, tone: PLAIN },
+			{ key: "allowed", Icon: ShieldCheckIcon, tone: GOOD },
+		],
+	},
+};
 
 /** The settings that a step offers to make in place (REQ-011). The permissions step has its own list. */
 const SETUP_OF: Partial<Record<StepId, ItemId[]>> = {
@@ -65,6 +126,7 @@ export function Tour() {
 	const path = useRouterState({ select: (s) => s.location.pathname });
 	const last = step === STEPS.length - 1;
 	const id = STEPS[step] ?? "loop";
+	const picture = PICTURE[id];
 
 	// The shell left: the next shell starts closed.
 	useEffect(() => closeTour, []);
@@ -120,11 +182,13 @@ export function Tour() {
 						<BaseDialog.Title className="text-30 font-semibold text-n-12">
 							{o.steps[id].title}
 						</BaseDialog.Title>
-						{id === "loop" ? (
+						{picture ? (
 							<div data-tour-picture aria-hidden="true" className="flex items-center gap-2">
-								{LOOP_PICTURE.map(({ key, Icon, tone }, i) => (
+								{picture.tiles.map(({ key, Icon, tone }, i) => (
 									<Fragment key={key}>
-										{i > 0 ? <ChevronRightIcon size={16} className="text-n-11" /> : null}
+										{picture.chain && i > 0 ? (
+											<ChevronRightIcon size={16} className="text-n-11" />
+										) : null}
 										<span
 											className={cn("flex size-12 items-center justify-center rounded-lg", tone)}
 										>
@@ -135,7 +199,7 @@ export function Tour() {
 							</div>
 						) : null}
 						{id === "run" ? (
-							<ul className="flex flex-wrap gap-2">
+							<ul data-tour-picture className="flex flex-wrap gap-2">
 								{[f.idea, f.spec, f.build, f.review, f.ready].map((label, i) => (
 									<li
 										key={label}

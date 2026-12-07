@@ -1,6 +1,9 @@
 # Journal des modifications
 
 ## [0.3.3]
+- Nouveautés montre les changements de la version après une mise à jour. La fenêtre montrait les notes d'installation de la page de la version.
+- Le panneau de la barre de menus a des espacements réguliers : 16 px autour du contenu, 12 px entre l'en-tête, les cartes et les boutons, et le bouton Saisir est à 8 px des bords de sa carte.
+- Chaque étape de la visite montre une image faite des icônes et des couleurs de l'application, et plus seulement la première. En espagnol, un ticket qu'un agent a pris dit Tomada et un ticket qu'aucun agent n'a pris dit Sin tomar, pour ne pas se lire comme Sin responsable.
 - La première étape de la visite montre une image : un ticket, un agent, une revue et une coche sur une ligne.
 - Bibliothèque / Ce qui est testé dit Pas encore de test, Réussi et Échec, les mots de Plans de test et de Flux, là où il disait Non couvert, Réussis et En échec.
 - La personne d'un ticket ou d'une fonctionnalité est le Responsable dans toute l'application : le filtre de Flux / Liste, les champs d'un ticket et les tableaux de bord disaient Assigné. Un ticket sans personne dit Sans responsable.

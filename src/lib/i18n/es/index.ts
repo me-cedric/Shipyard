@@ -674,7 +674,7 @@ export const es: Messages = {
 			link: "Vincular",
 			unlink: "Desvincular",
 			local: "Ref local",
-			claimed: "Asignado",
+			claimed: "Tomado",
 			unassigned: "Sin responsable",
 		},
 		automation: {
@@ -720,7 +720,7 @@ export const es: Messages = {
 		},
 		runState: {
 			Queued: "En cola",
-			Claimed: "Asignada",
+			Claimed: "Tomada",
 			Planning: "Planificando",
 			PlanReview: "Revisión del plan",
 			Working: "Trabajando",
@@ -756,7 +756,7 @@ export const es: Messages = {
 			allAssignees: "Todos los responsables",
 			allLabels: "Todas las etiquetas",
 			allRuns: "Todas las ejecuciones",
-			free: "Sin asignar",
+			free: "Sin tomar",
 		},
 		thread: {
 			title: "Ticket",

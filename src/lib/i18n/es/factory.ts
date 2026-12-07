@@ -23,7 +23,7 @@ export const factoryEs: typeof factoryEn = {
 	},
 	state: {
 		Queued: "En cola",
-		Claimed: "Asignada",
+		Claimed: "Tomada",
 		Planning: "Planificando",
 		PlanReview: "Revisión del plan",
 		Working: "Trabajando",

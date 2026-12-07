@@ -71,10 +71,15 @@ describe("Onboarding tour", () => {
 		await user.keyboard("{ArrowDown}{Enter}");
 		const first = await screen.findByRole("dialog", { name: titles[0] });
 		expect(within(first).queryByRole("button", { name: o.back })).toBeNull();
+		// Each step shows a picture (REQ-002).
+		expect(first.querySelector("[data-tour-picture]")).toHaveAttribute("aria-hidden", "true");
 		for (const title of titles.slice(1)) {
 			await user.click(screen.getByRole("button", { name: o.next }));
-			expect(await screen.findByRole("dialog", { name: title })).toBeInTheDocument();
+			const step = await screen.findByRole("dialog", { name: title });
+			expect(step.querySelector("[data-tour-picture]")).not.toBeNull();
 		}
+		// The picture of the last step is the list of the stages: a screen reader reads it.
+		expect(document.querySelector("ul[data-tour-picture]")).not.toHaveAttribute("aria-hidden");
 		expect(screen.queryByRole("button", { name: o.next })).toBeNull();
 		await user.click(screen.getByRole("button", { name: o.manual }));
 		await waitFor(() => expect(router.state.location.pathname).toBe("/library/manual"));

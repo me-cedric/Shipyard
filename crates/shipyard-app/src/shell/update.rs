@@ -5,6 +5,11 @@ use serde::Serialize;
 use shipyard_http::{Auth, Http, Request, base_url, text};
 use specta::Type;
 
+/// The changelog of this build. The notes after an update come from it, not from the release
+/// page: that page holds the install notes.
+pub const CHANGELOG: &str = include_str!("../../../../CHANGELOG.md");
+pub const CHANGELOG_FR: &str = include_str!("../../../../CHANGELOG.fr.md");
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct UpdateInfo {
@@ -123,8 +128,8 @@ fn highest(reply: serde_json::Value) -> serde_json::Value {
 
 /// Reads the release at `release_url` (a GitHub release answer: `tag_name` and `html_url`).
 /// The address is `https`, or `http` on a local host. Sends no credential. `seen` is the last
-/// version that ran. After an update (`current` above `seen`) the notes are the sections in
-/// between. With no `seen` (first start) or no update, the notes are empty.
+/// version that ran. After an update (`current` above `seen`) the notes are the sections of the
+/// changelog `log` in between. With no `seen` (first start) or no update, the notes are empty.
 #[cfg(test)]
 pub fn check(
     http: &dyn Http,
@@ -132,7 +137,7 @@ pub fn check(
     current: &str,
     seen: Option<&str>,
 ) -> Result<UpdateInfo, String> {
-    check_on(http, release_url, current, seen, false)
+    check_on(http, release_url, current, seen, false, "")
 }
 
 /// Like [`check`]. `preview` reads the pre-releases of the same release address too
@@ -143,8 +148,12 @@ pub fn check_on(
     current: &str,
     seen: Option<&str>,
     preview: bool,
+    log: &str,
 ) -> Result<UpdateInfo, String> {
     let url = base_url(release_url).map_err(|e| e.to_string())?;
+    let notes = seen
+        .filter(|s| is_newer(s, current))
+        .map_or(String::new(), |s| sections(log, s, current));
     let asked = if preview {
         base_url(&preview_url(release_url)).map_err(|e| e.to_string())?
     } else {
@@ -160,7 +169,7 @@ pub fn check_on(
                 latest: current.into(),
                 newer: false,
                 url,
-                notes: String::new(),
+                notes,
             });
         }
         Err(e) => return Err(e.to_string()),
@@ -171,11 +180,6 @@ pub fn check_on(
         return Err("the release answer holds no version".into());
     }
     let page = text(&reply, "/html_url");
-    let notes = seen
-        .filter(|s| is_newer(s, current))
-        .map_or(String::new(), |s| {
-            sections(&text(&reply, "/body"), s, current)
-        });
     Ok(UpdateInfo {
         current: current.into(),
         newer: is_newer(current, &latest),
@@ -230,9 +234,9 @@ mod tests {
                 {"tag_name":"v0.2.0","html_url":"https://example.com/r/0.2.0"}]"#,
         );
         let url = "https://example.com/repos/a/b/releases/latest";
-        let stable = check_on(&http, url, "0.2.0", None, false).unwrap();
+        let stable = check_on(&http, url, "0.2.0", None, false, "").unwrap();
         assert!(!stable.newer);
-        let preview = check_on(&http, url, "0.2.0", None, true).unwrap();
+        let preview = check_on(&http, url, "0.2.0", None, true, "").unwrap();
         assert!(preview.newer);
         assert_eq!(preview.latest, "0.3.0-beta.1");
         assert_eq!(preview.url, "https://example.com/r/0.3.0-beta.1");
@@ -244,7 +248,7 @@ mod tests {
         );
         // On the highest beta, nothing is newer.
         assert!(
-            !check_on(&http, url, "0.3.0-beta.1", None, true)
+            !check_on(&http, url, "0.3.0-beta.1", None, true, "")
                 .unwrap()
                 .newer
         );
@@ -320,20 +324,31 @@ mod tests {
     #[test]
     fn the_notes_show_once_after_an_update_and_never_for_a_version_not_installed() {
         let http = FakeHttp::new();
-        let body = serde_json::json!({"tag_name": "v0.3.0", "body": LOG}).to_string();
-        http.get("/latest", 200, &body);
+        // The text of the release page is the install notes: the app does not show it.
+        let body = serde_json::json!({"tag_name": "v0.3.0", "body": "- Open with right-click"});
+        http.get("/latest", 200, &body.to_string());
         let url = "https://example.com/latest";
+        let check = |current, seen| check_on(&http, url, current, seen, false, LOG).unwrap();
         // Before the update: running 0.1.0 and 0.3.0 exists. No notes, only `newer`.
-        let before = check(&http, url, "0.1.0", Some("0.1.0")).unwrap();
+        let before = check("0.1.0", Some("0.1.0"));
         assert!(before.newer && before.notes.is_empty());
         // First start after the update to 0.2.0: the sections in between, not 0.3.0 and not 0.1.0.
-        let first = check(&http, url, "0.2.0", Some("0.1.0")).unwrap();
+        let first = check("0.2.0", Some("0.1.0"));
         assert!(first.newer && first.notes.contains("- b"));
         assert!(!first.notes.contains("- c") && !first.notes.contains("- a"));
+        assert!(!first.notes.contains("right-click"));
         // Second start: the app stored `0.2.0` as the last version that ran. Nothing to show.
-        assert_eq!(check(&http, url, "0.2.0", Some("0.2.0")).unwrap().notes, "");
+        assert_eq!(check("0.2.0", Some("0.2.0")).notes, "");
         // No stored version (first install) or a newer one (downgrade): nothing to show.
-        assert_eq!(check(&http, url, "0.2.0", None).unwrap().notes, "");
-        assert_eq!(check(&http, url, "0.2.0", Some("0.9.0")).unwrap().notes, "");
+        assert_eq!(check("0.2.0", None).notes, "");
+        assert_eq!(check("0.2.0", Some("0.9.0")).notes, "");
+    }
+
+    #[test]
+    fn the_changelogs_of_the_build_hold_the_section_of_the_version_that_runs() {
+        let version = env!("CARGO_PKG_VERSION");
+        for log in [CHANGELOG, CHANGELOG_FR] {
+            assert!(sections(log, "0.0.0", version).contains(&format!("## [{version}]")));
+        }
     }
 }
