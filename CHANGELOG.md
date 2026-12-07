@@ -1,6 +1,8 @@
 # Changelog
 
 ## [0.3.4]
+- What's new shows each long note in full and the list scrolls. The long notes ran over each other.
+- Crew: the name of a recipe with two words stays on one line.
 - What's new is in German and in Spanish from version 0.3.4. The older versions stay in English there.
 - The macOS download is one file that runs on Apple chips and on Intel chips. There were two files, and the Intel one on an Apple chip made macOS warn that the app will not open in the next macOS.
 - What's new shows the changes of the version after an update. It showed the install notes of the release page.

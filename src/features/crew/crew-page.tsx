@@ -297,7 +297,7 @@ export function CrewPage() {
 									key={w.id}
 									className="flex flex-wrap items-center gap-4 border-n-6 py-4 [&+&]:border-t"
 								>
-									<span className="w-20 font-semibold text-n-12">{nameOf(w.id)}</span>
+									<span className="w-40 font-semibold text-n-12">{nameOf(w.id)}</span>
 									<span className="flex flex-1 basis-96 flex-wrap gap-2">
 										{w.steps.map((s) => (
 											<span

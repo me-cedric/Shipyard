@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## [0.3.4]
+- Novedades muestra cada nota larga entera y la lista se desplaza. Antes las notas largas se montaban unas sobre otras.
+- Equipo: el nombre de una receta de dos palabras se queda en una línea.
 - Novedades está ahora en español y en alemán, desde la versión 0.3.4. Las versiones anteriores siguen ahí en inglés.
 - La descarga de macOS es un solo archivo que funciona en los chips de Apple y en los chips de Intel. Antes había dos archivos, y el de Intel en un chip de Apple hacía que macOS avisara de que la aplicación no se abrirá en el próximo macOS.
 - Novedades muestra los cambios de la versión después de una actualización. Antes mostraba las notas de instalación de la página de la versión.

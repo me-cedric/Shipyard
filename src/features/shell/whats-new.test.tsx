@@ -16,6 +16,8 @@ describe("What's new", () => {
 		expect(within(dialog).getByText("A change.")).toBeInTheDocument();
 		// One row for each note, with its chip, then the version and the way to every version.
 		expect(within(dialog).getByRole("listitem")).toHaveTextContent("NewA change.");
+		// A long note keeps its height: the list scrolls, the rows do not run over each other.
+		expect(within(dialog).getByRole("listitem")).toHaveClass("shrink-0");
 		expect(within(dialog).getByText("Version 0.1.0")).toBeInTheDocument();
 		await user.click(within(dialog).getByRole("button", { name: "All versions" }));
 		expect(await within(dialog).findByRole("heading", { name: "[0.0.1]" })).toBeInTheDocument();

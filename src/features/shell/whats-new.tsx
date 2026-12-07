@@ -63,12 +63,13 @@ export function WhatsNew() {
 						<li
 							// biome-ignore lint/suspicious/noArrayIndexKey: the notes do not change while the dialog shows
 							key={i}
-							className="flex min-h-15 items-center gap-3 border-n-6 py-2 [&+&]:border-t"
+							// No shrink: a long note keeps its height and the list scrolls.
+							className="flex min-h-15 shrink-0 items-center gap-3 border-n-6 py-2 [&+&]:border-t"
 						>
 							<Badge variant={r.fixed ? "neutral" : "accent"}>
 								{r.fixed ? t.shell.whatsNew.fixed : t.shell.whatsNew.added}
 							</Badge>
-							<span className="min-w-0 font-semibold">{r.text}</span>
+							<span className="min-w-0">{r.text}</span>
 						</li>
 					))}
 				</ul>

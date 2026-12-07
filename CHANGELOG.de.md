@@ -1,6 +1,8 @@
 # Änderungsprotokoll
 
 ## [0.3.4]
+- Neuigkeiten zeigt jede lange Notiz ganz und die Liste lässt sich scrollen. Vorher überlagerten sich die langen Notizen.
+- Team: Der Name eines Rezepts mit zwei Wörtern bleibt in einer Zeile.
 - Neuigkeiten gibt es jetzt auf Deutsch und auf Spanisch, ab Version 0.3.4. Die älteren Versionen bleiben dort auf Englisch.
 - Der macOS-Download ist eine einzige Datei, die auf Apple-Chips und auf Intel-Chips läuft. Vorher gab es zwei Dateien, und die Intel-Datei auf einem Apple-Chip ließ macOS warnen, dass die App im nächsten macOS nicht mehr startet.
 - Neuigkeiten zeigt nach einem Update die Änderungen der Version. Vorher standen dort die Installationshinweise der Release-Seite.
