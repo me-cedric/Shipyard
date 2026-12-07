@@ -26,8 +26,13 @@ for (const t of triples)
 
 const out = join(root, "crates/shipyard-app/binaries");
 mkdirSync(out, { recursive: true });
-const built = triples.map((t) => join(root, "target", t, "release", `shipyard${ext}`));
-const sidecar = join(out, `shipyard-${triple}${ext}`);
+// The build of the app for one chip reads the file of that chip. The bundle of the universal app reads the joined file.
+const built = triples.map((t) => {
+	const file = join(out, `shipyard-${t}${ext}`);
+	copyFileSync(join(root, "target", t, "release", `shipyard${ext}`), file);
+	return file;
+});
 if (universal)
-	execFileSync("lipo", ["-create", "-output", sidecar, ...built], { stdio: "inherit" });
-else copyFileSync(built[0] as string, sidecar);
+	execFileSync("lipo", ["-create", "-output", join(out, `shipyard-${triple}`), ...built], {
+		stdio: "inherit",
+	});
