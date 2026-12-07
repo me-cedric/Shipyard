@@ -12,6 +12,14 @@ const CHANGELOG = import.meta.glob("/CHANGELOG*.md", {
 	import: "default",
 }) as Record<string, () => Promise<string>>;
 
+/** The German and Spanish changelogs start at a later version: the older versions follow in English. */
+export function withOlder(local: string, en: string): string {
+	const oldest = [...local.matchAll(/^## \[(.+?)\]/gm)].at(-1)?.[1];
+	const at = oldest ? en.indexOf(`\n## [${oldest}]`) : -1;
+	const next = at < 0 ? -1 : en.indexOf("\n## [", at + 1);
+	return next < 0 ? local : `${local.trimEnd()}\n${en.slice(next)}`;
+}
+
 /** One row for each bullet of the changelog sections: a fix when the bullet or its heading says so. */
 export function noteRows(notes: string): { fixed: boolean; text: string }[] {
 	let fixed = false;
@@ -71,9 +79,12 @@ export function WhatsNew() {
 				<span className="mr-auto text-n-11">{format(t.shell.version, { version: current })}</span>
 				{all ? null : (
 					<Button
-						onClick={() =>
-							void CHANGELOG[lang === "fr" ? "/CHANGELOG.fr.md" : "/CHANGELOG.md"]?.().then(setAll)
-						}
+						onClick={() => {
+							const load = (file: string) => CHANGELOG[file]?.() ?? Promise.resolve("");
+							void Promise.all([load(`/CHANGELOG.${lang}.md`), load("/CHANGELOG.md")]).then(
+								([local, en]) => setAll(local ? withOlder(local, en) : en),
+							);
+						}}
 					>
 						{t.shell.whatsNew.all}
 					</Button>

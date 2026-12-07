@@ -1,0 +1,8 @@
+# Registro de cambios
+
+## [0.3.4]
+- Novedades está ahora en español y en alemán, desde la versión 0.3.4. Las versiones anteriores siguen ahí en inglés.
+- La descarga de macOS es un solo archivo que funciona en los chips de Apple y en los chips de Intel. Antes había dos archivos, y el de Intel en un chip de Apple hacía que macOS avisara de que la aplicación no se abrirá en el próximo macOS.
+- Novedades muestra los cambios de la versión después de una actualización. Antes mostraba las notas de instalación de la página de la versión.
+- El panel de la barra de menús tiene espacios regulares: 16 px alrededor del contenido, 12 px entre la cabecera, las tarjetas y los botones, y el botón Registrar queda a 8 px del borde de su tarjeta.
+- Cada paso del recorrido muestra una imagen hecha con los iconos y los colores de la aplicación, no solo el primero. Un ticket que un agente tomó dice Tomada y uno que ningún agente tomó dice Sin tomar, para que no se lea como Sin responsable.

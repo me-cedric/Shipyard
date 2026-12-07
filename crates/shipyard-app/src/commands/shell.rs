@@ -9,7 +9,9 @@ use tauri_plugin_notification::NotificationExt;
 
 use super::{Api, AppState, Res, blocking, err};
 use crate::shell::menu;
-use crate::shell::update::{CHANGELOG, CHANGELOG_FR, UpdateInfo, check_on};
+use crate::shell::update::{
+    CHANGELOG, CHANGELOG_DE, CHANGELOG_ES, CHANGELOG_FR, UpdateInfo, check_on,
+};
 
 /// Replaces the native menu with one in the language of the person. `labels` is keyed by item id.
 #[tauri::command]
@@ -41,11 +43,11 @@ pub fn update(s: &AppState) -> Res<UpdateInfo> {
         env!("CARGO_PKG_VERSION"),
         prefs.seen_version.as_deref(),
         prefs.release_channel == ReleaseChannel::Preview,
-        // The changelog exists in English and in French.
-        if prefs.lang == Some(Lang::Fr) {
-            CHANGELOG_FR
-        } else {
-            CHANGELOG
+        match prefs.lang {
+            Some(Lang::Fr) => CHANGELOG_FR,
+            Some(Lang::De) => CHANGELOG_DE,
+            Some(Lang::Es) => CHANGELOG_ES,
+            _ => CHANGELOG,
         },
     )
 }

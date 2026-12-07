@@ -4,7 +4,7 @@ import { commands, unwrap } from "@/lib/ipc";
 import { mockState } from "@/lib/ipc/mock";
 import { mountApp } from "@/test/mount";
 import { openAccount } from "./test-open";
-import { noteRows } from "./whats-new";
+import { noteRows, withOlder } from "./whats-new";
 
 describe("What's new", () => {
 	it("opens once after an update with the changelog sections, shows the version and opens again from the palette", async () => {
@@ -31,6 +31,16 @@ describe("What's new", () => {
 		);
 		await user.keyboard("{ArrowDown}{Enter}");
 		expect(await screen.findByRole("dialog", { name: "What's new in 0.1.0" })).toBeInTheDocument();
+	});
+
+	it("adds the older versions in English to a changelog that starts later", () => {
+		const en = "# Changelog\n\n## [0.3.0]\n- c\n\n## [0.2.0]\n- b\n\n## [0.1.0]\n- a\n";
+		expect(withOlder("# Protokoll\n\n## [0.3.0]\n- C\n", en)).toBe(
+			"# Protokoll\n\n## [0.3.0]\n- C\n\n## [0.2.0]\n- b\n\n## [0.1.0]\n- a\n",
+		);
+		// A changelog with the whole history stays as it is.
+		const fr = "# Journal\n\n## [0.3.0]\n- C\n\n## [0.2.0]\n- B\n\n## [0.1.0]\n- A\n";
+		expect(withOlder(fr, en)).toBe(fr);
 	});
 
 	it("marks a note as a fix from its heading or its first word", () => {

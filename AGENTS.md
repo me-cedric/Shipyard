@@ -104,7 +104,7 @@ The `add-docs-freshness` change makes Shipyard check this rule itself.
 
 ## Changelog
 
-Each user-visible change adds one entry to `CHANGELOG.md` (English) and `CHANGELOG.fr.md` (French), under the top version, same number of bullets.
+Each user-visible change adds one entry to `CHANGELOG.md` (English), `CHANGELOG.fr.md` (French), `CHANGELOG.de.md` (German) and `CHANGELOG.es.md` (Spanish), under the top version, same number of bullets. The German and Spanish files start at 0.3.4.
 
 ## Quality gates stay green
 

@@ -1,6 +1,7 @@
 # Journal des modifications
 
 ## [0.3.4]
+- Nouveautés existe en allemand et en espagnol à partir de la version 0.3.4. Les versions plus anciennes y restent en anglais.
 - Le téléchargement macOS est un seul fichier qui fonctionne sur les puces Apple et sur les puces Intel. Il y avait deux fichiers, et celui d'Intel sur une puce Apple faisait dire à macOS que l'application ne s'ouvrira pas dans le prochain macOS.
 - Nouveautés montre les changements de la version après une mise à jour. La fenêtre montrait les notes d'installation de la page de la version.
 - Le panneau de la barre de menus a des espacements réguliers : 16 px autour du contenu, 12 px entre l'en-tête, les cartes et les boutons, et le bouton Saisir est à 8 px des bords de sa carte.

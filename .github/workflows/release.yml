@@ -65,7 +65,7 @@ jobs:
           tauriScript: pnpm tauri
           args: --target ${{ matrix.target }} --config crates/shipyard-app/tauri.release.conf.json
           releaseBody: |
-            Shipyard ${{ github.ref_name }}. The changes are in CHANGELOG.md (English) and CHANGELOG.fr.md (French).
+            Shipyard ${{ github.ref_name }}. The changes are in CHANGELOG.md (English), CHANGELOG.fr.md (French), CHANGELOG.de.md (German) and CHANGELOG.es.md (Spanish).
 
             The installers are not signed with a developer certificate yet.
             - macOS: one file for Apple chips and Intel chips. Open the app once with right-click, Open. Or run `xattr -dr com.apple.quarantine /Applications/Shipyard.app`.

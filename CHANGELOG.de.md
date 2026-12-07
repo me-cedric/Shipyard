@@ -1,0 +1,8 @@
+# Änderungsprotokoll
+
+## [0.3.4]
+- Neuigkeiten gibt es jetzt auf Deutsch und auf Spanisch, ab Version 0.3.4. Die älteren Versionen bleiben dort auf Englisch.
+- Der macOS-Download ist eine einzige Datei, die auf Apple-Chips und auf Intel-Chips läuft. Vorher gab es zwei Dateien, und die Intel-Datei auf einem Apple-Chip ließ macOS warnen, dass die App im nächsten macOS nicht mehr startet.
+- Neuigkeiten zeigt nach einem Update die Änderungen der Version. Vorher standen dort die Installationshinweise der Release-Seite.
+- Das Fenster des Menüleisten-Symbols hat gleichmäßige Abstände: 16 px um den Inhalt, 12 px zwischen Kopfzeile, Karten und Schaltflächen, und die Schaltfläche Erfassen liegt 8 px vom Rand ihrer Karte.
+- Jeder Schritt der Tour zeigt ein Bild aus den Symbolen und Farben der App, nicht nur der erste. Auf Spanisch heißt ein Ticket, das ein Agent übernommen hat, Tomada, und ein Ticket ohne Agent Sin tomar, damit es nicht wie Sin responsable klingt.

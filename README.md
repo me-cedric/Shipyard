@@ -366,7 +366,7 @@ CI runs all checks on macOS and Linux: lint, typecheck, unit, build, end-to-end,
 - **Rules.** Read [`docs/openspec/constitution.md`](docs/openspec/constitution.md) and [`AGENTS.md`](AGENTS.md) before a change. Agents and people follow the same rules.
 - **Generated files.** Never edit the IPC bindings or the mocks that a tool generates.
 - **Interface.** No taglines, no helper text, no secondary labels. Change the layout instead. English, French, German and Spanish ship together.
-- **Changelog.** Each user-visible change adds one entry to [`CHANGELOG.md`](CHANGELOG.md) and [`CHANGELOG.fr.md`](CHANGELOG.fr.md), with the same number of bullets.
+- **Changelog.** Each user-visible change adds one entry to [`CHANGELOG.md`](CHANGELOG.md), [`CHANGELOG.fr.md`](CHANGELOG.fr.md), [`CHANGELOG.de.md`](CHANGELOG.de.md) and [`CHANGELOG.es.md`](CHANGELOG.es.md), with the same number of bullets.
 
 ## Documentation map
 
@@ -390,7 +390,7 @@ CI runs all checks on macOS and Linux: lint, typecheck, unit, build, end-to-end,
 | [`docs/decisions/`](docs/decisions/) | Architecture decision records. |
 | [`docs/design/visual-language-v2.md`](docs/design/visual-language-v2.md) | The visual language. |
 | [`docs/delivery/questions/`](docs/delivery/questions/) | Open questions. |
-| [`CHANGELOG.md`](CHANGELOG.md), [`CHANGELOG.fr.md`](CHANGELOG.fr.md) | Release history in English and French. |
+| [`CHANGELOG.md`](CHANGELOG.md), [`CHANGELOG.fr.md`](CHANGELOG.fr.md), [`CHANGELOG.de.md`](CHANGELOG.de.md), [`CHANGELOG.es.md`](CHANGELOG.es.md) | Release history in English and French. In German and Spanish from 0.3.4. |
 | [`AGENTS.md`](AGENTS.md) | Rules for agents. |
 
 The same guide is in the app: open Knowledge, then Manual.

@@ -9,6 +9,9 @@ use specta::Type;
 /// page: that page holds the install notes.
 pub const CHANGELOG: &str = include_str!("../../../../CHANGELOG.md");
 pub const CHANGELOG_FR: &str = include_str!("../../../../CHANGELOG.fr.md");
+/// The German and Spanish changelogs start at 0.3.4.
+pub const CHANGELOG_DE: &str = include_str!("../../../../CHANGELOG.de.md");
+pub const CHANGELOG_ES: &str = include_str!("../../../../CHANGELOG.es.md");
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -347,8 +350,14 @@ mod tests {
     #[test]
     fn the_changelogs_of_the_build_hold_the_section_of_the_version_that_runs() {
         let version = env!("CARGO_PKG_VERSION");
-        for log in [CHANGELOG, CHANGELOG_FR] {
+        // The top section of a changelog: one entry for each change, in each language.
+        let entries = |log: &str| {
+            let top = log.split("\n## [").nth(1).unwrap_or_default();
+            top.lines().filter(|l| l.starts_with("- ")).count()
+        };
+        for log in [CHANGELOG, CHANGELOG_FR, CHANGELOG_DE, CHANGELOG_ES] {
             assert!(sections(log, "0.0.0", version).contains(&format!("## [{version}]")));
+            assert_eq!(entries(log), entries(CHANGELOG));
         }
     }
 }
