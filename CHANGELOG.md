@@ -4,6 +4,9 @@
 - Estimates: a notice names the tasks over 5 days, and a filter shows only them.
 - A page that cannot read its data has a Retry button next to the problem.
 - The role panels of Home, Since you were away and Working now name the problem when a list cannot be read. Before, they showed a count of zero or nothing.
+- Settings: a setting that cannot be saved goes back to its old value and shows a notice. Look has a Reset look button.
+- Dashboards: a tile has Move up and Move down. A dashboard without tiles says No tiles.
+- The line chart of a tile shows its first and last label and its range, and gives screen readers the list of values.
 
 ## [0.3.7]
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.

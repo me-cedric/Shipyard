@@ -12,6 +12,7 @@ export const extrasDe: typeof extrasEn = {
 		showAllPages: "Alle Seiten anzeigen",
 		dateFormat: "Datumsformat",
 		dateFollow: "Wie die Sprache",
+		resetLook: "Darstellung zurücksetzen",
 		closePush: "Gespeicherte Änderungen beim Schließen des Fensters senden",
 		tray: "Menüleisten-Symbol",
 		motion: "Bewegung",

@@ -203,6 +203,9 @@ export const knowledgeEs: typeof knowledgeEn = {
 		readOnly: "Solo lectura",
 		left: "Mover a la izquierda",
 		right: "Mover a la derecha",
+		up: "Mover arriba",
+		down: "Mover abajo",
+		noTiles: "Sin mosaicos",
 		pinned: "Fijado",
 		kind: {
 			work: "Tickets",

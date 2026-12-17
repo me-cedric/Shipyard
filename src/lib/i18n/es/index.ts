@@ -956,6 +956,7 @@ export const es: Messages = {
 		update: "Actualización disponible: {version}",
 		upToDate: "Al día: {version}",
 		updateFailed: "Falló la búsqueda de actualizaciones",
+		prefsNotSaved: "Ajuste no guardado",
 		remote: "{count} nuevos en {branch}",
 		syncFailed: "Falló la sincronización",
 		notes: "Qué cambió en {version}",

@@ -967,6 +967,7 @@ export const de: Messages = {
 		update: "Update verfügbar: {version}",
 		upToDate: "Auf dem neuesten Stand: {version}",
 		updateFailed: "Update-Prüfung fehlgeschlagen",
+		prefsNotSaved: "Einstellung nicht gespeichert",
 		remote: "{count} neu auf {branch}",
 		syncFailed: "Synchronisierung fehlgeschlagen",
 		notes: "Was sich in {version} geändert hat",

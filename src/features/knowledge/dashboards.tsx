@@ -149,6 +149,12 @@ const cell = (x: Dashboard["tiles"][number]) => ({
 const shift = (tiles: Dashboard["tiles"], id: string, dx: number) =>
 	tiles.map((x) => (x.id === id ? { ...x, x: Math.min(COLUMNS - x.w, Math.max(0, x.x + dx)) } : x));
 
+/** The nearest tile above (`dir` -1) or below (1) that shares a column with the tile. */
+const neighbour = (tiles: Dashboard["tiles"], t: Dashboard["tiles"][number], dir: 1 | -1) =>
+	tiles
+		.filter((o) => o.id !== t.id && o.x < t.x + t.w && t.x < o.x + o.w && (o.y - t.y) * dir > 0)
+		.sort((a, b) => (a.y - b.y) * dir)[0];
+
 /** Moves each tile up as far as it goes, so a removed tile leaves no hole. */
 const compact = (tiles: Dashboard["tiles"]) => {
 	const placed: Dashboard["tiles"] = [];
@@ -166,6 +172,21 @@ const compact = (tiles: Dashboard["tiles"]) => {
 	return tiles.map((x) => placed.find((o) => o.id === x.id) ?? x);
 };
 
+/** Puts a tile in the row of its upper neighbour, pushes the tiles from there down, then closes the gap. */
+const lift = (tiles: Dashboard["tiles"], t: Dashboard["tiles"][number], above: { y: number }) =>
+	compact(
+		tiles.map((o) =>
+			o.id === t.id ? { ...o, y: above.y } : o.y >= above.y ? { ...o, y: o.y + t.h } : o,
+		),
+	);
+/** Moves a tile one place up (-1) or down (1). Down lifts the tile below. */
+const step = (tiles: Dashboard["tiles"], id: string, dir: 1 | -1) => {
+	const t = tiles.find((x) => x.id === id);
+	const o = t && neighbour(tiles, t, dir);
+	if (!(t && o)) return tiles;
+	return dir < 0 ? lift(tiles, t, o) : lift(tiles, o, t);
+};
+
 /** The name, the size and the place of one tile, in the inspector. */
 function TileSettings({ slug, id }: { slug: string; id: string }) {
 	const k = useI18n().t.knowledge.dashboards;
@@ -178,14 +199,15 @@ function TileSettings({ slug, id }: { slug: string; id: string }) {
 	const [failure, setFailure] = useState<unknown>(null);
 	const f = useI18n().t.library.fn;
 	if (!view || !tile) return null;
-	const move = async (dx: number) => {
+	const move = async (tiles: Dashboard["tiles"]) => {
 		try {
 			setFailure(null);
-			await save({ ...view.value, tiles: shift(view.value.tiles, id, dx) });
+			await save({ ...view.value, tiles });
 		} catch (e) {
 			setFailure(e);
 		}
 	};
+	const name = tile.title || (k.kind as Record<string, string>)[tile.kind] || tile.kind;
 	const sizes = (n: number[]) => n.map((v) => ({ value: String(v), label: String(v) }));
 	return (
 		<form
@@ -237,12 +259,31 @@ function TileSettings({ slug, id }: { slug: string; id: string }) {
 				<RightButton right="knowledge.edit" type="submit" disabled={view.readOnly}>
 					{k.save}
 				</RightButton>
-				<RightButton right="knowledge.edit" disabled={view.readOnly} onClick={() => void move(-1)}>
+				<RightButton
+					right="knowledge.edit"
+					disabled={view.readOnly}
+					onClick={() => void move(shift(view.value.tiles, id, -1))}
+				>
 					{k.left}
 				</RightButton>
-				<RightButton right="knowledge.edit" disabled={view.readOnly} onClick={() => void move(1)}>
+				<RightButton
+					right="knowledge.edit"
+					disabled={view.readOnly}
+					onClick={() => void move(shift(view.value.tiles, id, 1))}
+				>
 					{k.right}
 				</RightButton>
+				{([-1, 1] as const).map((dir) => (
+					<RightButton
+						key={dir}
+						right="knowledge.edit"
+						aria-label={`${dir < 0 ? k.up : k.down} ${name}`}
+						disabled={view.readOnly || !neighbour(view.value.tiles, tile, dir)}
+						onClick={() => void move(step(view.value.tiles, id, dir))}
+					>
+						{dir < 0 ? k.up : k.down}
+					</RightButton>
+				))}
 			</div>
 		</form>
 	);
@@ -415,6 +456,7 @@ function DashboardView({ slug }: { slug: string }) {
 					{k.buildDashboard}
 				</Button>
 			</div>
+			{dash.tiles.length === 0 ? <EmptyState title={k.noTiles} /> : null}
 			<ul
 				aria-label={`${k.tiles} (${dash.tiles.length})`}
 				className="grid auto-rows-[72px] gap-4"
@@ -693,6 +735,7 @@ export function DashboardEdit() {
 				</Card>
 			)}
 			<ErrorNotice error={failure} />
+			{dash.tiles.length === 0 ? <EmptyState title={k.noTiles} /> : null}
 			<ul
 				aria-label={`${k.tiles} (${dash.tiles.length})`}
 				className="grid auto-rows-[72px] gap-4"

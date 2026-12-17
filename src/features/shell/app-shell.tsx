@@ -14,7 +14,7 @@ import { useCodeActions } from "@/lib/code";
 import { useAnchorArrival, useTopOnPageMove } from "@/lib/errors/anchor";
 import { useI18n } from "@/lib/i18n";
 import { NotificationsProvider, useNotifications } from "@/lib/notifications";
-import { usePrefs } from "@/lib/prefs";
+import { usePrefs, useSaveFailureNotice } from "@/lib/prefs";
 import { useActiveProject } from "@/lib/projects";
 import { useRights } from "@/lib/rights";
 import { type RefActions, ShellProvider, useShell } from "@/lib/shell";
@@ -108,6 +108,7 @@ function Frame() {
 	useAnchorArrival();
 	useTopOnPageMove();
 	const { toasts, dismiss, hold } = useNotifications();
+	useSaveFailureNotice();
 	// A detail belongs to the view that opened it: leaving the view closes it.
 	const path = useRouterState({ select: (s) => s.location.pathname });
 	// One assistant for every space: the shell holds its state, so a change of view keeps it.

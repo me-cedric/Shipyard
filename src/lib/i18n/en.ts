@@ -935,6 +935,7 @@ export const en = {
 		update: "Update available: {version}",
 		upToDate: "Up to date: {version}",
 		updateFailed: "Update check failed",
+		prefsNotSaved: "Setting not saved",
 		remote: "{count} new on {branch}",
 		syncFailed: "Sync failed",
 		notes: "What changed in {version}",

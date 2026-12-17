@@ -196,6 +196,9 @@ export const knowledgeEn = {
 		readOnly: "Read only",
 		left: "Move left",
 		right: "Move right",
+		up: "Move up",
+		down: "Move down",
+		noTiles: "No tiles",
 		pinned: "Pinned",
 		kind: {
 			work: "Tickets",
@@ -455,6 +458,9 @@ export const knowledgeFr: typeof knowledgeEn = {
 		readOnly: "Lecture seule",
 		left: "Déplacer à gauche",
 		right: "Déplacer à droite",
+		up: "Monter",
+		down: "Descendre",
+		noTiles: "Aucune tuile",
 		pinned: "Épinglé",
 		kind: {
 			work: "Tickets",

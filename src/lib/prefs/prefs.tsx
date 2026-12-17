@@ -1,5 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { useI18n } from "@/lib/i18n";
+import { errorMessage } from "@/lib/i18n/errors";
 import {
 	type Accent,
 	type Contrast,
@@ -9,9 +11,11 @@ import {
 	type Role_Serialize,
 	type TeamRole,
 	type Theme,
+	toFailure,
 	unwrap,
 } from "@/lib/ipc";
 import { logError } from "@/lib/log";
+import { useNotifications } from "@/lib/notifications";
 import { useActiveProject } from "@/lib/projects";
 import { rightsKey, useRightsView } from "@/lib/rights";
 import { resolveTheme, themeVars } from "@/lib/themes";
@@ -89,7 +93,7 @@ export const CODE_FONTS: Record<string, string> = {
 	courier: '"Courier New", Courier, monospace',
 };
 
-const DEFAULTS: Prefs = {
+export const PREF_DEFAULTS: Prefs = {
 	theme: "light",
 	density: "default",
 	contrast: "default",
@@ -154,7 +158,11 @@ type Ctx = Omit<Prefs, "role"> & {
 	/** The read-only profile of the project. */
 	profile: { readOnly: boolean };
 	loaded: boolean;
+	/** The last write that failed. The shell shows it (`useSaveFailureNotice`). */
+	saveFailure: SaveFailure | null;
 };
+/** A write that failed: the error, and an id that is new for each failure. */
+type SaveFailure = { error: unknown; id: number };
 const PrefsContext = createContext<Ctx | null>(null);
 
 /**
@@ -162,8 +170,9 @@ const PrefsContext = createContext<Ctx | null>(null);
  * contrast and the accent from the registry (`projects` REQ-010, REQ-019).
  */
 export function PrefsProvider({ children }: { children: ReactNode }) {
-	const [personal, setPersonal] = useState<Prefs>(DEFAULTS);
+	const [personal, setPersonal] = useState<Prefs>(PREF_DEFAULTS);
 	const [loaded, setLoaded] = useState(false);
+	const [saveFailure, setSaveFailure] = useState<SaveFailure | null>(null);
 	const project = useActiveProject().data;
 	const queryClient = useQueryClient();
 	const [email, setEmail] = useState<string | null>(null);
@@ -200,7 +209,12 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 			contrast: o?.contrast ?? personal.contrast,
 			overridden,
 			loaded,
+			saveFailure,
 			setPrefs: (patch) => {
+				// The value before the write: a failed write puts it back.
+				const before = Object.fromEntries(
+					Object.keys(patch).map((k) => [k, personal[k as keyof Prefs]]),
+				);
 				setPersonal((p) => ({ ...p, ...patch }));
 				// A null accent goes back to the colour of the theme.
 				const wire =
@@ -211,10 +225,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 						if (patch.role !== undefined)
 							void queryClient.invalidateQueries({ queryKey: rightsKey });
 					})
-					.catch(logError);
+					.catch((e) => {
+						logError(e);
+						setPersonal((p) => ({ ...p, ...before }));
+						setSaveFailure({ error: e, id: Date.now() });
+					});
 			},
 		};
-	}, [personal, project, loaded, email, teamPerson, queryClient]);
+	}, [personal, project, loaded, email, teamPerson, queryClient, saveFailure]);
 
 	const accent = project?.overrides.accent ?? personal.accent;
 	const systemDark = useSystemDark();
@@ -280,4 +298,20 @@ export function usePrefs() {
 	const ctx = useContext(PrefsContext);
 	if (!ctx) throw new Error("usePrefs needs PrefsProvider");
 	return ctx;
+}
+
+/** Shows an error notice when a write of the preferences fails. Call it once, inside both providers. */
+export function useSaveFailureNotice() {
+	const { saveFailure } = usePrefs();
+	const { push } = useNotifications();
+	const { t, lang } = useI18n();
+	useEffect(() => {
+		if (!saveFailure) return;
+		void push({
+			id: `prefs:save:${saveFailure.id}`,
+			kind: "error",
+			title: t.notifications.prefsNotSaved,
+			body: errorMessage(toFailure(saveFailure.error), lang),
+		});
+	}, [saveFailure, push, t, lang]);
 }

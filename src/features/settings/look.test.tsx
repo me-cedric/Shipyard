@@ -63,6 +63,22 @@ describe("Settings / Me: look, close and picture (W12)", () => {
 		expect(main.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});
 
+	it("sets the look back to the defaults with Reset look", async () => {
+		const user = userEvent.setup();
+		mountApp("/setup/me?page=look");
+		await user.click(await screen.findByRole("button", { name: "Green" }));
+		await user.click(screen.getByRole("switch", { name: "Motion" }));
+		await waitFor(() =>
+			expect([mockState().prefs.accent, mockState().prefs.motion]).toEqual(["green", "reduce"]),
+		);
+		await user.click(screen.getByRole("button", { name: "Reset look" }));
+		await waitFor(() =>
+			expect([mockState().prefs.accent, mockState().prefs.motion]).toEqual([null, "system"]),
+		);
+		expect(document.documentElement.dataset.motion).toBe("system");
+		expect(document.documentElement.dataset.accent).toBeUndefined();
+	});
+
 	it("saves the motion and the focus ring, shows a preview and writes root attributes", async () => {
 		const user = userEvent.setup();
 		mountApp("/setup/me?page=look");

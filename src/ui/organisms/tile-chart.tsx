@@ -73,26 +73,41 @@ export function TileChart({
 		const at = (i: number, v: number) =>
 			`${n < 2 ? 50 : (i / (n - 1)) * 100},${38 - (v / max) * 34}`;
 		return (
-			<svg
-				data-chart="line"
-				role="img"
-				aria-label={name("line")}
-				viewBox="0 0 100 40"
-				preserveAspectRatio="none"
-				className="h-full min-h-16 w-full text-accent"
-			>
-				<polyline
-					points={counts.map((v, i) => at(i, v)).join(" ")}
-					fill="none"
-					stroke="currentColor"
-					strokeWidth="1.5"
-					vectorEffect="non-scaling-stroke"
-				/>
-				{counts.map((v, i) => {
-					const [cx, cy] = at(i, v).split(",");
-					return <circle key={rows[i]?.[0] ?? i} cx={cx} cy={cy} r="1.5" fill="currentColor" />;
-				})}
-			</svg>
+			<div data-chart="line" className="flex h-full flex-col gap-1">
+				<svg
+					role="img"
+					aria-label={name("line")}
+					viewBox="0 0 100 40"
+					preserveAspectRatio="none"
+					className="min-h-16 w-full flex-1 text-accent"
+				>
+					<polyline
+						points={counts.map((v, i) => at(i, v)).join(" ")}
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="1.5"
+						vectorEffect="non-scaling-stroke"
+					/>
+					{counts.map((v, i) => {
+						const [cx, cy] = at(i, v).split(",");
+						return <circle key={rows[i]?.[0] ?? i} cx={cx} cy={cy} r="1.5" fill="currentColor" />;
+					})}
+				</svg>
+				{n > 0 ? (
+					<p aria-hidden="true" className="flex justify-between gap-2 text-13 text-n-10">
+						<span className="truncate">{rows[0]?.[0]}</span>
+						<span>
+							{Math.min(...counts)}–{Math.max(...counts)}
+						</span>
+						<span className="truncate">{rows[n - 1]?.[0]}</span>
+					</p>
+				) : null}
+				<ul className="sr-only">
+					{rows.map(([label, v]) => (
+						<li key={label}>{`${label}: ${v}`}</li>
+					))}
+				</ul>
+			</div>
 		);
 	}
 	if (chart === "list")

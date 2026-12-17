@@ -1,9 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor } from "@testing-library/react";
+import { I18nProvider } from "@/lib/i18n";
 import { commands, unwrap } from "@/lib/ipc";
 import { mockState } from "@/lib/ipc/mock";
+import { NotificationsProvider, useNotifications } from "@/lib/notifications";
 import { usePanelSize } from "./panel-size";
-import { PrefsProvider, usePrefs } from "./prefs";
+import { PrefsProvider, usePrefs, useSaveFailureNotice } from "./prefs";
 
 function Probe() {
 	const { setPrefs, theme, overridden, loaded } = usePrefs();
@@ -14,6 +16,17 @@ function Probe() {
 				set
 			</button>
 		</>
+	);
+}
+
+function Toasts() {
+	useSaveFailureNotice();
+	return (
+		<ul>
+			{useNotifications().toasts.map((n) => (
+				<li key={n.id}>{`${n.title}: ${n.body}`}</li>
+			))}
+		</ul>
 	);
 }
 
@@ -108,5 +121,34 @@ describe("prefs", () => {
 		act(() => screen.getByRole("button", { name: "reset" }).click());
 		await screen.findByText("288");
 		await waitFor(() => expect(mockState().prefs.panelSizes).toEqual({}));
+	});
+
+	it("puts the old value back and shows a plain notice when the write fails", async () => {
+		vi.spyOn(commands, "prefsSet").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "disk is full", action: null },
+		} as never);
+		render(
+			<QueryClientProvider client={new QueryClient()}>
+				<I18nProvider>
+					<PrefsProvider>
+						<NotificationsProvider>
+							<Probe />
+							<Toasts />
+						</NotificationsProvider>
+					</PrefsProvider>
+				</I18nProvider>
+			</QueryClientProvider>,
+		);
+		await screen.findByText("light:");
+		act(() => screen.getByRole("button", { name: "set" }).click());
+		expect(document.documentElement.dataset.theme).toBe("dark");
+		await waitFor(() => expect(document.documentElement.dataset.theme).toBe("light"));
+		expect(document.documentElement.dataset.density).toBe("default");
+		expect(
+			await screen.findByText("Setting not saved: Something went wrong. Try again."),
+		).toBeInTheDocument();
+		expect(screen.queryByText(/disk is full/)).toBeNull();
+		vi.restoreAllMocks();
 	});
 });

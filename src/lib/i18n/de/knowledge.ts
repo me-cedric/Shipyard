@@ -197,6 +197,9 @@ export const knowledgeDe: typeof knowledgeEn = {
 		readOnly: "Nur lesen",
 		left: "Nach links",
 		right: "Nach rechts",
+		up: "Nach oben",
+		down: "Nach unten",
+		noTiles: "Keine Kacheln",
 		pinned: "Angeheftet",
 		kind: {
 			work: "Tickets",

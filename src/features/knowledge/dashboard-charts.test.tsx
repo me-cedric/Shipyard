@@ -40,6 +40,22 @@ describe("Chart kinds of dashboard tiles", () => {
 		expect(screen.getByRole("img", { name: "Done" })).toHaveAttribute("data-shape", "circle");
 	});
 
+	it("prints the ends and the range under the line, and lists every point for a screen reader", async () => {
+		const view = draw("line");
+		await screen.findByText("1–6");
+		const chart = view.container.querySelector('[data-chart="line"]');
+		const text = chart?.querySelector("p");
+		expect(text).toHaveTextContent("Done");
+		expect(text).toHaveTextContent("Failed");
+		expect(text).toHaveTextContent("1–6");
+		const list = chart?.querySelector("ul.sr-only");
+		expect([...(list?.querySelectorAll("li") ?? [])].map((li) => li.textContent)).toEqual([
+			"Done: 6",
+			"Open: 3",
+			"Failed: 1",
+		]);
+	});
+
 	it("lets the data kind pick the default chart", () => {
 		expect(defaultChart("runs")).toBe("bars");
 		expect(defaultChart("work")).toBe("stages");

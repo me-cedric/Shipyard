@@ -94,6 +94,39 @@ describe("Knowledge / Dashboards", () => {
 		expect(mockState().knowledge.files[FILE]?.text).toContain("x: 1");
 	});
 
+	it("moves a tile down and up with buttons, and turns them off at the ends", async () => {
+		const user = userEvent.setup();
+		await mountEdit();
+		await user.click(await screen.findByRole("button", { name: "Tile settings Tickets" }));
+		const panel = within(await screen.findByRole("complementary", { name: "Tile settings" }));
+		expect(panel.getByRole("button", { name: "Move up Tickets" })).toBeDisabled();
+		const y = async (id: string) =>
+			(await unwrap(commands.dashboardGetOne("team"))).value.tiles.find((x) => x.id === id)?.y;
+		// The tile below takes the row, and Tickets goes below it.
+		await user.click(panel.getByRole("button", { name: "Move down Tickets" }));
+		await waitFor(async () => expect(await y("work")).toBe(3));
+		expect(await y("quality")).toBe(0);
+		expect(await y("runs")).toBe(0);
+		await waitFor(() =>
+			expect(panel.getByRole("button", { name: "Move down Tickets" })).toBeDisabled(),
+		);
+		await user.click(panel.getByRole("button", { name: "Move up Tickets" }));
+		await waitFor(async () => expect(await y("work")).toBe(0));
+		expect(await y("quality")).toBe(3);
+	});
+
+	it("shows a plain empty state, not a blank grid, for a dashboard with no tile", async () => {
+		mockState().knowledge.files[FILE] = {
+			text: "version: 1\ntitle: Team\ntiles: []\n",
+			stamp: "9",
+		};
+		await mountKnowledge("dashboards");
+		expect(await screen.findByText("No tiles")).toBeInTheDocument();
+		cleanup();
+		await mountEdit();
+		expect(await screen.findByText("No tiles")).toBeInTheDocument();
+	});
+
 	it("moves a tile when it is dragged to another column", async () => {
 		await mountEdit();
 		const item = (await screen.findByRole("region", { name: "Tickets" })).closest("li");

@@ -13,7 +13,7 @@ import {
 	unwrap,
 } from "@/lib/ipc";
 import { logError } from "@/lib/log";
-import { CODE_FONTS, formatDay, UI_FONTS, usePrefs } from "@/lib/prefs";
+import { CODE_FONTS, formatDay, PREF_DEFAULTS, UI_FONTS, usePrefs } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/ui/atoms/badge";
 import { Button } from "@/ui/atoms/button";
@@ -61,6 +61,21 @@ const BASE_SIZE = 16;
 /** The four accents of the design and the colour of the theme, as round swatches. The fifth accent is under More. */
 const ACCENTS: Accent[] = ["blue", "green", "violet", "orange"];
 
+/** The settings of the Look page that Reset look sets back to their defaults. */
+const LOOK_KEYS = [
+	"accent",
+	"navSide",
+	"drawerSide",
+	"motion",
+	"focusRing",
+	"focusWidth",
+	"uiFont",
+	"codeFont",
+	"terminalFont",
+	"terminalFontSize",
+	"dateFormat",
+] as const;
+
 function Colour() {
 	const { t } = useI18n();
 	const l = t.extras.look;
@@ -86,7 +101,20 @@ function Colour() {
 		);
 	};
 	return (
-		<SetupCard id="accent" title={t.personal.setup.colour}>
+		<SetupCard
+			id="accent"
+			title={t.personal.setup.colour}
+			action={
+				<Button
+					className="min-h-control"
+					onClick={() =>
+						p.setPrefs(Object.fromEntries(LOOK_KEYS.map((k) => [k, PREF_DEFAULTS[k]])))
+					}
+				>
+					{l.resetLook}
+				</Button>
+			}
+		>
 			{/* biome-ignore lint/a11y/useSemanticElements: a fieldset adds a legend box */}
 			<div role="group" aria-label={l.accent} className="flex flex-wrap gap-4 px-6 pt-2 pb-5">
 				{ACCENTS.map((a) => swatch(a, l.accents[a], a))}

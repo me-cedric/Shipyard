@@ -4,6 +4,9 @@
 - Estimations : un avis nomme les tâches de plus de 5 jours, et un filtre montre seulement celles-ci.
 - Une page qui ne peut pas lire ses données a un bouton Réessayer à côté du problème.
 - Les panneaux de rôle de l'accueil, Depuis votre dernière visite et En cours nomment le problème quand une liste ne peut pas être lue. Avant, ils montraient un compteur à zéro ou rien.
+- Réglages : un réglage qui ne peut pas être enregistré revient à son ancienne valeur et affiche un avis. Apparence a un bouton Réinitialiser l'apparence.
+- Tableaux de bord : une tuile a Monter et Descendre. Un tableau de bord sans tuile affiche Aucune tuile.
+- Le graphique en ligne d'une tuile montre sa première et sa dernière étiquette et sa plage, et donne aux lecteurs d'écran la liste des valeurs.
 
 ## [0.3.7]
 - L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.

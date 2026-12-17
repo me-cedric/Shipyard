@@ -4,6 +4,9 @@
 - Estimaciones: un aviso nombra las tareas de más de 5 días, y un filtro muestra solo esas.
 - Una página que no puede leer sus datos tiene un botón Reintentar junto al problema.
 - Los paneles de rol del inicio, Desde tu ausencia y En curso nombran el problema cuando no se puede leer una lista. Antes mostraban un contador en cero o nada.
+- Ajustes: un ajuste que no se puede guardar vuelve a su valor anterior y muestra un aviso. Aspecto tiene un botón Restablecer el aspecto.
+- Paneles: un mosaico tiene Mover arriba y Mover abajo. Un panel sin mosaicos dice Sin mosaicos.
+- El gráfico de líneas de un mosaico muestra su primera y su última etiqueta y su rango, y da a los lectores de pantalla la lista de valores.
 
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.

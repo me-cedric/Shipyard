@@ -4,6 +4,9 @@
 - Schätzungen: Ein Hinweis nennt die Aufgaben über 5 Tage, und ein Filter zeigt nur diese.
 - Eine Seite, die ihre Daten nicht lesen kann, hat neben dem Problem die Schaltfläche Erneut versuchen.
 - Die Rollenfelder der Startseite, Seit Ihrer Abwesenheit und Gerade in Arbeit nennen das Problem, wenn eine Liste nicht gelesen werden kann. Vorher zeigten sie eine Zahl null oder nichts.
+- Einstellungen: Eine Einstellung, die sich nicht speichern lässt, springt auf den alten Wert zurück und zeigt einen Hinweis. Darstellung hat die Schaltfläche Darstellung zurücksetzen.
+- Dashboards: Eine Kachel hat Nach oben und Nach unten. Ein Dashboard ohne Kacheln zeigt Keine Kacheln.
+- Das Liniendiagramm einer Kachel zeigt die erste und die letzte Beschriftung und den Bereich und gibt Screenreadern die Liste der Werte.
 
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.

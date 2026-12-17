@@ -182,3 +182,8 @@ State: the code of `main` is at `3cb8949f`, CI green on five jobs, the build of 
 - Failed reads: `useMyItemsState` exposes the error. Since you were away, Working now, Flow and the role panels name a failed read.
 - Estimates: one notice and a filter chip for tasks over 5 days.
 - Left out: Retry on `projects-page` (needs a new notice) and the `spend` role panel (its hook returns a total, not a query).
+
+## Konvoy pass 4 (settings, onboarding, dashboards, charts)
+
+- Fixed: a failed preference write reverts and shows a notice; Reset look; tile Move up and Move down; No tiles state; line chart text and hidden value list; Retry and a named failure on projects-page and the spend panel.
+- Left for later: chart colour ramp and legend, a Not needed state for onboarding steps, top-N and sort on tiles, shortcut rebinding, delete a dashboard (needs a backend command), Reset look for theme and density.
