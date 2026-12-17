@@ -488,6 +488,18 @@ describe("Home / Today", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("names the failure when the runs fail to load on Activity, not an empty list", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		vi.spyOn(commands, "runsList").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "runs store is locked", action: null },
+		} as never);
+		mountApp("/today/activity");
+		expect(await within(await screen.findByRole("main")).findByRole("alert")).toBeInTheDocument();
+		expect(screen.queryByRole("region", { name: "Runs" })).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("shows every label in French", async () => {
 		await unwrap(commands.prefsSet({ lang: "fr" }));
 		await withTracker();

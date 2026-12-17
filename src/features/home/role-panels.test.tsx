@@ -185,4 +185,19 @@ describe("Role views (app-redesign REQ-009)", () => {
 		const router = mountApp("/today/role-views");
 		await waitFor(() => expect(router.state.location.pathname).toBe("/setup/role-views"));
 	});
+
+	it("names the failure when the tickets fail to load, not three zeros in My work", async () => {
+		await withTracker();
+		await importAll();
+		person("developer", ["work.edit"]);
+		vi.spyOn(commands, "syncItems").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "items store is locked", action: null },
+		} as never);
+		mountApp("/today/panels");
+		const mine = await screen.findByRole("region", { name: "My work" });
+		expect(await within(mine).findByRole("alert")).toBeInTheDocument();
+		expect(within(mine).queryByRole("button", { name: /To do/ })).toBeNull();
+		vi.restoreAllMocks();
+	});
 });

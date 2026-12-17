@@ -85,7 +85,8 @@ export function MyWork() {
 	const mine = useMyItems();
 	const [open, setOpen] = useState<string | null>(null);
 	const title = useId();
-	const statuses = [...new Set((useWorkItems({}).data ?? []).map((i) => i.status))];
+	const all = useWorkItems({});
+	const statuses = [...new Set((all.data ?? []).map((i) => i.status))];
 	const recent = (i: { updated: string }) => {
 		const at = Date.parse(i.updated);
 		return Number.isNaN(at) || Date.now() - at <= WEEK;
@@ -100,7 +101,11 @@ export function MyWork() {
 			<h2 id={title} className="px-6 pt-3.5 pb-1.5 text-13 font-semibold text-n-11">
 				{t.home.myWork}
 			</h2>
-			{groups.map(([id, name, rows]) => (
+			{/* A list that failed to load is not three zeros. */}
+			{all.error ? (
+				<ErrorNotice error={all.error} onDone={() => void all.refetch()} className="px-6 py-2" />
+			) : null}
+			{(all.error ? [] : groups).map(([id, name, rows]) => (
 				<div key={id} className="border-t border-n-6 first-of-type:border-t-0">
 					<button
 						type="button"
