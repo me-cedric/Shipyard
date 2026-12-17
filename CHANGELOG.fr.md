@@ -2,6 +2,7 @@
 
 ## [0.3.6]
 - L'analyse des secrets, le journal et le collage d'un serveur MCP reconnaissent chaque sorte de jeton GitHub (jetons d'utilisateur, d'installation et d'actualisation aussi), quelle que soit sa longueur. GitHub allonge les jetons d'installation.
+- Configuration / Modèles et règles : la liste du niveau d'un palier de modèle est assez large pour lire Par défaut.
 
 ## [0.3.5]
 - Nouveautés montre chaque longue note en entier et la liste défile. Les longues notes se chevauchaient.

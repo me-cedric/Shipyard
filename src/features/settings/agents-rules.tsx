@@ -107,7 +107,7 @@ function TierRow({
 						{part !== "model" && (efforts.length > 0 || unknown) ? (
 							<Select
 								label={`${name} ${t.settings.tiers.effort}`}
-								className="w-full"
+								className="w-full min-w-32"
 								value={draft[EFFORT[tier]] || AUTO}
 								onValueChange={(v) => {
 									const next = { ...draft, [EFFORT[tier]]: v === AUTO ? "" : v };

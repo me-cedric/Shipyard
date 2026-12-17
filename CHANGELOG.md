@@ -2,6 +2,7 @@
 
 ## [0.3.6]
 - The secret scan, the log and the paste of an MCP server know each kind of GitHub token (user, installation and refresh tokens too), whatever its length. GitHub makes installation tokens longer.
+- Setup / Models and rules: the level select of a model tier is wide enough to read Default.
 
 ## [0.3.5]
 - What's new shows each long note in full and the list scrolls. The long notes ran over each other.
