@@ -195,9 +195,10 @@ describe("Role views (app-redesign REQ-009)", () => {
 			error: { code: "unknown", details: "items store is locked", action: null },
 		} as never);
 		mountApp("/today/panels");
-		const mine = await screen.findByRole("region", { name: "My work" });
-		expect(await within(mine).findByRole("alert")).toBeInTheDocument();
-		expect(within(mine).queryByRole("button", { name: /To do/ })).toBeNull();
+		// The panel can mount again while the view settles: read the region on each try.
+		const mine = () => within(screen.getByRole("region", { name: "My work" }));
+		await waitFor(() => expect(mine().getByRole("alert")).toBeInTheDocument());
+		expect(mine().queryByRole("button", { name: /To do/ })).toBeNull();
 		vi.restoreAllMocks();
 	});
 });
