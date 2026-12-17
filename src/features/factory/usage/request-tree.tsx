@@ -4,6 +4,7 @@ import { useI18n } from "@/lib/i18n";
 import { Segmented } from "@/ui/atoms/segmented";
 import { Select } from "@/ui/atoms/select";
 import { Card } from "@/ui/molecules/card";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { SpendFlame } from "./spend-flame";
 
 type Run = { run: string; key: string; title?: string };
@@ -33,7 +34,8 @@ export function RequestTree({
 	const [mine, setMine] = useState<string | null>(null);
 	const [view, setView] = useState<"tree" | "flame">("tree");
 	const run = runs.find((r) => r.run === (picked ?? mine))?.run ?? runs[0]?.run ?? null;
-	const tree = useUsageTree(run).data;
+	const read = useUsageTree(run);
+	const tree = read.data;
 	const money = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" });
 	const time = new Intl.DateTimeFormat(lang, { timeStyle: "medium" });
 	if (runs.length === 0) return null;
@@ -51,7 +53,9 @@ export function RequestTree({
 				/>
 			</div>
 			<div className="flex min-h-0 flex-col gap-2 overflow-y-auto">
-				{view === "flame" ? (
+				{read.isError ? (
+					<ErrorNotice error={read.error} onDone={() => void read.refetch()} />
+				) : view === "flame" ? (
 					<SpendFlame name={name} steps={tree?.steps ?? []} />
 				) : (
 					<>

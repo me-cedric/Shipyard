@@ -61,6 +61,8 @@ export function useFeature(ref: string) {
 	return {
 		feature,
 		parts,
+		// A failed read is not a missing feature.
+		error: list.error ?? (runId ? runs.error : null),
 		pending: list.isPending || (runId !== "" && runs.isPending),
 	};
 }

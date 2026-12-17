@@ -36,6 +36,8 @@ export type RunScopeData = {
 	waits: ReturnType<typeof useRunWaits>;
 	workflow: ReturnType<typeof useWorkflow>["data"];
 	diff: NonNullable<ReturnType<typeof useRunDiff>["data"]>;
+	/** The diff could not be read: it is not an empty diff. */
+	diffQuery: Pick<ReturnType<typeof useRunDiff>, "error" | "refetch">;
 	act: ReturnType<typeof useRunActions>;
 	failure: unknown;
 	guard: ReturnType<typeof useGuard>["run"];
@@ -58,7 +60,8 @@ export const useRunScope = () => useContext(Scope);
 export function RunScope({ id, children }: { id: string; children: ReactNode }) {
 	const run = useRuns(id).data?.find((r) => r.id === id);
 	const workflow = useWorkflow(run?.workflow ?? "").data;
-	const diff = useRunDiff(id).data ?? [];
+	const diffQuery = useRunDiff(id);
+	const diff = diffQuery.data ?? [];
 	const active = run !== undefined && !ENDED.includes(run.state);
 	const log = useRunLog(id, active);
 	const waits = useRunWaits(id);
@@ -86,6 +89,7 @@ export function RunScope({ id, children }: { id: string; children: ReactNode }) 
 		waits,
 		workflow,
 		diff,
+		diffQuery,
 		act,
 		failure,
 		guard,

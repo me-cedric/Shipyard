@@ -115,6 +115,21 @@ describe("Crew / Spend / How agents do", () => {
 		await idle(router);
 	});
 
+	it("names the failure when the requests of a run cannot be read, not a total of zero", async () => {
+		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
+		vi.spyOn(commands, "usageTreeGet").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		const router = mountApp("/crew/spend?page=how");
+		const card = (await screen.findByRole("heading", { name: "Requests of one run" })).closest(
+			"div",
+		);
+		expect(await within(card?.parentElement as HTMLElement).findByRole("alert")).toBeVisible();
+		await idle(router);
+		vi.restoreAllMocks();
+	});
+
 	it("nests the requests of a run under its steps, and the Flame switch draws a bar for each step", async () => {
 		const user = userEvent.setup();
 		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));

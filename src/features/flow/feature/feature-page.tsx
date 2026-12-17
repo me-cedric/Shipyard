@@ -20,6 +20,7 @@ import { useWorkItems } from "@/lib/sync";
 import { ClipboardIcon, CpuChipIcon } from "@/ui/icons";
 import { BackLink } from "@/ui/molecules/back-link";
 import { EmptyState } from "@/ui/molecules/empty-state";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Loading } from "@/ui/molecules/loading";
 import { MenuButton, type MenuButtonItem } from "@/ui/molecules/menu-button";
 import { SectionSwitch } from "@/ui/molecules/section-switch";
@@ -55,8 +56,9 @@ type View = {
 function FeatureView({ partRef, ...view }: View) {
 	const { t } = useI18n();
 	const navigate = useNavigate();
-	const { feature, parts, pending } = useFeature(partRef);
+	const { feature, parts, pending, error } = useFeature(partRef);
 	if (pending) return <Loading />;
+	if (!feature && error) return <ErrorNotice error={error} />;
 	if (!feature)
 		return (
 			<EmptyState

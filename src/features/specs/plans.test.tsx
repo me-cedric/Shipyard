@@ -1,5 +1,6 @@
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { commands } from "@/lib/ipc";
 import { mockState } from "@/lib/ipc/mock";
 import { Coverage } from "./coverage";
 import { TestPlans } from "./index";
@@ -156,6 +157,17 @@ describe("Library / Test plans", () => {
 		);
 		expect(await title("Test plan: Export plan")).toBeVisible();
 	});
+
+	it("names the failure when the plans cannot be read, not the empty state", async () => {
+		vi.spyOn(commands, "specsTestplans").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await renderSpecs(<TestPlans />);
+		expect(await screen.findByRole("alert")).toBeVisible();
+		expect(screen.queryByText("No test plans")).toBeNull();
+		vi.restoreAllMocks();
+	});
 });
 
 describe("Library / What is tested", () => {
@@ -213,6 +225,29 @@ describe("Library / What is tested", () => {
 		cleanup();
 		await renderSpecs(<TestPlans />);
 		expect(await screen.findByRole("textbox", { name: "Login" })).toBeVisible();
+	});
+
+	it("names the failure when a plan cannot be read, and draws no green None for it", async () => {
+		vi.spyOn(commands, "specsRead").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await renderSpecs(<Coverage />);
+		const lint = await card("Check of the scenarios");
+		expect(await lint.findByRole("alert")).toBeVisible();
+		expect(lint.queryByText("None")).toBeNull();
+		vi.restoreAllMocks();
+	});
+
+	it("names the failure when the plans cannot be read, not cards at zero", async () => {
+		vi.spyOn(commands, "specsTestplans").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await renderSpecs(<Coverage />);
+		expect(await screen.findByRole("alert")).toBeVisible();
+		expect(screen.queryByRole("region", { name: "Pass" })).toBeNull();
+		vi.restoreAllMocks();
 	});
 
 	it("writes the missing tests and has the action to run the tests", async () => {

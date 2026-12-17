@@ -355,7 +355,8 @@ function PlanPage() {
 	const { t } = useI18n();
 	const s = t.specs;
 	const act = useSpecsActions();
-	const plans = useTestPlans().data;
+	const list = useTestPlans();
+	const plans = list.data;
 	const [open, setOpen] = useTabSelection(SCOPE, plans?.map((p) => p.path) ?? []);
 	const [creating, setCreating] = useState(false);
 	const current = plans?.find((p) => p.path === open);
@@ -366,7 +367,9 @@ function PlanPage() {
 				<PlanView key={current.path} plan={current} plans={plans} onOpen={setOpen} onNew={create} />
 			) : (
 				<LibraryPage title={t.tabs.specs["test-plans"]}>
-					{plans ? (
+					{list.isError ? (
+						<ErrorNotice error={list.error} onDone={() => void list.refetch()} />
+					) : plans ? (
 						<EmptyState
 							title={t.empty.testPlans}
 							action={{ label: s.newPlan, icon: <PlusIcon size={14} />, onClick: create }}

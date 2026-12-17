@@ -231,6 +231,42 @@ describe("Feature page (REQ-012)", () => {
 		await idle(router);
 	});
 
+	it("names the failure when the features cannot be read, not No such feature", async () => {
+		await setup();
+		vi.spyOn(commands, "featuresList").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		const router = mountApp("/flow/feature/wi%3AACME-2");
+		expect(await screen.findByRole("alert")).toBeInTheDocument();
+		expect(screen.queryByText("No such feature")).toBeNull();
+		await idle(router);
+	});
+
+	it("names the failure when the diff of the run cannot be read, not No change yet", async () => {
+		await setup();
+		vi.spyOn(commands, "runDiff").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		const router = mountApp("/flow/feature/wi%3AACME-2?section=changes");
+		expect(await within(await screen.findByRole("main")).findByRole("alert")).toBeInTheDocument();
+		expect(screen.queryByText("No change yet")).toBeNull();
+		await idle(router);
+	});
+
+	it("names the failure when the changes cannot be read, not No spec yet", async () => {
+		await setup();
+		vi.spyOn(commands, "specsChanges").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		const router = mountApp("/flow/feature/wi%3AACME-2/spec");
+		expect(await within(await screen.findByRole("main")).findByRole("alert")).toBeInTheDocument();
+		expect(screen.queryByText("No spec yet")).toBeNull();
+		await idle(router);
+	});
+
 	it("shows each section of a feature with no run, no spec and no pull request with its one action", async () => {
 		const user = userEvent.setup();
 		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));

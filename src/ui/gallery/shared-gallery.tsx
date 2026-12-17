@@ -325,6 +325,17 @@ export function SharedOrganisms() {
 					/>
 				</div>
 			</Row>
+			<Row name="TileCard, failed">
+				<div className="w-80">
+					<TileCard
+						title="Work"
+						data={undefined}
+						error="The read failed."
+						offText="Off"
+						labels={TILE_LABELS}
+					/>
+				</div>
+			</Row>
 			<Row name="TileChart">
 				<div className="w-80">
 					<TileChart

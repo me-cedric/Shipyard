@@ -26,6 +26,17 @@ describe("Knowledge / Learn", () => {
 		expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
 	});
 
+	it("names the failure when the path cannot be read, not a path of zero steps", async () => {
+		vi.spyOn(commands, "learnGet").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await mountKnowledge("learn");
+		expect(await within(await screen.findByRole("main")).findByRole("alert")).toBeVisible();
+		expect(screen.queryByRole("list", { name: "Path" })).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("keeps the steps that the old shared key held", async () => {
 		await mountKnowledge("learn");
 		const learn = await unwrap(commands.learnGet());

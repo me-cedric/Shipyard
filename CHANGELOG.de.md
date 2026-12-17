@@ -4,6 +4,7 @@
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.
 - Das Menü eines Dokuments, einer Spezifikation, einer Entscheidung oder einer geänderten Datei hat Im Editor öffnen. Die Zeilen der Spezifikationsliste haben jetzt ein Menü.
 - Team / Ausgaben nennt das Problem, wenn die Nutzung nicht gelesen werden kann. Vorher stand dort Noch keine Nutzung.
+- Heute, Ablauf, Bibliothek und Team nennen das Problem, wenn Daten nicht gelesen werden können. Vorher zeigten diese Seiten eine leere Seite, eine Zahl null oder ein grünes Keine.
 
 ## [0.3.6]
 - Die Geheimnissuche, das Protokoll und das Einfügen eines MCP-Servers erkennen jede Art von GitHub-Token (auch Benutzer-, Installations- und Aktualisierungs-Token), egal wie lang. GitHub macht Installations-Token länger.

@@ -2,6 +2,8 @@ import { Menu } from "@base-ui/react/menu";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "../atoms/button";
+import { ErrorNotice } from "../molecules/error-notice";
+import { Loading } from "../molecules/loading";
 import { MenuList } from "../molecules/menu-button";
 import { type Chart, TileChart } from "./tile-chart";
 
@@ -33,6 +35,8 @@ export type TileBody = {
 export function TileCard({
 	title,
 	data,
+	error,
+	pending,
 	offText,
 	labels,
 	pinned,
@@ -44,6 +48,10 @@ export function TileCard({
 }: {
 	title: string;
 	data: TileBody | undefined;
+	/** The read failed: the body names the failure, not an empty table. */
+	error?: unknown;
+	/** The read is on its way: the body shows rows that load. */
+	pending?: boolean;
 	/** The chart kind: bars when a tile names none. */
 	chart?: Chart;
 	/** The sentence that names a source that is off. */
@@ -137,7 +145,11 @@ export function TileCard({
 				{!off && data && data.rows.length === 0 ? (
 					<p className="text-ui text-n-11">{labels.empty}</p>
 				) : null}
-				{off ? (
+				{error ? (
+					<ErrorNotice error={error} />
+				) : pending ? (
+					<Loading rows={3} />
+				) : off ? (
 					<p className="text-ui text-n-11">{offText}</p>
 				) : table || data?.columns.length !== 2 ? (
 					<table aria-label={`${title}, ${labels.table}`} className="w-full text-left text-13">

@@ -14,6 +14,7 @@ import { linkClass } from "@/ui/atoms/link-button";
 import { ArrowPathIcon, ChevronRightIcon, ClockIcon } from "@/ui/icons";
 import { approvalSentence } from "@/ui/molecules/approval-bar";
 import { EmptyState } from "@/ui/molecules/empty-state";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { MenuButton } from "@/ui/molecules/menu-button";
 import { PageHeader } from "@/ui/molecules/page-header";
 import { NeedsRow, OpenQuestion } from "./inbox/inbox";
@@ -63,7 +64,7 @@ export function Today() {
 	const role = useRights().role;
 	const who = useWho();
 	const [everyone, setEveryone] = useState(false);
-	const { items, loading } = useNeedsYou(everyone);
+	const { items, loading, error, refetch } = useNeedsYou(everyone);
 	const [later, setLater] = useState<string[]>([]);
 	const [picked, setPicked] = useState<string | null>(null);
 	// The queue shows the next three things; "N more" shows the rest in place.
@@ -205,7 +206,9 @@ export function Today() {
 						</ul>
 					) : null}
 					<PinnedDashboards />
-					{nothing && !loading ? (
+					{error ? (
+						<ErrorNotice error={error} onDone={refetch} />
+					) : nothing && !loading ? (
 						<EmptyState
 							title={t.empty.needsYou}
 							action={{

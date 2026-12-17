@@ -57,17 +57,28 @@ function LintCard({
 			refetchOnWindowFocus: false,
 		})),
 	});
+	// A plan that cannot be read is not a clean plan: no green badge, the error shows.
+	const failed = texts.find((x) => x.isError);
 	const findings = plans.flatMap((pl, i) =>
 		lintGherkin(texts[i]?.data?.text ?? "").map((f) => ({ ...f, plan: pl })),
 	);
 	return (
 		<LinkedCard title={p.lint}>
+			{failed ? (
+				<Row>
+					<ErrorNotice error={failed.error} onDone={() => void failed.refetch()} />
+				</Row>
+			) : null}
 			{RULES.map((rule) => {
 				const n = findings.filter((f) => f.rule === rule).length;
 				return (
 					<Row key={rule}>
 						<span className="min-w-0 flex-[1_1_160px] font-semibold">{p.rule[rule]}</span>
-						{n ? <Badge variant="you">{n}</Badge> : <Badge variant="success">{p.none}</Badge>}
+						{n ? (
+							<Badge variant="you">{n}</Badge>
+						) : failed ? null : (
+							<Badge variant="success">{p.none}</Badge>
+						)}
 					</Row>
 				);
 			})}
@@ -108,8 +119,12 @@ function CoveragePage() {
 	const navigate = useNavigate();
 	const act = useSpecsActions();
 	const { failure, run } = useGuard();
-	const plans = useTestPlans().data ?? [];
-	const reqs = useRequirements().data ?? [];
+	const planList = useTestPlans();
+	const reqList = useRequirements();
+	const plans = planList.data ?? [];
+	const reqs = reqList.data ?? [];
+	// A failed read is not a page of zeros: the error shows, the cards do not.
+	const error = planList.error ?? reqList.error;
 	const last = (useBdd().data ?? [])
 		.map((b) => b.at)
 		.sort()
@@ -180,8 +195,12 @@ function CoveragePage() {
 				))}
 			</fieldset>
 			<ErrorNotice error={failure} />
+			<ErrorNotice
+				error={error}
+				onDone={() => void Promise.all([planList, reqList].map((q) => q.isError && q.refetch()))}
+			/>
 			<div className="gap-6 md:columns-3">
-				{STATES.filter((v) => filter === "all" || filter === v).map((v) => {
+				{STATES.filter((v) => !error && (filter === "all" || filter === v)).map((v) => {
 					const rows = reqs.filter((r) => stateOf(r) === v);
 					return (
 						<Card key={v} className="mb-6 break-inside-avoid py-2">

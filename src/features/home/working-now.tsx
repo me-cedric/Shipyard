@@ -64,7 +64,8 @@ export function WorkingNow() {
 	const stopGate = useRights().gate("runs.start");
 	const keys = new Set(useMyItems().map((i) => i.key));
 	// A failed run of a ticket that has a newer run is history: it is not at work and needs nobody.
-	const live = latestPerTicket(useRuns().data ?? []).filter(
+	const runs = useRuns();
+	const live = latestPerTicket(runs.data ?? []).filter(
 		(r) => keys.has(r.key) && (r.lane === "working" || r.lane === "needs_you"),
 	);
 	const features = useFeatures().data ?? [];
@@ -78,7 +79,12 @@ export function WorkingNow() {
 			<h3 id={title} className="px-5 pt-3.5 pb-1.5 text-17 font-semibold text-n-12">
 				{t.home.workingNow}
 			</h3>
-			{live.length === 0 ? <p className="px-5 py-3 text-n-11">{t.home.workingNone}</p> : null}
+			{/* A failed read is not "no agent at work". */}
+			{runs.isError ? (
+				<ErrorNotice error={runs.error} onDone={() => void runs.refetch()} className="px-5 py-3" />
+			) : live.length === 0 ? (
+				<p className="px-5 py-3 text-n-11">{t.home.workingNone}</p>
+			) : null}
 			{live.map((r) => {
 				const feature = features.find((f) => f.run === r.reference);
 				// A run with no feature yet is in the build stage: an agent works on it.

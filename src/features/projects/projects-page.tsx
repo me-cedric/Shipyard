@@ -21,20 +21,31 @@ import { CardDetails } from "./project-details";
 function OpenFacts() {
 	const { t } = useI18n();
 	const w = t.workspace.page;
-	const needs = useNeedsYou().items.length;
-	const agents = (useRuns().data ?? []).filter((r) => !ENDED.includes(r.state)).length;
+	const { items, error } = useNeedsYou();
+	const needs = items.length;
+	const runs = useRuns();
+	const agents = (runs.data ?? []).filter((r) => !ENDED.includes(r.state)).length;
 	return (
 		<>
-			<Badge variant={needs ? "you" : "neutral"}>
-				{needs === 0 ? w.needsNone : needs === 1 ? w.needsOne : format(w.needYou, { count: needs })}
-			</Badge>
-			<Badge variant={agents ? "info" : "neutral"}>
-				{agents === 0
-					? w.agentsNone
-					: agents === 1
-						? w.agentOne
-						: format(w.agents, { count: agents })}
-			</Badge>
+			{/* A failed read is not zero: no count shows. */}
+			{error ? null : (
+				<Badge variant={needs ? "you" : "neutral"}>
+					{needs === 0
+						? w.needsNone
+						: needs === 1
+							? w.needsOne
+							: format(w.needYou, { count: needs })}
+				</Badge>
+			)}
+			{runs.isError ? null : (
+				<Badge variant={agents ? "info" : "neutral"}>
+					{agents === 0
+						? w.agentsNone
+						: agents === 1
+							? w.agentOne
+							: format(w.agents, { count: agents })}
+				</Badge>
+			)}
 			<Badge variant="success">{w.openNow}</Badge>
 		</>
 	);

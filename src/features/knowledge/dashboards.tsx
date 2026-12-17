@@ -20,6 +20,7 @@ import { useNotifications } from "@/lib/notifications";
 import { useActiveProject } from "@/lib/projects";
 import { RightButton } from "@/lib/rights";
 import { useShell } from "@/lib/shell";
+import { useWorkItems } from "@/lib/sync";
 import { cn } from "@/lib/utils";
 import { useTeam } from "@/lib/work";
 import { Badge } from "@/ui/atoms/badge";
@@ -47,9 +48,17 @@ const EVERYONE = "@@everyone";
 /** The numbers of a tile: the index of the project, or the tracker mirror for a tracker tile. */
 function useTileData(kind: string, person: string | null | undefined, keys?: string[] | null) {
 	const tracker = isTrackerTile(kind);
-	const indexed = useTile(tracker ? "" : kind, !tracker).data;
+	const indexed = useTile(tracker ? "" : kind, !tracker);
 	const mirrored = useTrackerTile(kind, person, keys);
-	return tracker ? mirrored : indexed;
+	// The mirror counts the tickets: the same cache as `useTrackerTile`. A tile that is off reads nothing.
+	const items = useWorkItems({});
+	if (!tracker) return { data: indexed.data, pending: indexed.isPending, error: indexed.error };
+	const off = mirrored.off != null;
+	return {
+		data: mirrored,
+		pending: !off && items.isPending,
+		error: off ? null : items.error,
+	};
 }
 
 /** One tile: it reads the numbers that the project holds and draws them (REQ-023). */
@@ -79,7 +88,7 @@ export function Tile({
 	edit?: boolean;
 }) {
 	const { t } = useI18n();
-	const raw = useTileData(kind, person, keys);
+	const { data: raw, pending, error } = useTileData(kind, person, keys);
 	// The runs tile counts states: the engine names them with codes, the person reads the plain words.
 	const states = t.factory.state as Record<string, string>;
 	const words =
@@ -106,6 +115,8 @@ export function Tile({
 		<TileCard
 			title={title || name}
 			data={data}
+			pending={pending}
+			error={error}
 			offText={offText.charAt(0).toLocaleUpperCase() + offText.slice(1)}
 			labels={useTileLabels()}
 			pinned={p ? pinned(p) : undefined}
@@ -469,6 +480,8 @@ export function Dashboards() {
 			<PinnedTiles />
 			{slug ? (
 				<DashboardView key={slug} slug={slug} />
+			) : list.isError ? (
+				<ErrorNotice error={list.error} onDone={() => void list.refetch()} />
 			) : list.isSuccess ? (
 				<EmptyState
 					title={t.empty.dashboards}
@@ -479,7 +492,9 @@ export function Dashboards() {
 						onClick: () => void create("team", k.title, TILE_KINDS),
 					}}
 				/>
-			) : null}
+			) : (
+				<Loading />
+			)}
 			<LinkedCard title={k.more}>
 				<LinkedRow label={k.spend} render={(p) => <Link to="/crew/spend" {...p} />} />
 				<LinkedRow label={k.gates} render={(p) => <Link to="/flow/health" {...p} />} />

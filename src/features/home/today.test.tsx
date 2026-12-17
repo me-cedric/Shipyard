@@ -290,6 +290,19 @@ describe("Home / Today", () => {
 		expect(agents.getByText(/^\$/)).toBeInTheDocument();
 	});
 
+	it("names the failure in Working now when the runs cannot be read, not No run on your tickets", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		vi.spyOn(commands, "runsList").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		mountApp("/home/today");
+		const agents = within(await screen.findByRole("region", { name: "Working now" }));
+		expect(await agents.findByRole("alert")).toBeVisible();
+		expect(agents.queryByText("No run on your tickets")).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("shows the spend of today and an empty line when no run is live", async () => {
 		await unwrap(commands.projectsOpen("/mock/alpha", false));
 		vi.spyOn(commands, "runsList").mockResolvedValue(ok([]));
@@ -457,6 +470,22 @@ describe("Home / Today", () => {
 		await waitFor(() => expect(router.state.location.pathname).toBe("/flow/list"));
 		vi.restoreAllMocks();
 		vi.setSystemTime(new Date("2026-10-28T10:00:00"));
+	});
+
+	it("names the failure when a read of the inbox fails, not Nothing needs you", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		vi.spyOn(commands, "questionsList").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "questions store is locked", action: null },
+		} as never);
+		vi.spyOn(commands, "approvalsList").mockResolvedValue(ok([]));
+		vi.spyOn(commands, "messagesList").mockResolvedValue(ok([]));
+		vi.spyOn(commands, "prReviewWaiting").mockResolvedValue(ok([]));
+		vi.spyOn(commands, "runsList").mockResolvedValue(ok([]));
+		mountApp("/home/today");
+		expect(await within(await screen.findByRole("main")).findByRole("alert")).toBeInTheDocument();
+		expect(screen.queryByText("Nothing needs you")).toBeNull();
+		vi.restoreAllMocks();
 	});
 
 	it("shows every label in French", async () => {

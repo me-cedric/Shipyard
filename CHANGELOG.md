@@ -4,6 +4,7 @@
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.
 - The menu of a document, a spec, a decision or a changed file has Open in the editor. The rows of the spec list have a menu now.
 - Crew / Spend names the problem when the usage cannot be read. Before, the page said No usage yet.
+- Today, Flow, Library and Crew name the problem when data cannot be read. Before, they showed an empty page, a count of zero or a green None.
 
 ## [0.3.6]
 - The secret scan, the log and the paste of an MCP server know each kind of GitHub token (user, installation and refresh tokens too), whatever its length. GitHub makes installation tokens longer.

@@ -3,6 +3,7 @@ import { ChangeDetail } from "@/features/specs/change-detail";
 import { useI18n } from "@/lib/i18n";
 import { useChanges } from "@/lib/specs";
 import { EmptyState } from "@/ui/molecules/empty-state";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Loading } from "@/ui/molecules/loading";
 import { useFeature } from "./use-feature";
 
@@ -12,7 +13,7 @@ export function ChangeFilesPage() {
 	const { featureId } = useParams({ from: "/flow/feature/$featureId/spec" });
 	const { file, view } = useSearch({ from: "/flow/feature/$featureId/spec" });
 	const navigate = useNavigate();
-	const { feature, parts, pending } = useFeature(featureId);
+	const { feature, parts, pending, error } = useFeature(featureId);
 	const changes = useChanges();
 	const change = changes.data?.find((c) => `change:${c.id}` === parts.change);
 	const toBrief = () =>
@@ -22,6 +23,9 @@ export function ChangeFilesPage() {
 			search: { section: "brief" },
 		});
 	if (pending || changes.isPending) return <Loading />;
+	const failed = error ?? changes.error;
+	if (!change && failed)
+		return <ErrorNotice error={failed} onDone={() => void changes.refetch()} />;
 	if (!change)
 		return (
 			<EmptyState

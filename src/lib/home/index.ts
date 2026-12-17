@@ -139,8 +139,12 @@ export function useInbox() {
 		queryFn: () => unwrap(commands.timeList(null, localDay(now).slice(0, 7))),
 		enabled: now.getDay() >= 1 && now.getDay() <= 5,
 	});
+	const five = [questions, approvals, runs, messages, reviews];
 	return {
-		loading: [questions, approvals, runs, messages, reviews].some((q) => q.isPending),
+		loading: five.some((q) => q.isPending),
+		// A failed read is not an empty list: the first error shows instead of the empty state.
+		error: five.find((q) => q.isError)?.error ?? null,
+		refetch: () => void Promise.all(five.filter((q) => q.isError).map((q) => q.refetch())),
 		timesheet: time.data
 			? timesheetDue(
 					now,
@@ -324,7 +328,13 @@ export function useNeedsYou(everyone = false) {
 			),
 	];
 	// The time reminder is its own card: it is not in `items`.
-	return { items, loading: raw.loading, timesheet: raw.timesheet };
+	return {
+		items,
+		loading: raw.loading,
+		error: raw.error,
+		refetch: raw.refetch,
+		timesheet: raw.timesheet,
+	};
 }
 
 /** Each write reads the Inbox again, also when it fails. */

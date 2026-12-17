@@ -10,6 +10,20 @@ const open = (path: string) => unwrap(commands.projectsOpen(path, false));
 
 // spec:app-redesign#REQ-003
 describe("Projects", () => {
+	it("draws no count of zero for the open project when its runs cannot be read", async () => {
+		await open("/mock/alpha");
+		vi.spyOn(commands, "runsList").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		mountApp("/projects");
+		const now = within(await screen.findByRole("list", { name: "In use" }));
+		await waitFor(() => expect(now.getByText("In use", { selector: "span" })).toBeInTheDocument());
+		expect(now.queryByText(/need you|needs you/)).toBeNull();
+		expect(now.queryByText(/agents? at work|No agent at work/)).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("shows the open project with what needs the person and its agents, and the ones opened before", async () => {
 		const user = userEvent.setup();
 		await open("/mock/alpha");

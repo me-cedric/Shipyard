@@ -13,6 +13,7 @@ import { Progress } from "@/ui/atoms/progress";
 import { AcademicCapIcon, ArrowPathIcon, CheckIcon } from "@/ui/icons";
 import { Card } from "@/ui/molecules/card";
 import { EmptyState } from "@/ui/molecules/empty-state";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Loading } from "@/ui/molecules/loading";
 import { DetailColumn, LibraryPage, PageColumns, SideCards } from "@/ui/templates/library-page";
 import { AddWord } from "./add-word";
@@ -72,7 +73,8 @@ export function Learn() {
 	const qc = useQueryClient();
 	const active = useActiveProject().data;
 	const { openRef } = useShell();
-	const learn = useLearn().data;
+	const read = useLearn();
+	const learn = read.data;
 	const { done, mark } = useDone(active?.path ?? "");
 	// The kind of the learning step that is about an item of the path: its second pill.
 	const second = new Map(
@@ -105,7 +107,9 @@ export function Learn() {
 				/>
 			}
 		>
-			{learn && path.length === 0 && glossary.length === 0 ? (
+			{read.isError ? (
+				<ErrorNotice error={read.error} onDone={() => void read.refetch()} />
+			) : learn && path.length === 0 && glossary.length === 0 ? (
 				<EmptyState
 					title={t.empty.feeds}
 					action={{

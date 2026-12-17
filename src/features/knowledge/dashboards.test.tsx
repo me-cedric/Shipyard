@@ -28,6 +28,29 @@ describe("Knowledge / Dashboards", () => {
 		);
 	});
 
+	it("names the failure when the dashboards cannot be read, not the empty state", async () => {
+		vi.spyOn(commands, "dashboardListGet").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await mountKnowledge("dashboards");
+		expect(await within(await screen.findByRole("main")).findByRole("alert")).toBeVisible();
+		expect(screen.queryByText("No dashboards")).toBeNull();
+		vi.restoreAllMocks();
+	});
+
+	it("names the failure in the body of a tile that cannot be read, not an empty table", async () => {
+		vi.spyOn(commands, "dashboardTile").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await mountKnowledge("dashboards");
+		const questions = await tile("Questions");
+		expect(await questions.findByRole("alert")).toBeVisible();
+		expect(questions.queryByRole("table")).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("gives the numbers behind a chart with Show as table", async () => {
 		const user = userEvent.setup();
 		await mountKnowledge("dashboards");

@@ -4,6 +4,7 @@
 - L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.
 - Le menu d'un document, d'une spec, d'une décision ou d'un fichier modifié a Ouvrir dans l'éditeur. Les lignes de la liste des specs ont maintenant un menu.
 - Équipe / Dépenses nomme le problème quand l'usage ne peut pas être lu. Avant, la page disait Aucun usage pour l’instant.
+- Aujourd'hui, Flux, Bibliothèque et Équipe nomment le problème quand des données ne peuvent pas être lues. Avant, ces pages montraient une page vide, un compteur à zéro ou un Aucun vert.
 
 ## [0.3.6]
 - L'analyse des secrets, le journal et le collage d'un serveur MCP reconnaissent chaque sorte de jeton GitHub (jetons d'utilisateur, d'installation et d'actualisation aussi), quelle que soit sa longueur. GitHub allonge les jetons d'installation.
