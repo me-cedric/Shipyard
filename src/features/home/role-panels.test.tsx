@@ -186,6 +186,20 @@ describe("Role views (app-redesign REQ-009)", () => {
 		await waitFor(() => expect(router.state.location.pathname).toBe("/setup/role-views"));
 	});
 
+	it("names the failure in the spend panel, with Retry, when the usage cannot be read", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		person("pm", ["costs.view"]);
+		vi.spyOn(commands, "machineSpend").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "the usage files are locked", action: null },
+		} as never);
+		mountApp("/today/panels");
+		const spend = () => within(screen.getByRole("region", { name: "Spend this month" }));
+		await waitFor(() => expect(spend().getByRole("button", { name: "Retry" })).toBeInTheDocument());
+		expect(spend().getByRole("alert")).toBeInTheDocument();
+		vi.restoreAllMocks();
+	});
+
 	it("names the failure in My tickets, with Retry, not a count of zero", async () => {
 		await withTracker();
 		await importAll();

@@ -21,6 +21,8 @@ describe("Projects", () => {
 		await waitFor(() => expect(now.getByText("In use", { selector: "span" })).toBeInTheDocument());
 		expect(now.queryByText(/need you|needs you/)).toBeNull();
 		expect(now.queryByText(/agents? at work|No agent at work/)).toBeNull();
+		// The failure shows instead, with a way to read again.
+		expect(now.getAllByRole("button", { name: "Retry" }).length).toBeGreaterThan(0);
 		vi.restoreAllMocks();
 	});
 

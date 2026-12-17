@@ -184,8 +184,13 @@ const PANELS: Record<string, () => ReactNode> = {
 	spend: function SpendPanel() {
 		const { t, lang } = useI18n();
 		const { can } = useRights();
-		const month = useDailySpend(31).month;
-		if (!can("costs.view") || month === 0) return null;
+		const spend = useDailySpend(31);
+		const month = spend.month;
+		if (!can("costs.view")) return null;
+		if (spend.error) {
+			return <Card title={t.rights.panel.spend} to="/crew/spend" items={[]} read={spend} />;
+		}
+		if (month === 0) return null;
 		const money = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" }).format(month);
 		return (
 			<Card title={t.rights.panel.spend} to="/crew/spend" items={[]}>

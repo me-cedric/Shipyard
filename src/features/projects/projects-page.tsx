@@ -21,14 +21,16 @@ import { CardDetails } from "./project-details";
 function OpenFacts() {
 	const { t } = useI18n();
 	const w = t.workspace.page;
-	const { items, error } = useNeedsYou();
+	const { items, error, refetch } = useNeedsYou();
 	const needs = items.length;
 	const runs = useRuns();
 	const agents = (runs.data ?? []).filter((r) => !ENDED.includes(r.state)).length;
 	return (
 		<>
-			{/* A failed read is not zero: no count shows. */}
-			{error ? null : (
+			{/* A failed read is not zero: the failure shows, not a count. */}
+			{error ? (
+				<ErrorNotice error={error} onRetry={refetch} />
+			) : (
 				<Badge variant={needs ? "you" : "neutral"}>
 					{needs === 0
 						? w.needsNone
@@ -37,7 +39,9 @@ function OpenFacts() {
 							: format(w.needYou, { count: needs })}
 				</Badge>
 			)}
-			{runs.isError ? null : (
+			{runs.isError ? (
+				<ErrorNotice error={runs.error} onRetry={() => void runs.refetch()} />
+			) : (
 				<Badge variant={agents ? "info" : "neutral"}>
 					{agents === 0
 						? w.agentsNone

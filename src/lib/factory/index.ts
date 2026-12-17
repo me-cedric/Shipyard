@@ -300,6 +300,9 @@ export function useDailySpend(days: number) {
 	});
 	return {
 		ready: scanned != null,
+		/** The read failed and no result is on screen: a month of 0 is then not a fact. */
+		error: scanned == null ? spend.error : null,
+		refetch: () => void spend.refetch(),
 		today: byDay.get(today) ?? 0,
 		month,
 		series,
