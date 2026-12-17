@@ -36,6 +36,7 @@ export function TileCard({
 	title,
 	data,
 	error,
+	onRetry,
 	pending,
 	offText,
 	labels,
@@ -50,6 +51,8 @@ export function TileCard({
 	data: TileBody | undefined;
 	/** The read failed: the body names the failure, not an empty table. */
 	error?: unknown;
+	/** Reads the tile again after a failed read. */
+	onRetry?: () => void;
 	/** The read is on its way: the body shows rows that load. */
 	pending?: boolean;
 	/** The chart kind: bars when a tile names none. */
@@ -146,7 +149,7 @@ export function TileCard({
 					<p className="text-ui text-n-11">{labels.empty}</p>
 				) : null}
 				{error ? (
-					<ErrorNotice error={error} />
+					<ErrorNotice error={error} onRetry={onRetry} />
 				) : pending ? (
 					<Loading rows={3} />
 				) : off ? (

@@ -25,4 +25,21 @@ describe("ErrorNotice", () => {
 		expect(screen.getByRole("alert")).toHaveTextContent("Enter a limit.");
 		expect(screen.queryByText("Details")).toBeNull();
 	});
+
+	it("offers Retry for a failed read that has no action", () => {
+		const onRetry = vi.fn();
+		renderApp(
+			<ErrorNotice
+				error={{ code: "unknown", details: "odd failure", action: null }}
+				onRetry={onRetry}
+			/>,
+		);
+		fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+		expect(onRetry).toHaveBeenCalledTimes(1);
+	});
+
+	it("has no Retry without a handler", () => {
+		renderApp(<ErrorNotice error={new Error("Enter a limit.")} />);
+		expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+	});
 });

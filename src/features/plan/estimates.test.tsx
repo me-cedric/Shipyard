@@ -589,6 +589,32 @@ describe("Plan / Estimates", () => {
 		await idle(router);
 	});
 
+	it("warns about the tasks over 5 days, and the filter Over 5 days keeps only them", async () => {
+		const user = userEvent.setup();
+		await withTracker();
+		const router = mountApp("/plan/estimates");
+		expect(
+			await screen.findByText(
+				"Over 5 days (1): Export endpoint. Split them for a firmer estimate.",
+			),
+		).toBeInTheDocument();
+		await more(user, "Search and select");
+		await user.click(await button("Over 5 days"));
+		await waitFor(() => expect(screen.queryByText("Login form")).toBeNull());
+		expect(screen.getByText("Export endpoint", { selector: "button span" })).toBeInTheDocument();
+		await idle(router);
+	});
+
+	it("shows no warning when no task is over 5 days", async () => {
+		const task = mockState().work.sheets["mvp-1"]?.features[1]?.tasks[0];
+		if (task) task.days = 5;
+		await withTracker();
+		const router = mountApp("/plan/estimates");
+		await feature("Export");
+		expect(screen.queryByText(/Split them for a firmer estimate/)).toBeNull();
+		await idle(router);
+	});
+
 	it("is in French when the language is French", async () => {
 		const user = userEvent.setup();
 		mockState().prefs.lang = "fr";

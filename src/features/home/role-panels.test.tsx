@@ -186,6 +186,23 @@ describe("Role views (app-redesign REQ-009)", () => {
 		await waitFor(() => expect(router.state.location.pathname).toBe("/setup/role-views"));
 	});
 
+	it("names the failure in My tickets, with Retry, not a count of zero", async () => {
+		await withTracker();
+		await importAll();
+		person("developer", ["work.edit"]);
+		vi.spyOn(commands, "syncItems").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "items store is locked", action: null },
+		} as never);
+		mountApp("/today/panels");
+		// The panel can mount again while the view settles: read the region on each try.
+		const mine = () => within(screen.getByRole("region", { name: "My tickets" }));
+		await waitFor(() => expect(mine().getByRole("button", { name: "Retry" })).toBeInTheDocument());
+		expect(mine().getByRole("alert")).toBeInTheDocument();
+		expect(mine().queryByText("0")).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("names the failure when the tickets fail to load, not three zeros in My work", async () => {
 		await withTracker();
 		await importAll();

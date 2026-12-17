@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.8]
+- Estimates: a notice names the tasks over 5 days, and a filter shows only them.
+- A page that cannot read its data has a Retry button next to the problem.
+- The role panels of Home, Since you were away and Working now name the problem when a list cannot be read. Before, they showed a count of zero or nothing.
+
 ## [0.3.7]
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.
 - The menu of a document, a spec, a decision or a changed file has Open in the editor. The rows of the spec list have a menu now.

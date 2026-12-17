@@ -132,7 +132,7 @@ function SpendMain() {
 			<PageHeader title={t.ui.place.crew} menu={menu} />
 			{usage.isError ? (
 				<div className="px-4 pb-4">
-					<ErrorNotice error={usage.error} />
+					<ErrorNotice error={usage.error} onRetry={() => void usage.refetch()} />
 				</div>
 			) : empty ? (
 				<div className="px-4 pb-4">

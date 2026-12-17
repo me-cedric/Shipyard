@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## [0.3.8]
+- Schätzungen: Ein Hinweis nennt die Aufgaben über 5 Tage, und ein Filter zeigt nur diese.
+- Eine Seite, die ihre Daten nicht lesen kann, hat neben dem Problem die Schaltfläche Erneut versuchen.
+- Die Rollenfelder der Startseite, Seit Ihrer Abwesenheit und Gerade in Arbeit nennen das Problem, wenn eine Liste nicht gelesen werden kann. Vorher zeigten sie eine Zahl null oder nichts.
+
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.
 - Das Menü eines Dokuments, einer Spezifikation, einer Entscheidung oder einer geänderten Datei hat Im Editor öffnen. Die Zeilen der Spezifikationsliste haben jetzt ein Menü.

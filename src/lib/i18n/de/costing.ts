@@ -27,6 +27,8 @@ export const costingDe: typeof costingEn = {
 	filter: {
 		lowConfidence: "Geringe Sicherheit",
 		noTicket: "Kein Ticket",
+		long: "Über 5 Tage",
+		longNotice: "Über 5 Tage ({count}): {names}. Teilen Sie sie für eine sicherere Schätzung auf.",
 	},
 	bulk: {
 		select: "{name} auswählen",

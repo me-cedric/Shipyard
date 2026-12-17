@@ -368,7 +368,11 @@ function PlanPage() {
 			) : (
 				<LibraryPage title={t.tabs.specs["test-plans"]}>
 					{list.isError ? (
-						<ErrorNotice error={list.error} onDone={() => void list.refetch()} />
+						<ErrorNotice
+							error={list.error}
+							onDone={() => void list.refetch()}
+							onRetry={() => void list.refetch()}
+						/>
 					) : plans ? (
 						<EmptyState
 							title={t.empty.testPlans}

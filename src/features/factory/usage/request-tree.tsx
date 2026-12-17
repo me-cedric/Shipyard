@@ -54,7 +54,11 @@ export function RequestTree({
 			</div>
 			<div className="flex min-h-0 flex-col gap-2 overflow-y-auto">
 				{read.isError ? (
-					<ErrorNotice error={read.error} onDone={() => void read.refetch()} />
+					<ErrorNotice
+						error={read.error}
+						onDone={() => void read.refetch()}
+						onRetry={() => void read.refetch()}
+					/>
 				) : view === "flame" ? (
 					<SpendFlame name={name} steps={tree?.steps ?? []} />
 				) : (

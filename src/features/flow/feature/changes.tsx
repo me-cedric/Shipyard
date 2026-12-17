@@ -17,7 +17,13 @@ export function Changes({ parts }: { parts: Parts }) {
 	return (
 		<div className="flex flex-col gap-6">
 			{/* A diff that failed to load is not "No changes". */}
-			{error ? <ErrorNotice error={error} onDone={() => void scope?.diffQuery.refetch()} /> : null}
+			{error ? (
+				<ErrorNotice
+					error={error}
+					onDone={() => void scope?.diffQuery.refetch()}
+					onRetry={() => void scope?.diffQuery.refetch()}
+				/>
+			) : null}
 			{/* With a pull request the files show one time, in the pull request: the run keeps its findings. */}
 			{!error && scope && (scope.run.findings.length > 0 || !parts.pr) ? (
 				<RunChanges run={scope.run} diff={parts.pr ? [] : scope.diff} />

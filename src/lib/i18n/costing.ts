@@ -26,6 +26,8 @@ export const costingEn = {
 	filter: {
 		lowConfidence: "Low confidence",
 		noTicket: "No ticket",
+		long: "Over 5 days",
+		longNotice: "Over 5 days ({count}): {names}. Split them for a firmer estimate.",
 	},
 	bulk: {
 		select: "Select {name}",
@@ -166,6 +168,8 @@ export const costingFr: typeof costingEn = {
 	filter: {
 		lowConfidence: "Confiance faible",
 		noTicket: "Sans ticket",
+		long: "Plus de 5 jours",
+		longNotice: "Plus de 5 jours ({count}) : {names}. Découpez-les pour une estimation plus sûre.",
 	},
 	bulk: {
 		select: "Sélectionner {name}",

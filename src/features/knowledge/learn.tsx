@@ -108,7 +108,11 @@ export function Learn() {
 			}
 		>
 			{read.isError ? (
-				<ErrorNotice error={read.error} onDone={() => void read.refetch()} />
+				<ErrorNotice
+					error={read.error}
+					onDone={() => void read.refetch()}
+					onRetry={() => void read.refetch()}
+				/>
 			) : learn && path.length === 0 && glossary.length === 0 ? (
 				<EmptyState
 					title={t.empty.feeds}

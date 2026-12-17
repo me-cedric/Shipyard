@@ -103,7 +103,12 @@ export function MyWork() {
 			</h2>
 			{/* A list that failed to load is not three zeros. */}
 			{all.error ? (
-				<ErrorNotice error={all.error} onDone={() => void all.refetch()} className="px-6 py-2" />
+				<ErrorNotice
+					error={all.error}
+					onDone={() => void all.refetch()}
+					onRetry={() => void all.refetch()}
+					className="px-6 py-2"
+				/>
 			) : null}
 			{(all.error ? [] : groups).map(([id, name, rows]) => (
 				<div key={id} className="border-t border-n-6 first-of-type:border-t-0">

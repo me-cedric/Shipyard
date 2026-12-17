@@ -34,6 +34,8 @@ import { roleId } from "./team-rights";
 
 type Line = { feature: Feature; task: Task };
 const LOW = "@@low";
+const LONG = "@@long";
+const LONG_DAYS = 5;
 const NO_TICKET = "@@no-ticket";
 const PICK = "@@pick";
 const UNSET = "@@unset";
@@ -148,6 +150,8 @@ export function EstimateBacklog({
 	const [query, setQuery] = useViewState("filters:estimate-query", "");
 	const [active, setActive] = useViewState<string[]>("filters:estimate-active", []);
 
+	const dayOf = (id: string) => view.days[id] ?? 0;
+	const long = tasksOf(sheet).filter((x) => dayOf(x.id) > LONG_DAYS);
 	const roles = [...new Set(tasksOf(sheet).map((x) => x.role))].sort();
 	const lines = useMemo<Line[]>(() => {
 		const q = query.trim().toLowerCase();
@@ -169,14 +173,14 @@ export function EstimateBacklog({
 						(q === "" || text.includes(q)) &&
 						(want.length === 0 || want.includes(task.role)) &&
 						(!active.includes(LOW) || task.confidence === "low") &&
+						(!active.includes(LONG) || (view.days[task.id] ?? 0) > LONG_DAYS) &&
 						(!active.includes(NO_TICKET) || !task.ticket)
 					);
 				})
 				.map((task) => ({ feature, task })),
 		);
-	}, [sheet, query, active]);
+	}, [sheet, query, active, view.days]);
 	const visible = new Set(lines.map((l) => l.task.id));
-	const dayOf = (id: string) => view.days[id] ?? 0;
 	const max = Math.max(1, ...tasksOf(sheet).map((x) => dayOf(x.id)));
 	const off = sealed ? c.agent.sealed : frozen ? c.sheet.frozen : gate("work.edit").reason;
 	const locked = off !== undefined || !can("work.edit");
@@ -216,6 +220,7 @@ export function EstimateBacklog({
 									`${r.charAt(0).toUpperCase()}${r.slice(1)}`,
 							})),
 							{ id: LOW, label: c.filter.lowConfidence },
+							{ id: LONG, label: c.filter.long },
 							{ id: NO_TICKET, label: c.filter.noTicket },
 						]}
 						active={active}
@@ -229,6 +234,17 @@ export function EstimateBacklog({
 				<EstimateAgent slug={slug} view={view} ids={[...picked]} onPick={onTools} />
 			</div>
 			<ErrorNotice error={failure} />
+			{long.length > 0 ? (
+				<p role="status" className="pb-3 text-ui text-n-11">
+					{format(c.filter.longNotice, {
+						count: long.length,
+						names: long
+							.slice(0, 3)
+							.map((x) => x.name)
+							.join(", "),
+					})}
+				</p>
+			) : null}
 			{lines.length === 0 ? <EmptyState title={t.empty.tasks} /> : null}
 			<div className="overflow-x-auto">
 				<div className="min-w-[520px]">

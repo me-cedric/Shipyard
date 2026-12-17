@@ -9,8 +9,9 @@ import { runHref } from "@/lib/shell";
 import { memberName, useTeam } from "@/lib/work";
 import { Avatar } from "@/ui/atoms/avatar";
 import { ChevronRightIcon } from "@/ui/icons";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { eventSentence } from "./event-sentence";
-import { useMyItems } from "./stats";
+import { useMyItemsState } from "./stats";
 
 const SHOWN = 20;
 /** The rows that show before "N more" (picture 092 shows a short list). */
@@ -35,7 +36,7 @@ export function useLastVisit() {
 export function SinceAway() {
 	const { t } = useI18n();
 	const members = useTeam().data?.team.members ?? [];
-	const mine = useMyItems();
+	const { items: mine, error, refetch } = useMyItemsState();
 	const keys = new Set(mine.map((i) => i.key));
 	const myRuns = (useRuns().data ?? []).filter((r) => keys.has(r.key));
 	const since = useLastVisit();
@@ -54,6 +55,8 @@ export function SinceAway() {
 		.filter((e) => (e.ts ?? 0) > (since ?? Number.POSITIVE_INFINITY))
 		.sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0))
 		.slice(0, SHOWN);
+	// A list that failed to load is not "nothing happened".
+	if (error) return <ErrorNotice error={error} onRetry={refetch} className="px-6 py-2" />;
 	if (!events.length) return null;
 	const shown = all ? events : events.slice(0, FIRST);
 	return (

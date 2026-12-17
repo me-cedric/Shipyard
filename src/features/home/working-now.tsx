@@ -16,7 +16,7 @@ import { StopIcon } from "@/ui/icons";
 import { ConfirmButton } from "@/ui/molecules/confirm-button";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Row } from "@/ui/molecules/row";
-import { useMyItems } from "./stats";
+import { useMyItemsState } from "./stats";
 
 /** The one main action of a stopped run, in one click (`spec:app-redesign#REQ-014`). It takes the place of the act text of the row. A reply has its question card. */
 function StopButton({
@@ -62,12 +62,14 @@ function StopButton({
 export function WorkingNow() {
 	const { t, lang } = useI18n();
 	const stopGate = useRights().gate("runs.start");
-	const keys = new Set(useMyItems().map((i) => i.key));
+	const mine = useMyItemsState();
+	const keys = new Set(mine.items.map((i) => i.key));
 	// A failed run of a ticket that has a newer run is history: it is not at work and needs nobody.
 	const runs = useRuns();
 	const live = latestPerTicket(runs.data ?? []).filter(
 		(r) => keys.has(r.key) && (r.lane === "working" || r.lane === "needs_you"),
 	);
+	const retry = () => void (runs.isError ? runs.refetch() : mine.refetch());
 	const features = useFeatures().data ?? [];
 	const { cancel } = useRunActions();
 	const { failure, run } = useGuard();
@@ -80,8 +82,13 @@ export function WorkingNow() {
 				{t.home.workingNow}
 			</h3>
 			{/* A failed read is not "no agent at work". */}
-			{runs.isError ? (
-				<ErrorNotice error={runs.error} onDone={() => void runs.refetch()} className="px-5 py-3" />
+			{runs.isError || mine.error ? (
+				<ErrorNotice
+					error={runs.isError ? runs.error : mine.error}
+					onDone={retry}
+					onRetry={retry}
+					className="px-5 py-3"
+				/>
 			) : live.length === 0 ? (
 				<p className="px-5 py-3 text-n-11">{t.home.workingNone}</p>
 			) : null}

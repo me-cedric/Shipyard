@@ -92,6 +92,7 @@ export const uiDe: typeof uiEn = {
 		copied: "Kopiert",
 		copy: "Kopieren",
 		details: "Details",
+		retry: "Erneut versuchen",
 		delete: "Löschen",
 		confirmTrash: "{path} in den Papierkorb verschieben?",
 		rename: "Umbenennen",

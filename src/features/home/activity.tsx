@@ -19,7 +19,12 @@ export function ActivityView() {
 			<PageHeader icon={<InboxIcon size={16} />} title={t.tabs.home.activity} />
 			{/* A list that failed to load is not "no live runs". */}
 			{runs.error ? (
-				<ErrorNotice error={runs.error} onDone={() => void runs.refetch()} className="px-4" />
+				<ErrorNotice
+					error={runs.error}
+					onDone={() => void runs.refetch()}
+					onRetry={() => void runs.refetch()}
+					className="px-4"
+				/>
 			) : null}
 			<div className="grid items-start gap-4 px-4 lg:grid-cols-2">
 				<div className="rounded-lg border bg-surface-2">

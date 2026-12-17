@@ -66,7 +66,11 @@ function LintCard({
 		<LinkedCard title={p.lint}>
 			{failed ? (
 				<Row>
-					<ErrorNotice error={failed.error} onDone={() => void failed.refetch()} />
+					<ErrorNotice
+						error={failed.error}
+						onDone={() => void failed.refetch()}
+						onRetry={() => void failed.refetch()}
+					/>
 				</Row>
 			) : null}
 			{RULES.map((rule) => {
@@ -125,6 +129,7 @@ function CoveragePage() {
 	const reqs = reqList.data ?? [];
 	// A failed read is not a page of zeros: the error shows, the cards do not.
 	const error = planList.error ?? reqList.error;
+	const again = () => void Promise.all([planList, reqList].map((q) => q.isError && q.refetch()));
 	const last = (useBdd().data ?? [])
 		.map((b) => b.at)
 		.sort()
@@ -195,10 +200,7 @@ function CoveragePage() {
 				))}
 			</fieldset>
 			<ErrorNotice error={failure} />
-			<ErrorNotice
-				error={error}
-				onDone={() => void Promise.all([planList, reqList].map((q) => q.isError && q.refetch()))}
-			/>
+			<ErrorNotice error={error} onDone={again} onRetry={again} />
 			<div className="gap-6 md:columns-3">
 				{STATES.filter((v) => !error && (filter === "all" || filter === v)).map((v) => {
 					const rows = reqs.filter((r) => stateOf(r) === v);

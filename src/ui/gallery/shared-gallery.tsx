@@ -331,6 +331,7 @@ export function SharedOrganisms() {
 						title="Work"
 						data={undefined}
 						error="The read failed."
+						onRetry={() => {}}
 						offText="Off"
 						labels={TILE_LABELS}
 					/>

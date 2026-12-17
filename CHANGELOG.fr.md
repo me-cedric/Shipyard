@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## [0.3.8]
+- Estimations : un avis nomme les tâches de plus de 5 jours, et un filtre montre seulement celles-ci.
+- Une page qui ne peut pas lire ses données a un bouton Réessayer à côté du problème.
+- Les panneaux de rôle de l'accueil, Depuis votre dernière visite et En cours nomment le problème quand une liste ne peut pas être lue. Avant, ils montraient un compteur à zéro ou rien.
+
 ## [0.3.7]
 - L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.
 - Le menu d'un document, d'une spec, d'une décision ou d'un fichier modifié a Ouvrir dans l'éditeur. Les lignes de la liste des specs ont maintenant un menu.

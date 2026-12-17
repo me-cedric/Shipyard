@@ -8,7 +8,7 @@ import {
 	type HistoryRow,
 	RunHistory,
 } from "@/features/factory/runs/run-history";
-import { useMyItems } from "@/features/home/stats";
+import { useMyItemsState } from "@/features/home/stats";
 import { runnerKeys } from "@/features/settings/connections/keys";
 import { NoProject } from "@/features/shell/no-project";
 import { hiddenSection } from "@/features/shell/places";
@@ -187,7 +187,8 @@ function FlowPage({ view }: { view: "flow" | "list" | "done" }) {
 	}).data;
 	const act = useRunActions();
 	const agents = useAgentsSwitch();
-	const mine = useMyItems();
+	const mine = useMyItemsState();
+	const retry = () => void Promise.all([features.refetch(), runs.refetch(), mine.refetch()]);
 	const { failure, run: guard } = useGuard();
 	// Get started asks to start a run: the ticket field is on New feature.
 	useFormIntent("run", () => void navigate({ to: "/flow/new" }));
@@ -221,7 +222,7 @@ function FlowPage({ view }: { view: "flow" | "list" | "done" }) {
 		() => new Set((runs.data ?? []).filter((r) => !ENDED.includes(r.state)).map((r) => r.key)),
 		[runs.data],
 	);
-	const mineKeys = useMemo(() => new Set(mine.map((i) => i.key)), [mine]);
+	const mineKeys = useMemo(() => new Set(mine.items.map((i) => i.key)), [mine.items]);
 	const shown = useMemo(() => {
 		const q = foldWords(text);
 		const ticketFilter =
@@ -432,9 +433,10 @@ function FlowPage({ view }: { view: "flow" | "list" | "done" }) {
 				<ErrorNotice error={failure ?? agents.failure} className="w-full" />
 				{/* A failed load shows its sentence, not empty columns. */}
 				<ErrorNotice
-					error={features.error ?? runs.error}
+					error={features.error ?? runs.error ?? mine.error}
 					className="w-full"
-					onDone={() => void Promise.all([features.refetch(), runs.refetch()])}
+					onDone={retry}
+					onRetry={retry}
 				/>
 				{view === "flow" && (runs.data ?? []).length === 0 && runners ? (
 					runners.every((r) => r.state !== "detected") ? (

@@ -207,7 +207,7 @@ export function Today() {
 					) : null}
 					<PinnedDashboards />
 					{error ? (
-						<ErrorNotice error={error} onDone={refetch} />
+						<ErrorNotice error={error} onDone={refetch} onRetry={refetch} />
 					) : nothing && !loading ? (
 						<EmptyState
 							title={t.empty.needsYou}

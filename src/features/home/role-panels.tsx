@@ -32,16 +32,21 @@ import { Chip } from "@/ui/atoms/chip";
 import { linkClass } from "@/ui/atoms/link-button";
 import { Progress } from "@/ui/atoms/progress";
 import { AttentionCard } from "@/ui/molecules/attention-card";
+import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { PageHeader } from "@/ui/molecules/page-header";
 import { Row } from "@/ui/molecules/row";
 import { SinceAway } from "./away";
 import { MyWork } from "./my-work";
 import { NoSwitch } from "./no-switch";
-import { useMyItems } from "./stats";
+import { useMyItemsState } from "./stats";
 import { TimeReminder } from "./time-reminder";
 
 const SURFACE = "rounded-lg bg-surface-2 shadow-2";
 const CARD_TITLE = "px-6 pt-3.5 pb-1.5 text-13 font-semibold text-n-11";
+
+type Read = { error: unknown; refetch: () => unknown };
+/** The first of the reads that failed, or `undefined`. */
+const failed = (...reads: Read[]) => reads.find((q) => q.error);
 
 /** One small card (picture 092): the title, its state (the count, or `children`) and one Open control to its page. */
 function Card({
@@ -50,6 +55,7 @@ function Card({
 	page,
 	items,
 	count = items.length,
+	read,
 	children,
 }: {
 	title: string;
@@ -58,6 +64,8 @@ function Card({
 	page?: string;
 	items: string[];
 	count?: number;
+	/** The read that fills the card: a failed read names the failure, not a count of zero. */
+	read?: Read;
 	children?: ReactNode;
 }) {
 	const { t } = useI18n();
@@ -69,7 +77,11 @@ function Card({
 	return (
 		<section aria-label={title} className={cn(SURFACE, "flex flex-col gap-2.5 px-6 py-5.5")}>
 			<h2 className="text-13 font-semibold text-n-11">{title}</h2>
-			<span className="text-30 font-semibold text-n-12">{children ?? count}</span>
+			{read ? (
+				<ErrorNotice error={read.error} onRetry={() => void read.refetch()} />
+			) : (
+				<span className="text-30 font-semibold text-n-12">{children ?? count}</span>
+			)}
 			<Link
 				to={to}
 				// shortcut: one cast. The section routes are built in a loop, so the link type does not know `page`.
@@ -86,73 +98,86 @@ function Card({
 const line = (key: string, title: string) => `${key} ${title}`;
 
 function useTodo() {
-	return (useWorkItems({}).data ?? []).filter((i) => i.category === "todo");
+	const q = useWorkItems({});
+	return { q, items: (q.data ?? []).filter((i) => i.category === "todo") };
 }
 
 const PANELS: Record<string, () => ReactNode> = {
 	backlogHealth: function BacklogHealthPanel() {
 		const { t } = useI18n();
-		const x = useTodo().filter((i) => !i.member);
+		const { q, items } = useTodo();
+		const x = items.filter((i) => !i.member);
 		return (
 			<Card
 				title={t.rights.panel.backlogHealth}
 				to="/flow/list"
 				items={x.map((i) => line(i.key, i.title))}
+				read={failed(q)}
 			/>
 		);
 	},
 	ready: function ReadyPanel() {
 		const { t } = useI18n();
+		const { q, items } = useTodo();
 		return (
 			<Card
 				title={t.rights.panel.ready}
 				to="/flow/list"
-				items={useTodo().map((i) => line(i.key, i.title))}
+				items={items.map((i) => line(i.key, i.title))}
+				read={failed(q)}
 			/>
 		);
 	},
 	roadmap: function RoadmapPanel() {
 		const { t } = useI18n();
-		const x = (useWorkItems({}).data ?? []).filter((i) => i.category === "in-progress");
+		const q = useWorkItems({});
+		const x = (q.data ?? []).filter((i) => i.category === "in-progress");
 		return (
 			<Card
 				title={t.rights.panel.roadmap}
 				to="/plan/timeline"
 				items={x.map((i) => line(i.key, i.title))}
+				read={failed(q)}
 			/>
 		);
 	},
 	plan: function PlanPanel() {
 		const { t } = useI18n();
-		const x = (useWorkItems({}).data ?? []).filter((i) => i.category === "in-progress");
+		const q = useWorkItems({});
+		const x = (q.data ?? []).filter((i) => i.category === "in-progress");
 		return (
 			<Card
 				title={t.rights.panel.plan}
 				to="/plan/timeline"
 				items={x.map((i) => line(i.key, i.title))}
+				read={failed(q)}
 			/>
 		);
 	},
 	capacity: function CapacityPanel() {
 		const { t } = useI18n();
-		const x = useTeam().data?.team.members ?? [];
+		const q = useTeam();
+		const x = q.data?.team.members ?? [];
 		return (
 			<Card
 				title={t.rights.panel.capacity}
 				to="/plan/timeline"
 				items={x.map((m) => `${m.name} ${m.capacity ?? 0}`)}
+				read={failed(q)}
 			/>
 		);
 	},
 	risks: function RisksPanel() {
 		const { t } = useI18n();
-		const x = (useHealth().data ?? []).filter((f) => f.severity !== "info");
+		const q = useHealth();
+		const x = (q.data ?? []).filter((f) => f.severity !== "info");
 		return (
 			<Card
 				title={t.rights.panel.risks}
 				to="/setup/project"
 				page="health"
 				items={x.map((f) => f.id)}
+				read={failed(q)}
 			/>
 		);
 	},
@@ -170,25 +195,34 @@ const PANELS: Record<string, () => ReactNode> = {
 	},
 	adrs: function AdrsPanel() {
 		const { t } = useI18n();
-		const x = useDesignList().data?.adrs ?? [];
+		const q = useDesignList();
+		const x = q.data?.adrs ?? [];
 		return (
 			<Card
 				title={t.rights.panel.adrs}
 				to="/library/decisions"
 				items={x.map((a) => `${a.number} ${a.title}`)}
+				read={failed(q)}
 			/>
 		);
 	},
 	drift: function DriftPanel() {
 		const { t } = useI18n();
-		const x = (useDesignList().data?.artifacts ?? []).filter((a) => a.issue);
+		const q = useDesignList();
+		const x = (q.data?.artifacts ?? []).filter((a) => a.issue);
 		return (
-			<Card title={t.rights.panel.drift} to="/library/diagrams" items={x.map((a) => a.title)} />
+			<Card
+				title={t.rights.panel.drift}
+				to="/library/diagrams"
+				items={x.map((a) => a.title)}
+				read={failed(q)}
+			/>
 		);
 	},
 	designQuestions: function DesignQuestionsPanel() {
 		const { t } = useI18n();
-		const x = (useQuestions().data ?? []).filter(
+		const q = useQuestions();
+		const x = (q.data ?? []).filter(
 			(e) => e.question.status === "open" && /architect|designer/i.test(e.question.owner),
 		);
 		return (
@@ -196,12 +230,14 @@ const PANELS: Record<string, () => ReactNode> = {
 				title={t.rights.panel.designQuestions}
 				to="/library/questions"
 				items={x.map((e) => `${e.question.id} ${e.question.title}`)}
+				read={failed(q)}
 			/>
 		);
 	},
 	runs: function RunsPanel() {
 		const { t } = useI18n();
-		const x = latestPerTicket(useRuns().data ?? []).filter(
+		const q = useRuns();
+		const x = latestPerTicket(q.data ?? []).filter(
 			(r) => r.lane === "working" || r.lane === "needs_you",
 		);
 		return (
@@ -209,12 +245,14 @@ const PANELS: Record<string, () => ReactNode> = {
 				title={t.rights.panel.runs}
 				to="/flow/flow"
 				items={x.map((r) => line(r.key, r.title))}
+				read={failed(q)}
 			/>
 		);
 	},
 	quality: function QualityPanel() {
 		const { t } = useI18n();
-		const q = useQuality().data;
+		const read = useQuality();
+		const q = read.data;
 		const x = [...(q?.checks ?? []), ...(q?.scanners ?? [])].filter(
 			(r) => r.last?.passed === false,
 		);
@@ -223,53 +261,68 @@ const PANELS: Record<string, () => ReactNode> = {
 				title={t.rights.panel.quality}
 				to="/flow/health"
 				items={x.map((r) => r.label ?? r.name)}
+				read={failed(read)}
 			/>
 		);
 	},
 	reviewLoad: function ReviewLoadPanel() {
 		const { t } = useI18n();
-		const x = (usePulls().data ?? []).filter((p) => p.state === "open" && !p.draft);
+		const q = usePulls();
+		const x = (q.data ?? []).filter((p) => p.state === "open" && !p.draft);
 		return (
 			<Card
 				title={t.rights.panel.reviewLoad}
 				to="/code/now"
 				items={x.map((p) => `#${p.number} ${p.title}`)}
+				read={failed(q)}
 			/>
 		);
 	},
 	specChanges: function SpecChangesPanel() {
 		const { t } = useI18n();
-		const x = (useChanges().data ?? []).filter((c) => !c.validated);
+		const q = useChanges();
+		const x = (q.data ?? []).filter((c) => !c.validated);
 		return (
-			<Card title={t.rights.panel.specChanges} to="/flow/list" items={x.map((c) => c.title)} />
+			<Card
+				title={t.rights.panel.specChanges}
+				to="/flow/list"
+				items={x.map((c) => c.title)}
+				read={failed(q)}
+			/>
 		);
 	},
 	openQuestions: function OpenQuestionsPanel() {
 		const { t } = useI18n();
-		const x = (useQuestions().data ?? []).filter((e) => e.question.status === "open");
+		const q = useQuestions();
+		const x = (q.data ?? []).filter((e) => e.question.status === "open");
 		return (
 			<Card
 				title={t.rights.panel.openQuestions}
 				to="/library/questions"
 				items={x.map((e) => `${e.question.id} ${e.question.title}`)}
+				read={failed(q)}
 			/>
 		);
 	},
 	myTickets: function MyTicketsPanel() {
 		const { t } = useI18n();
-		const x = useMyItems().filter((i) => i.category !== "done");
+		const mine = useMyItemsState();
+		const x = mine.items.filter((i) => i.category !== "done");
 		return (
 			<Card
 				title={t.rights.panel.myTickets}
 				to="/flow/list"
 				items={x.map((i) => line(i.key, i.title))}
+				read={failed(mine)}
 			/>
 		);
 	},
 	myPulls: function MyPullsPanel() {
 		const { t } = useI18n();
-		const keys = useMyItems().map((i) => i.key);
-		const x = (usePulls().data ?? []).filter(
+		const mine = useMyItemsState();
+		const keys = mine.items.map((i) => i.key);
+		const pulls = usePulls();
+		const x = (pulls.data ?? []).filter(
 			(p) => p.state === "open" && keys.some((k) => p.title.includes(k)),
 		);
 		return (
@@ -277,13 +330,16 @@ const PANELS: Record<string, () => ReactNode> = {
 				title={t.rights.panel.myPulls}
 				to="/code/now"
 				items={x.map((p) => `#${p.number} ${p.title}`)}
+				read={failed(mine, pulls)}
 			/>
 		);
 	},
 	reviewRequests: function ReviewRequestsPanel() {
 		const { t } = useI18n();
-		const keys = useMyItems().map((i) => i.key);
-		const x = (usePulls().data ?? []).filter(
+		const mine = useMyItemsState();
+		const keys = mine.items.map((i) => i.key);
+		const pulls = usePulls();
+		const x = (pulls.data ?? []).filter(
 			(p) => p.state === "open" && !keys.some((k) => p.title.includes(k)),
 		);
 		return (
@@ -291,25 +347,34 @@ const PANELS: Record<string, () => ReactNode> = {
 				title={t.rights.panel.reviewRequests}
 				to="/code/now"
 				items={x.map((p) => `#${p.number} ${p.title}`)}
+				read={failed(mine, pulls)}
 			/>
 		);
 	},
 	testPlans: function TestPlansPanel() {
 		const { t } = useI18n();
-		const x = useTestPlans().data ?? [];
+		const q = useTestPlans();
+		const x = q.data ?? [];
 		return (
 			<Card
 				title={t.rights.panel.testPlans}
 				to="/library/test-plans"
 				items={x.map((p) => p.title)}
+				read={failed(q)}
 			/>
 		);
 	},
 	screens: function ScreensPanel() {
 		const { t } = useI18n();
-		const x = useDesignList().data?.screens ?? [];
+		const q = useDesignList();
+		const x = q.data?.screens ?? [];
 		return (
-			<Card title={t.rights.panel.screens} to="/library/screens" items={x.map((s) => s.title)} />
+			<Card
+				title={t.rights.panel.screens}
+				to="/library/screens"
+				items={x.map((s) => s.title)}
+				read={failed(q)}
+			/>
 		);
 	},
 };

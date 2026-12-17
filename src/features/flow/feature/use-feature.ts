@@ -63,6 +63,7 @@ export function useFeature(ref: string) {
 		parts,
 		// A failed read is not a missing feature.
 		error: list.error ?? (runId ? runs.error : null),
+		refetch: () => void (list.error ? list.refetch() : runs.refetch()),
 		pending: list.isPending || (runId !== "" && runs.isPending),
 	};
 }

@@ -110,4 +110,20 @@ describe("Today parts (spec:app-redesign#REQ-009)", () => {
 		await userEvent.setup().click(panel.getByRole("button", { name: /^\d+ more$/ }));
 		expect(rows().length).toBeGreaterThan(3);
 	});
+
+	it("SinceAway names the failure when my tickets cannot be read, with Retry", async () => {
+		await withTracker();
+		await importAll();
+		mockState().prefs.todaySeen = 1;
+		vi.spyOn(commands, "syncItems").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "items store is locked", action: null },
+		} as never);
+		mount(<SinceAway />);
+		await waitFor(() => expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument());
+		expect(screen.getByRole("alert")).toBeInTheDocument();
+		vi.restoreAllMocks();
+		await userEvent.setup().click(screen.getByRole("button", { name: "Retry" }));
+		await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+	});
 });

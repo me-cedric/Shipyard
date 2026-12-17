@@ -6,15 +6,18 @@ import { Button } from "@/ui/atoms/button";
 
 /**
  * A failed command as one plain sentence, its action as a button, and the raw text behind a Details disclosure. Pass the
- * error that the command threw. It shows nothing for `null`.
+ * error that the command threw. It shows nothing for `null`. `onRetry` adds a Retry button for a failed read, when the
+ * error has no action of its own.
  */
 export function ErrorNotice({
 	error,
 	onDone,
+	onRetry,
 	className,
 }: {
 	error: unknown;
 	onDone?: () => void;
+	onRetry?: () => void;
 	className?: string;
 }) {
 	const notice = useErrorNotice(error, onDone);
@@ -31,6 +34,8 @@ export function ErrorNotice({
 				<Button disabled={action.busy} onClick={() => void action.run()}>
 					{action.label}
 				</Button>
+			) : onRetry ? (
+				<Button onClick={onRetry}>{t.ui.item.retry}</Button>
 			) : null}
 			{details ? (
 				<details className="w-full">

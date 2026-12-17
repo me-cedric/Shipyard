@@ -326,4 +326,17 @@ describe("Flow load failure", () => {
 		mountApp("/flow/flow");
 		expect(await screen.findByRole("alert")).toBeInTheDocument();
 	});
+
+	it("shows an error line with Retry when my tickets do not load, not an empty Mine filter", async () => {
+		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
+		vi.spyOn(commands, "syncItems").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "items store is locked", action: null },
+		} as never);
+		mountApp("/flow/flow");
+		const retry = await screen.findByRole("button", { name: "Retry" });
+		vi.restoreAllMocks();
+		await userEvent.setup().click(retry);
+		await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+	});
 });

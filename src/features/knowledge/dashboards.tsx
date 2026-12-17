@@ -52,12 +52,20 @@ function useTileData(kind: string, person: string | null | undefined, keys?: str
 	const mirrored = useTrackerTile(kind, person, keys);
 	// The mirror counts the tickets: the same cache as `useTrackerTile`. A tile that is off reads nothing.
 	const items = useWorkItems({});
-	if (!tracker) return { data: indexed.data, pending: indexed.isPending, error: indexed.error };
+	if (!tracker) {
+		return {
+			data: indexed.data,
+			pending: indexed.isPending,
+			error: indexed.error,
+			refetch: indexed.refetch,
+		};
+	}
 	const off = mirrored.off != null;
 	return {
 		data: mirrored,
 		pending: !off && items.isPending,
 		error: off ? null : items.error,
+		refetch: items.refetch,
 	};
 }
 
@@ -88,7 +96,7 @@ export function Tile({
 	edit?: boolean;
 }) {
 	const { t } = useI18n();
-	const { data: raw, pending, error } = useTileData(kind, person, keys);
+	const { data: raw, pending, error, refetch } = useTileData(kind, person, keys);
 	// The runs tile counts states: the engine names them with codes, the person reads the plain words.
 	const states = t.factory.state as Record<string, string>;
 	const words =
@@ -117,6 +125,7 @@ export function Tile({
 			data={data}
 			pending={pending}
 			error={error}
+			onRetry={() => void refetch()}
 			offText={offText.charAt(0).toLocaleUpperCase() + offText.slice(1)}
 			labels={useTileLabels()}
 			pinned={p ? pinned(p) : undefined}
@@ -481,7 +490,11 @@ export function Dashboards() {
 			{slug ? (
 				<DashboardView key={slug} slug={slug} />
 			) : list.isError ? (
-				<ErrorNotice error={list.error} onDone={() => void list.refetch()} />
+				<ErrorNotice
+					error={list.error}
+					onDone={() => void list.refetch()}
+					onRetry={() => void list.refetch()}
+				/>
 			) : list.isSuccess ? (
 				<EmptyState
 					title={t.empty.dashboards}

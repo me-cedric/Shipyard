@@ -37,6 +37,18 @@ describe("Knowledge / Learn", () => {
 		vi.restoreAllMocks();
 	});
 
+	it("reads the path again when the person presses Retry on the failure", async () => {
+		const user = userEvent.setup();
+		vi.spyOn(commands, "learnGet").mockResolvedValueOnce({
+			status: "error",
+			error: { code: "unknown", details: "the store is locked", action: null },
+		} as never);
+		await mountKnowledge("learn");
+		await user.click(await screen.findByRole("button", { name: "Retry" }));
+		expect(await screen.findByRole("list", { name: "Path" })).toBeVisible();
+		vi.restoreAllMocks();
+	});
+
 	it("keeps the steps that the old shared key held", async () => {
 		await mountKnowledge("learn");
 		const learn = await unwrap(commands.learnGet());

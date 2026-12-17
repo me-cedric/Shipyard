@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## [0.3.8]
+- Estimaciones: un aviso nombra las tareas de más de 5 días, y un filtro muestra solo esas.
+- Una página que no puede leer sus datos tiene un botón Reintentar junto al problema.
+- Los paneles de rol del inicio, Desde tu ausencia y En curso nombran el problema cuando no se puede leer una lista. Antes mostraban un contador en cero o nada.
+
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.
 - El menú de un documento, una especificación, una decisión o un archivo modificado tiene Abrir en el editor. Las filas de la lista de especificaciones tienen ahora un menú.

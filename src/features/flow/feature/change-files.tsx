@@ -13,7 +13,7 @@ export function ChangeFilesPage() {
 	const { featureId } = useParams({ from: "/flow/feature/$featureId/spec" });
 	const { file, view } = useSearch({ from: "/flow/feature/$featureId/spec" });
 	const navigate = useNavigate();
-	const { feature, parts, pending, error } = useFeature(featureId);
+	const { feature, parts, pending, error, refetch } = useFeature(featureId);
 	const changes = useChanges();
 	const change = changes.data?.find((c) => `change:${c.id}` === parts.change);
 	const toBrief = () =>
@@ -25,7 +25,13 @@ export function ChangeFilesPage() {
 	if (pending || changes.isPending) return <Loading />;
 	const failed = error ?? changes.error;
 	if (!change && failed)
-		return <ErrorNotice error={failed} onDone={() => void changes.refetch()} />;
+		return (
+			<ErrorNotice
+				error={failed}
+				onDone={() => void changes.refetch()}
+				onRetry={() => (error ? refetch() : void changes.refetch())}
+			/>
+		);
 	if (!change)
 		return (
 			<EmptyState

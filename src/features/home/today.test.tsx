@@ -472,6 +472,19 @@ describe("Home / Today", () => {
 		vi.setSystemTime(new Date("2026-10-28T10:00:00"));
 	});
 
+	it("names the failure in Working now when my tickets cannot be read, with Retry", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		vi.spyOn(commands, "syncItems").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "items store is locked", action: null },
+		} as never);
+		mountApp("/home/today");
+		const agents = () => within(screen.getByRole("region", { name: "Working now" }));
+		await waitFor(() => expect(agents().getByRole("button", { name: "Retry" })).toBeVisible());
+		expect(agents().queryByText("No run on your tickets")).toBeNull();
+		vi.restoreAllMocks();
+	});
+
 	it("names the failure when a read of the inbox fails, not Nothing needs you", async () => {
 		await unwrap(commands.projectsOpen("/mock/alpha", false));
 		vi.spyOn(commands, "questionsList").mockResolvedValue({

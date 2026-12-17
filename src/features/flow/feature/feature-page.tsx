@@ -56,9 +56,9 @@ type View = {
 function FeatureView({ partRef, ...view }: View) {
 	const { t } = useI18n();
 	const navigate = useNavigate();
-	const { feature, parts, pending, error } = useFeature(partRef);
+	const { feature, parts, pending, error, refetch } = useFeature(partRef);
 	if (pending) return <Loading />;
-	if (!feature && error) return <ErrorNotice error={error} />;
+	if (!feature && error) return <ErrorNotice error={error} onRetry={refetch} />;
 	if (!feature)
 		return (
 			<EmptyState
