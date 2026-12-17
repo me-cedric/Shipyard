@@ -4,7 +4,7 @@ import { useState } from "react";
 import { WithProject } from "@/features/shell/no-project";
 import { format, useI18n } from "@/lib/i18n";
 import { commands, toFailure, unwrap } from "@/lib/ipc";
-import { copyText } from "@/lib/menus";
+import { copyText, useEditorOpen, useMenus } from "@/lib/menus";
 import { RightButton } from "@/lib/rights";
 import { useShell } from "@/lib/shell";
 import { rememberSelection, useTabSelection } from "@/lib/shell/selection";
@@ -28,6 +28,7 @@ import { Segmented } from "@/ui/atoms/segmented";
 import { BookOpenIcon } from "@/ui/icons";
 import { Card } from "@/ui/molecules/card";
 import { CodeEditor } from "@/ui/molecules/code-editor";
+import { ContextMenu } from "@/ui/molecules/context-menu";
 import { EmptyState } from "@/ui/molecules/empty-state";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Row } from "@/ui/molecules/row";
@@ -406,6 +407,8 @@ function SpecsPage() {
 	const { ask } = useShell();
 	const navigate = useNavigate();
 	const { list, loaded, error } = useSpecs();
+	const menu = useMenus();
+	const editorOf = useEditorOpen();
 	const [open, setOpen] = useTabSelection(
 		"specs:capabilities",
 		list.map((c) => c.capability),
@@ -458,19 +461,28 @@ function SpecsPage() {
 						{list.map((c) => {
 							const n = waiting(c.capability);
 							return (
-								<ListCard
+								<ContextMenu
 									key={c.capability}
-									name={c.capability}
-									selected={c.capability === open}
-									onClick={() => setOpen(c.capability)}
-									pills={
-										n ? (
-											<Badge variant="you">
-												{n === 1 ? l.questionsOne : format(l.questionsMany, { count: n })}
-											</Badge>
-										) : undefined
-									}
-								/>
+									items={menu("spec", {
+										open: () => setOpen(c.capability),
+										"open-editor": editorOf(c.path),
+										"copy-ref": () => copyText(`spec:${c.capability}`),
+										"copy-path": () => copyText(c.path),
+									})}
+								>
+									<ListCard
+										name={c.capability}
+										selected={c.capability === open}
+										onClick={() => setOpen(c.capability)}
+										pills={
+											n ? (
+												<Badge variant="you">
+													{n === 1 ? l.questionsOne : format(l.questionsMany, { count: n })}
+												</Badge>
+											) : undefined
+										}
+									/>
+								</ContextMenu>
 							);
 						})}
 					</ListColumn>

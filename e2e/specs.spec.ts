@@ -123,3 +123,19 @@ test("applies a split once and a second apply creates no duplicate", async ({ pa
 	await expect(dialog.getByRole("heading", { name: "Unchanged (3)" })).toBeVisible();
 	await expect(dialog.getByRole("button", { name: "Apply" })).toBeDisabled();
 });
+
+test("opens the menu of a spec row by right-click and by the context-menu key", async ({
+	page,
+}) => {
+	await openSpecs(page, "Specs");
+	const row = page.getByRole("group", { name: "Specs" }).getByRole("button", { name: "auth" });
+	await row.click({ button: "right" });
+	await expect(page.getByRole("menuitem", { name: "Open in the editor" })).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(page.getByRole("menu")).toHaveCount(0);
+	await row.focus();
+	await page.keyboard.press("ContextMenu");
+	await expect(page.getByRole("menuitem", { name: "Copy the reference" })).toBeVisible();
+	await page.getByRole("menuitem", { name: "Open in the editor" }).click();
+	await expect(page.getByRole("menu")).toHaveCount(0);
+});

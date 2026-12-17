@@ -16,7 +16,7 @@ import {
 } from "@/lib/code";
 import { format, useI18n } from "@/lib/i18n";
 import { confirmDialog } from "@/lib/ipc";
-import { copyText, useMenus } from "@/lib/menus";
+import { copyText, useEditorOpen, useMenus } from "@/lib/menus";
 import { usePrefs } from "@/lib/prefs";
 import { RightButton, useRights } from "@/lib/rights";
 import { useShell } from "@/lib/shell";
@@ -491,6 +491,7 @@ export function WorkingCopy({ changes }: { changes: ChangesData }) {
 	const conflicts = useConflicts().data ?? [];
 	const { stage, unstage, discard } = useCodeActions();
 	const menu = useMenus();
+	const editorOf = useEditorOpen();
 	const { failure, run: runJob } = useRun();
 	const rows = flatRows(changes);
 	// The first changed file opens by default, and the choice stays with the tab.
@@ -528,9 +529,11 @@ export function WorkingCopy({ changes }: { changes: ChangesData }) {
 					...(r.staged ? { unstage: () => run(() => unstage([r.path])) } : {}),
 					discard: () => run(() => discardFile(r)),
 				};
-		const items = menu("file", { ...own, "copy-path": () => copyText(r.path) }).map((item) =>
-			item.id in own ? { ...item, ...write } : item,
-		);
+		const items = menu("file", {
+			...own,
+			"open-editor": editorOf(r.path),
+			"copy-path": () => copyText(r.path),
+		}).map((item) => (item.id in own ? { ...item, ...write } : item));
 		return (
 			<ContextMenu items={items}>
 				<button

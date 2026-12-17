@@ -6,6 +6,7 @@ import {
 	revealPath,
 	useAsk,
 	useCopy,
+	useEditorOpen,
 	useMenus,
 	useRename,
 	useTrash,
@@ -39,11 +40,13 @@ export function RefDetail({ refId, onOpen }: { refId: string; onOpen: (ref: stri
 	const trash = useTrash();
 	const rename = useRename();
 	const askItems = useAsk();
+	const editorOf = useEditorOpen();
 	// The same table as the right-click menu. Open is the button of `OpenActions`; Copy the ref has its own box.
 	const actions = menu("ref", {
 		"open-browser": url ? () => openUrl(url) : undefined,
 		reveal: path ? () => revealPath(path) : undefined,
 		"open-default": path ? () => openDefault(path) : undefined,
+		"open-editor": path ? editorOf(path) : undefined,
 		// Only the files of the docs folder: a source file of the code graph stays.
 		rename:
 			path?.startsWith("docs/") && !rename.locked ? () => rename.start(path, onOpen) : undefined,

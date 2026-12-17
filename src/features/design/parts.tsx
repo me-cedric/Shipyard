@@ -4,7 +4,7 @@ import { WithProject } from "@/features/shell/no-project";
 import { refPage } from "@/features/shell/ref-page";
 import { useDesignList } from "@/lib/design";
 import { format, useI18n } from "@/lib/i18n";
-import { copyText, useAsk, useMenus, useRename, useTrash } from "@/lib/menus";
+import { copyText, useAsk, useEditorOpen, useMenus, useRename, useTrash } from "@/lib/menus";
 import { useBacklinks } from "@/lib/refs";
 import { RightButton } from "@/lib/rights";
 import { useFormIntent, useShell } from "@/lib/shell";
@@ -134,6 +134,7 @@ export function useItems(title: string, items: Item[]) {
 	const trash = useTrash();
 	const rename = useRename();
 	const askItems = useAsk();
+	const editorOf = useEditorOpen();
 	const [selected, setSelected] = useTabSelection(
 		`design:${title}`,
 		items.map((i) => i.ref),
@@ -148,6 +149,7 @@ export function useItems(title: string, items: Item[]) {
 	const menuOf = (i: Item): MenuItem[] => [
 		...menu(i.ref.startsWith("adr:") ? "adr" : "ref", {
 			open: () => pick(i.ref),
+			"open-editor": i.path ? editorOf(i.path) : undefined,
 			"copy-ref": () => copyText(i.ref),
 			"copy-path": i.path ? () => copyText(i.path as string) : undefined,
 			rename:

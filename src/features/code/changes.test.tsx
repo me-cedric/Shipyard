@@ -45,11 +45,14 @@ describe("Code / the files to commit", () => {
 		await changes();
 		fireEvent.contextMenu(list().getByRole("button", { name: "src/app.ts" }));
 		const menu = await screen.findByRole("menu");
-		expect(
-			within(menu)
-				.getAllByRole("menuitem")
-				.map((i) => i.textContent),
-		).toEqual(["Stage", "Discard", "Copy path"]);
+		// The editor of the machine loads on its own: the item shows once it is known.
+		await waitFor(() =>
+			expect(
+				within(menu)
+					.getAllByRole("menuitem")
+					.map((i) => i.textContent),
+			).toEqual(["Stage", "Discard", "Open in the editor", "Copy path"]),
+		);
 		await user.click(within(menu).getByRole("menuitem", { name: "Stage" }));
 		await waitFor(() =>
 			expect(list().getByRole("checkbox", { name: "Select src/app.ts" })).toBeChecked(),

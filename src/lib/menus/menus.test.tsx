@@ -1,6 +1,15 @@
-import { act, renderHook, screen } from "@testing-library/react";
+import { act, renderHook, screen, waitFor } from "@testing-library/react";
+import { commands } from "@/lib/ipc";
 import { renderApp } from "@/ui/test-utils";
-import { COPIED_MS, copyText, type Handlers, MENU, useCopy, useMenus } from "./index";
+import {
+	COPIED_MS,
+	copyText,
+	type Handlers,
+	MENU,
+	useCopy,
+	useEditorOpen,
+	useMenus,
+} from "./index";
 
 function Items({ handlers }: { handlers: Handlers }) {
 	const menu = useMenus();
@@ -11,6 +20,15 @@ function Items({ handlers }: { handlers: Handlers }) {
 				.join(",")}
 		</p>
 	);
+}
+
+function Probe() {
+	const run = useEditorOpen()("docs/a.md");
+	return run ? (
+		<button type="button" onClick={run}>
+			go
+		</button>
+	) : null;
 }
 
 describe("context menu table", () => {
@@ -42,6 +60,21 @@ describe("item actions", () => {
 		expect(MENU.ticket).toContain("open-browser");
 		expect(MENU.pull).toContain("open-browser");
 		expect(MENU.file).toEqual(expect.arrayContaining(["reveal", "open-default"]));
+	});
+
+	it("offers Open in the editor on each kind of entity that has a path, and no other", () => {
+		const kinds = Object.entries(MENU)
+			.filter(([, actions]) => actions.includes("open-editor"))
+			.map(([kind]) => kind);
+		expect(kinds.sort()).toEqual(["adr", "file", "project", "ref", "spec"]);
+	});
+
+	it("gives the editor handler once an editor is found, and it opens the path in that editor", async () => {
+		const open = vi.spyOn(commands, "editorOpen");
+		renderApp(<Probe />);
+		(await screen.findByRole("button", { name: "go" })).click();
+		await waitFor(() => expect(open).toHaveBeenCalledWith("vscode", "docs/a.md", null));
+		open.mockRestore();
 	});
 
 	it("shows Copied for 1.5 s after a copy that worked, and not after a failed one", async () => {

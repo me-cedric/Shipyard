@@ -2,6 +2,7 @@
 
 ## [0.3.7]
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.
+- The menu of a document, a spec, a decision or a changed file has Open in the editor. The rows of the spec list have a menu now.
 
 ## [0.3.6]
 - The secret scan, the log and the paste of an MCP server know each kind of GitHub token (user, installation and refresh tokens too), whatever its length. GitHub makes installation tokens longer.

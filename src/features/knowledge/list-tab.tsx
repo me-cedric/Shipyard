@@ -3,7 +3,7 @@ import { NoProject } from "@/features/shell/no-project";
 import { useI18n } from "@/lib/i18n";
 import type { PageEntry } from "@/lib/ipc";
 import { slug, useCreateDoc } from "@/lib/knowledge";
-import { copyText, useAsk, useMenus, useRename, useTrash } from "@/lib/menus";
+import { copyText, useAsk, useEditorOpen, useMenus, useRename, useTrash } from "@/lib/menus";
 import { useActiveProject } from "@/lib/projects";
 import { useRefFilter } from "@/lib/refs";
 import { RightButton } from "@/lib/rights";
@@ -152,6 +152,7 @@ export function ListTab({
 	const trash = useTrash();
 	const rename = useRename();
 	const askItems = useAsk();
+	const editorOf = useEditorOpen();
 	// The first file opens by default: the page never shows an empty card.
 	const [selected, setSelected] = useTabSelection(
 		`knowledge:${base}`,
@@ -174,6 +175,7 @@ export function ListTab({
 	const rowMenu = (r: PageEntry) => [
 		...menu("ref", {
 			open: () => pick(r.path),
+			"open-editor": editorOf(r.path),
 			"copy-ref": () => copyText(`doc:${r.path}`),
 			"copy-path": () => copyText(r.path),
 			rename: rename.locked ? undefined : () => rename.start(r.path, (_, path) => pick(path)),

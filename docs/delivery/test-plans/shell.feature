@@ -167,6 +167,12 @@ Feature: shell
     Then the menu opens with the actions of that entity
     And Escape closes it and returns focus to the row
 
+  @spec:shell#REQ-013
+  Scenario: Context menus: Open in the editor
+    Given an entity has a file path and the machine has a code editor
+    When the person picks Open in the editor in its menu
+    Then the file opens in that editor
+
   @spec:shell#REQ-014
   Scenario: Update check: New version found
     Given a newer version exists

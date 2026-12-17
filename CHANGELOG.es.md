@@ -2,6 +2,7 @@
 
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.
+- El menú de un documento, una especificación, una decisión o un archivo modificado tiene Abrir en el editor. Las filas de la lista de especificaciones tienen ahora un menú.
 
 ## [0.3.6]
 - El análisis de secretos, el registro y el pegado de un servidor MCP reconocen cada tipo de token de GitHub (también los de usuario, de instalación y de actualización), sea cual sea su longitud. GitHub alarga los tokens de instalación.

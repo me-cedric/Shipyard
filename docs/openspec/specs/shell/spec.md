@@ -275,13 +275,18 @@ The native menu SHALL offer the global actions: open project, switch project, sy
 
 ### Requirement: REQ-013 Context menus
 
-A context menu SHALL open on a secondary click or a keyboard shortcut on an entity. It SHALL list the actions of that entity, each with its shortcut, and no other text.
+A context menu SHALL open on a secondary click or a keyboard shortcut on an entity. It SHALL list the actions of that entity, each with its shortcut, and no other text. An entity with a file path SHALL offer Open in the editor when the machine has a code editor.
 
 #### Scenario: Keyboard context menu
 - GIVEN a row has focus
 - WHEN the person presses the context-menu key
 - THEN the menu opens with the actions of that entity
 - AND Escape closes it and returns focus to the row
+
+#### Scenario: Open in the editor
+- GIVEN an entity has a file path and the machine has a code editor
+- WHEN the person picks Open in the editor in its menu
+- THEN the file opens in that editor
 
 ### Requirement: REQ-014 Update check
 

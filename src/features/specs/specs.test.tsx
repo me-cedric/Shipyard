@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { specsEn, specsFr } from "@/lib/i18n/specs";
 import { commands } from "@/lib/ipc";
@@ -250,6 +250,28 @@ describe("Library / Specs", () => {
 		);
 		await user.click(specs.getByRole("button", { name: /billing/ }));
 		expect(await screen.findByRole("heading", { name: "billing", level: 2 })).toBeVisible();
+	});
+
+	it("opens the menu of a spec row by right-click and by the context-menu key, and opens the file in the editor", async () => {
+		const user = userEvent.setup();
+		await renderSpecs(<Capabilities />);
+		const row = await (await list()).findByRole("button", { name: "auth" });
+		fireEvent.contextMenu(row);
+		expect(await screen.findByRole("menuitem", { name: "Copy the reference" })).toBeVisible();
+		await user.keyboard("{Escape}");
+		await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+		// The key sends the same event to the focused row. The menu then works with the keys alone.
+		row.focus();
+		fireEvent.contextMenu(row);
+		await screen.findByRole("menu");
+		await user.click(await screen.findByRole("menuitem", { name: "Open in the editor" }));
+		await waitFor(() =>
+			expect(mockState().deliveryActions.editors).toContainEqual({
+				editor: "vscode",
+				path: "docs/openspec/specs/auth/spec.md",
+				line: null,
+			}),
+		);
 	});
 
 	it("switches between the requirements, the text and the files of a spec (spec:app-redesign#REQ-021)", async () => {

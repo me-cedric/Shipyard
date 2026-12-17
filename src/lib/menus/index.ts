@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEditors } from "@/lib/code";
 import { format, useI18n } from "@/lib/i18n";
 import { commands, confirmDialog, errorDialog, toFailure, unwrap } from "@/lib/ipc";
 import { logError } from "@/lib/log";
@@ -14,6 +15,7 @@ export type MenuAction =
 	| "open-browser"
 	| "reveal"
 	| "open-default"
+	| "open-editor"
 	| "switch"
 	| "copy-ref"
 	| "copy-path"
@@ -50,21 +52,22 @@ export const MENU: Record<EntityKind, MenuAction[]> = {
 		"open-browser",
 		"reveal",
 		"open-default",
+		"open-editor",
 		"copy-ref",
 		"copy-path",
 		"rename",
 		"delete",
 	],
-	project: ["open", "open-browser", "reveal", "copy-path"],
-	file: ["stage", "unstage", "discard", "reveal", "open-default", "copy-path"],
+	project: ["open", "open-browser", "reveal", "open-editor", "copy-path"],
+	file: ["stage", "unstage", "discard", "reveal", "open-default", "open-editor", "copy-path"],
 	commit: ["open", "copy-sha"],
 	connection: ["test", "edit", "remove", "copy-ref"],
 	ticket: ["open", "open-browser", "copy-ref"],
 	run: ["open", "copy-ref"],
 	pull: ["open", "open-browser", "copy-ref"],
 	branch: ["switch", "copy-ref"],
-	adr: ["open", "copy-ref", "copy-path", "rename", "delete"],
-	spec: ["open", "copy-ref", "copy-path"],
+	adr: ["open", "open-editor", "copy-ref", "copy-path", "rename", "delete"],
+	spec: ["open", "open-editor", "copy-ref", "copy-path"],
 };
 
 /** Resolves when the text is on the clipboard. A failure resolves too: the copy control then shows no tick. */
@@ -98,6 +101,21 @@ export const openUrl = (url: string) => void unwrap(commands.openLink(url)).catc
 export const revealPath = (path: string) => void unwrap(commands.revealPath(path)).catch(logError);
 export const openDefault = (path: string) =>
 	void unwrap(commands.openDefault(path)).catch(logError);
+
+/**
+ * The handler of "Open in the editor" for a project path: the first editor that the machine has.
+ * It gives nothing when there is none, so the row leaves the action out. A failure is logged.
+ */
+export function useEditorOpen() {
+	const editor = useEditors().data?.[0];
+	return useCallback(
+		(path: string) =>
+			editor
+				? () => void unwrap(commands.editorOpen(editor.id, path, null)).catch(logError)
+				: undefined,
+		[editor],
+	);
+}
 
 /**
  * Delete of a project file from a menu: one confirm that names the file, then the system trash,
@@ -138,6 +156,7 @@ export function useMenus() {
 			"open-browser": t.ui.item.openBrowser,
 			reveal: t.ui.item.reveal,
 			"open-default": t.ui.item.openDefault,
+			"open-editor": t.forge.history.openEditor,
 			switch: t.code.switch,
 			"copy-ref": t.context.copyRef,
 			"copy-path": t.context.copyPath,

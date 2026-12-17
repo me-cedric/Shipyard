@@ -85,6 +85,27 @@ describe("MemberRow", () => {
 });
 
 describe("context menus on entity rows", () => {
+	it("runs an item of a ticket row with the keyboard alone", async () => {
+		const copy = vi.fn();
+		renderApp(
+			<TicketRow
+				itemKey="ACME-1"
+				title="Fix login"
+				status="To Do"
+				category="todo"
+				onOpen={() => {}}
+				menu={[{ id: "copy-ref", label: "Copy ref", onSelect: copy }]}
+			/>,
+		);
+		const row = within(screen.getByRole("group", { name: "ACME-1" })).getByRole("button");
+		row.focus();
+		// The context-menu key sends this event to the focused row.
+		fireEvent.contextMenu(row);
+		await screen.findByRole("menu");
+		await userEvent.keyboard("{ArrowDown}{Enter}");
+		expect(copy).toHaveBeenCalledOnce();
+	});
+
 	const items = (id: string, onSelect = vi.fn()) => [{ id, label: "Copy ref", onSelect }];
 
 	it("opens the menu of a ticket row and of a card, and Escape returns the focus", async () => {
