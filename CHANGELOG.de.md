@@ -7,6 +7,7 @@
 - Einstellungen: Eine Einstellung, die sich nicht speichern lässt, springt auf den alten Wert zurück und zeigt einen Hinweis. Darstellung hat die Schaltfläche Darstellung zurücksetzen.
 - Dashboards: Eine Kachel hat Nach oben und Nach unten. Ein Dashboard ohne Kacheln zeigt Keine Kacheln.
 - Das Liniendiagramm einer Kachel zeigt die erste und die letzte Beschriftung und den Bereich und gibt Screenreadern die Liste der Werte.
+- Dashboards: Eine Kachel behält in den Beschriftungen ihres Diagramms ganze Wörter, und die Schaltflächen einer schmalen Kachel im Bearbeitungsmodus brechen um, statt abgeschnitten zu werden.
 
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.

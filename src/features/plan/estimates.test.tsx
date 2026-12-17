@@ -595,7 +595,7 @@ describe("Plan / Estimates", () => {
 		const router = mountApp("/plan/estimates");
 		expect(
 			await screen.findByText(
-				"Over 5 days (1): Export endpoint. Split them for a firmer estimate.",
+				"Over 5 days (1): Export endpoint. Split long tasks for a firmer estimate.",
 			),
 		).toBeInTheDocument();
 		await more(user, "Search and select");
@@ -611,7 +611,7 @@ describe("Plan / Estimates", () => {
 		await withTracker();
 		const router = mountApp("/plan/estimates");
 		await feature("Export");
-		expect(screen.queryByText(/Split them for a firmer estimate/)).toBeNull();
+		expect(screen.queryByText(/Split long tasks for a firmer estimate/)).toBeNull();
 		await idle(router);
 	});
 

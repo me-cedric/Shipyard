@@ -7,6 +7,7 @@
 - Réglages : un réglage qui ne peut pas être enregistré revient à son ancienne valeur et affiche un avis. Apparence a un bouton Réinitialiser l'apparence.
 - Tableaux de bord : une tuile a Monter et Descendre. Un tableau de bord sans tuile affiche Aucune tuile.
 - Le graphique en ligne d'une tuile montre sa première et sa dernière étiquette et sa plage, et donne aux lecteurs d'écran la liste des valeurs.
+- Tableaux de bord : une tuile garde des mots entiers dans les étiquettes de son graphique, et les boutons d'une tuile étroite en édition passent à la ligne au lieu d'être coupés.
 
 ## [0.3.7]
 - L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.

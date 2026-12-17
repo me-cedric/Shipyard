@@ -82,14 +82,14 @@ export function TileCard({
 				off && "[&>header]:opacity-60",
 			)}
 		>
-			<header className="flex shrink-0 items-center gap-2">
+			<header className={cn("flex shrink-0 items-center gap-2", edit && "flex-wrap")}>
 				{lead}
 				<h2
 					className={cn(
 						"min-w-0 flex-1 text-n-12",
-						// In edit mode the title wraps to two lines beside the handle and the two buttons.
+						// In edit mode the title keeps 8rem and the buttons wrap under it: a narrow tile never hides a button.
 						edit
-							? "line-clamp-2 break-words text-15 font-semibold"
+							? "line-clamp-2 min-w-32 break-words text-15 font-semibold"
 							: "truncate text-17 font-semibold",
 					)}
 				>

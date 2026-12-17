@@ -178,18 +178,22 @@ export function TileChart({
 			</ul>
 		);
 	return (
-		<ul data-chart="bars" aria-label={barsName} className="flex flex-col gap-2 text-13">
+		<ul
+			data-chart="bars"
+			aria-label={barsName}
+			className="grid grid-cols-[fit-content(45%)_minmax(2rem,1fr)_auto] items-center gap-x-2 gap-y-2 text-13"
+		>
 			{rows.map(([label, n]) => (
-				<li key={label} className="flex items-center gap-2">
-					{/* A long name takes two lines: a cut name says nothing. */}
-					<span className="w-2/5 min-w-0 leading-tight break-words text-n-10">{label}</span>
-					<span aria-hidden="true" className="h-2 min-w-16 flex-1 rounded-full bg-n-4">
+				<li key={label} className="col-span-3 grid grid-cols-subgrid items-center">
+					{/* The name column fits its longest name, up to 45%: a long name takes two lines, never a split word. */}
+					<span className="min-w-0 leading-tight text-n-10">{label}</span>
+					<span aria-hidden="true" className="h-2 rounded-full bg-n-4">
 						<span
 							className="block h-2 rounded-full bg-accent"
 							style={{ width: `${(num(n) / max) * 100}%` }}
 						/>
 					</span>
-					<span className="w-8 text-right font-semibold text-n-12">{n}</span>
+					<span className="min-w-8 text-right font-semibold text-n-12">{n}</span>
 				</li>
 			))}
 		</ul>
