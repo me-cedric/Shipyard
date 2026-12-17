@@ -73,6 +73,9 @@ export const assistantEn = {
 	},
 	noCli: {
 		title: "No AI tool found",
+		signedOutTitle: "Sign in to an AI tool",
+		signIn: "Sign in",
+		signInName: "Sign in to {name}",
 		install: "Install",
 		installName: "Install {name}",
 		installing: "Installing",
@@ -200,6 +203,9 @@ export const assistantFr: typeof assistantEn = {
 	},
 	noCli: {
 		title: "Aucun outil IA trouvé",
+		signedOutTitle: "Connectez-vous à un outil IA",
+		signIn: "Se connecter",
+		signInName: "Se connecter à {name}",
 		install: "Installer",
 		installName: "Installer {name}",
 		installing: "Installation",

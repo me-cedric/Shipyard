@@ -74,6 +74,9 @@ export const assistantDe: typeof assistantEn = {
 	},
 	noCli: {
 		title: "Kein KI-Tool gefunden",
+		signedOutTitle: "Bei einem KI-Tool anmelden",
+		signIn: "Anmelden",
+		signInName: "Bei {name} anmelden",
 		install: "Installieren",
 		installName: "{name} installieren",
 		installing: "Wird installiert",

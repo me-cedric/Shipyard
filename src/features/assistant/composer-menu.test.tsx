@@ -98,6 +98,22 @@ describe("assistant panel: no agent CLI", () => {
 	});
 });
 
+describe("assistant panel: tool signed out", () => {
+	it("asks to sign in before the composer, and shows the composer after the sign-in", async () => {
+		const user = userEvent.setup();
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		for (const r of mockState().agents.runners)
+			Object.assign(r, { state: "detected", auth: "signedOut" });
+		const { again } = await mountAssistant({ open: false }, false);
+		again({ open: true });
+		expect(await screen.findByRole("heading", { name: "Sign in to an AI tool" })).toBeVisible();
+		expect(screen.queryByRole("textbox", { name: "Message" })).toBeNull();
+		expect(screen.queryByRole("button", { name: /^Install/ })).toBeNull();
+		await user.click(screen.getByRole("button", { name: "Sign in to Claude Code" }));
+		expect(await screen.findByRole("textbox", { name: "Message" })).toBeVisible();
+	});
+});
+
 describe("selection actions", () => {
 	// jsdom has no layout: a range has no box.
 	beforeAll(() => {

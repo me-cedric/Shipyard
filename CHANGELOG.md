@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.3.7]
+- The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.
+
 ## [0.3.6]
 - The secret scan, the log and the paste of an MCP server know each kind of GitHub token (user, installation and refresh tokens too), whatever its length. GitHub makes installation tokens longer.
 - Setup / Models and rules: the level select of a model tier is wide enough to read Default.

@@ -1,5 +1,8 @@
 # Änderungsprotokoll
 
+## [0.3.7]
+- Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.
+
 ## [0.3.6]
 - Die Geheimnissuche, das Protokoll und das Einfügen eines MCP-Servers erkennen jede Art von GitHub-Token (auch Benutzer-, Installations- und Aktualisierungs-Token), egal wie lang. GitHub macht Installations-Token länger.
 - Einrichtung / Modelle und Regeln: Die Auswahl der Stufe eines Modells ist breit genug, um Standard zu lesen.

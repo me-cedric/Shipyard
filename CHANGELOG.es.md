@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## [0.3.7]
+- El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.
+
 ## [0.3.6]
 - El análisis de secretos, el registro y el pegado de un servidor MCP reconocen cada tipo de token de GitHub (también los de usuario, de instalación y de actualización), sea cual sea su longitud. GitHub alarga los tokens de instalación.
 - Configuración / Modelos y reglas: la lista del nivel de un escalón de modelo es lo bastante ancha para leer Predeterminado.

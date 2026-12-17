@@ -74,6 +74,9 @@ export const assistantEs: typeof assistantEn = {
 	},
 	noCli: {
 		title: "No se encontró ninguna herramienta de IA",
+		signedOutTitle: "Inicia sesión en una herramienta de IA",
+		signIn: "Iniciar sesión",
+		signInName: "Iniciar sesión en {name}",
 		install: "Instalar",
 		installName: "Instalar {name}",
 		installing: "Instalando",

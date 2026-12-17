@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## [0.3.7]
+- L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.
+
 ## [0.3.6]
 - L'analyse des secrets, le journal et le collage d'un serveur MCP reconnaissent chaque sorte de jeton GitHub (jetons d'utilisateur, d'installation et d'actualisation aussi), quelle que soit sa longueur. GitHub allonge les jetons d'installation.
 - Configuration / Modèles et règles : la liste du niveau d'un palier de modèle est assez large pour lire Par défaut.
