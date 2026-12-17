@@ -119,6 +119,20 @@ describe("Crew / Spend", () => {
 		);
 		await idle(router);
 	});
+
+	it("names the failure when the usage cannot be read, not an empty page", async () => {
+		await unwrap(commands.projectsOpen(DEMO_FOLDER, false));
+		vi.spyOn(commands, "usageGet").mockResolvedValue({
+			status: "error",
+			error: { code: "unknown", details: "usage store is locked", action: null },
+		} as never);
+		mountApp("/crew/spend");
+		const main = within(await screen.findByRole("main"));
+		expect(await main.findByRole("alert")).toBeInTheDocument();
+		expect(main.queryByText("No usage yet")).toBeNull();
+		expect(main.queryByText("No budget")).toBeNull();
+		vi.restoreAllMocks();
+	});
 });
 
 describe("Crew / Spend / Budgets", () => {

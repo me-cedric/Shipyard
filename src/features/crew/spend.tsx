@@ -125,11 +125,16 @@ function SpendMain() {
 	const scale = Math.max((limit ?? 0) * 1.2, ...rows.map((r) => r.usd), 0.01);
 	const money = (n: number) => `$${n.toFixed(2)}`;
 	const stopped = runs.filter((r) => stopAction(r) === "addBudget");
-	const empty = rows.length === 0 && !usage.isPending;
+	// A failed read is not an empty page: it names the failure, not "set a budget".
+	const empty = rows.length === 0 && !usage.isPending && !usage.isError;
 	return (
 		<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
 			<PageHeader title={t.ui.place.crew} menu={menu} />
-			{empty ? (
+			{usage.isError ? (
+				<div className="px-4 pb-4">
+					<ErrorNotice error={usage.error} />
+				</div>
+			) : empty ? (
 				<div className="px-4 pb-4">
 					<EmptyState
 						// No budget, or budgets and no usage yet.
