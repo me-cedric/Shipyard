@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## [0.3.6]
+- El análisis de secretos, el registro y el pegado de un servidor MCP reconocen cada tipo de token de GitHub (también los de usuario, de instalación y de actualización), sea cual sea su longitud. GitHub alarga los tokens de instalación.
+
 ## [0.3.5]
 - Novedades muestra cada nota larga entera y la lista se desplaza. Antes las notas largas se montaban unas sobre otras.
 - Equipo: el nombre de una receta de dos palabras se queda en una línea.

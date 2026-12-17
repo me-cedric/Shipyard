@@ -294,9 +294,12 @@ pub fn set_watch_minutes(data: &Path, project: &str, minutes: u32) -> Result<()>
 const ALLOW_MARKERS: [&str; 2] = ["shipyard:allow-secret", "gitleaks:allow"];
 const KEY_WORDS: [&str; 6] = ["password", "passwd", "secret", "token", "api_key", "apikey"];
 /// Token shapes: a prefix and the least length of the whole token.
-const TOKEN_SHAPES: [(&str, usize, &str); 7] = [
+const TOKEN_SHAPES: [(&str, usize, &str); 10] = [
     ("ghp_", 36, "GitHub token"),
     ("gho_", 36, "GitHub token"),
+    ("ghu_", 36, "GitHub token"),
+    ("ghs_", 36, "GitHub token"),
+    ("ghr_", 36, "GitHub token"),
     ("github_pat_", 40, "GitHub token"),
     ("glpat-", 20, "GitLab token"),
     ("AKIA", 20, "AWS key id"),

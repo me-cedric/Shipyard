@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## [0.3.6]
+- L'analyse des secrets, le journal et le collage d'un serveur MCP reconnaissent chaque sorte de jeton GitHub (jetons d'utilisateur, d'installation et d'actualisation aussi), quelle que soit sa longueur. GitHub allonge les jetons d'installation.
+
 ## [0.3.5]
 - Nouveautés montre chaque longue note en entier et la liste défile. Les longues notes se chevauchaient.
 - Équipe : le nom d'une recette de deux mots reste sur une ligne.

@@ -94,4 +94,16 @@ mod tests {
         assert!(!last.message.contains("ghp_") && last.message.contains("hidden"));
         assert!(all.iter().all(|l| !l.message.contains("line 0")));
     }
+
+    #[test]
+    fn the_log_hides_each_github_token_prefix_and_a_long_installation_token() {
+        // GitHub moves its installation tokens to a longer format (about 520 characters).
+        let long = format!("ghs_{}", "a1B2c3D4e5".repeat(52));
+        for p in ["gho_", "ghu_", "ghr_"] {
+            record("info", &format!("{p}{} leaked", "a1B2c3D4e5".repeat(4))); // shipyard:allow-secret
+            assert!(lines().last().unwrap().message.contains("hidden"), "{p}");
+        }
+        record("info", &format!("token {long} leaked")); // shipyard:allow-secret
+        assert!(lines().last().unwrap().message.contains("hidden"));
+    }
 }

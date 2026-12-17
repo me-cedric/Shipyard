@@ -21,9 +21,13 @@ const SECRET_KEYS: [&str; 8] = [
     "bearer",
     "cookie",
 ];
-const SECRET_PREFIXES: [&str; 7] = [
+const SECRET_PREFIXES: [&str; 11] = [
     "sk-",
     "ghp_",
+    "gho_",
+    "ghu_",
+    "ghs_",
+    "ghr_",
     "github_pat_",
     "glpat-",
     "xox",
@@ -201,6 +205,18 @@ mod tests {
     use shipyard_http::fake::FakeHttp;
     use shipyard_secrets::MemoryStore;
     use std::sync::Arc;
+
+    #[test]
+    fn each_github_token_prefix_is_a_secret_whatever_its_length() {
+        for p in ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"] {
+            // shipyard:allow-secret
+            assert!(
+                looks_secret("value", &format!("{p}{}", "a1B2c3D4e5".repeat(52))),
+                "{p}"
+            );
+        }
+        assert!(!looks_secret("value", "ghost_story"));
+    }
 
     #[test]
     fn a_local_server_keeps_its_args_and_a_secret_in_args_is_refused() {

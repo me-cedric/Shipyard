@@ -1,5 +1,8 @@
 # Änderungsprotokoll
 
+## [0.3.6]
+- Die Geheimnissuche, das Protokoll und das Einfügen eines MCP-Servers erkennen jede Art von GitHub-Token (auch Benutzer-, Installations- und Aktualisierungs-Token), egal wie lang. GitHub macht Installations-Token länger.
+
 ## [0.3.5]
 - Neuigkeiten zeigt jede lange Notiz ganz und die Liste lässt sich scrollen. Vorher überlagerten sich die langen Notizen.
 - Team: Der Name eines Rezepts mit zwei Wörtern bleibt in einer Zeile.
