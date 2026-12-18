@@ -25,12 +25,17 @@ function OpenFacts() {
 	const needs = items.length;
 	const runs = useRuns();
 	const agents = (runs.data ?? []).filter((r) => !ENDED.includes(r.state)).length;
+	// One notice for both reads: two failures with the same words would say the same thing twice.
+	const failure = error ?? (runs.isError ? runs.error : null);
+	const retry = () => {
+		refetch();
+		if (runs.isError) void runs.refetch();
+	};
 	return (
 		<>
 			{/* A failed read is not zero: the failure shows, not a count. */}
-			{error ? (
-				<ErrorNotice error={error} onRetry={refetch} />
-			) : (
+			{failure ? <ErrorNotice error={failure} onRetry={retry} className="w-full" /> : null}
+			{error ? null : (
 				<Badge variant={needs ? "you" : "neutral"}>
 					{needs === 0
 						? w.needsNone
@@ -39,9 +44,7 @@ function OpenFacts() {
 							: format(w.needYou, { count: needs })}
 				</Badge>
 			)}
-			{runs.isError ? (
-				<ErrorNotice error={runs.error} onRetry={() => void runs.refetch()} />
-			) : (
+			{runs.isError ? null : (
 				<Badge variant={agents ? "info" : "neutral"}>
 					{agents === 0
 						? w.agentsNone

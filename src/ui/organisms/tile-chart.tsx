@@ -36,6 +36,10 @@ function tone(name: string): Status {
 	return "idle";
 }
 
+/** Literal class names, so Tailwind finds them. Segment i and row i of a spend chart share one. */
+const SWATCH = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-chart-6"];
+const swatch = (i: number) => SWATCH[i % SWATCH.length];
+
 const num = (n: string | undefined) => Number(n) || 0;
 
 /** One chart of a tile body. `names` has the name of each chart, for the accessible name. */
@@ -150,14 +154,15 @@ export function TileChart({
 					{counts.map((v, i) => (
 						<span
 							key={rows[i]?.[0] ?? i}
-							className="h-3 bg-accent"
-							style={{ width: `${(v / Math.max(total, 1)) * 100}%`, opacity: 1 - (i % 4) * 0.2 }}
+							className={`h-3 ${swatch(i)}`}
+							style={{ width: `${(v / Math.max(total, 1)) * 100}%` }}
 						/>
 					))}
 				</span>
 				<ul aria-label={name("spend")} className="flex flex-col gap-1">
-					{rows.map(([label, n]) => (
+					{rows.map(([label, n], i) => (
 						<li key={label} className="flex items-center gap-2">
+							<span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${swatch(i)}`} />
 							<span className="min-w-0 flex-1 truncate text-n-10">{label}</span>
 							<span className="font-semibold text-n-12">{n}</span>
 						</li>

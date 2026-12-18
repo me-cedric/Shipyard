@@ -8,6 +8,7 @@
 - Dashboards: Eine Kachel hat Nach oben und Nach unten. Ein Dashboard ohne Kacheln zeigt Keine Kacheln.
 - Das Liniendiagramm einer Kachel zeigt die erste und die letzte Beschriftung und den Bereich und gibt Screenreadern die Liste der Werte.
 - Dashboards: Eine Kachel behält in den Beschriftungen ihres Diagramms ganze Wörter, und die Schaltflächen einer schmalen Kachel im Bearbeitungsmodus brechen um, statt abgeschnitten zu werden.
+- Das Ausgabendiagramm einer Kachel gibt jedem Teil eine eigene Farbe, mit einem passenden Punkt neben seinem Namen.
 
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.

@@ -485,3 +485,54 @@ describe("OLED theme (themes REQ-001)", () => {
 		}
 	});
 });
+
+describe("chart colours", () => {
+	const root = block(":root");
+	const oled = block('[data-scheme="oled"]');
+	const keys = [1, 2, 3, 4, 5, 6].map((i) => `--chart-${i}`);
+	// The card (`--surface-2`) and the page (`--surface-0`): OLED keeps the dark card and has a black page.
+	const grounds = {
+		light: ["#ffffff", "#f3f4f7"],
+		dark: ["#1a1d24", "#0f1115"],
+		oled: ["#1a1d24", "#000000"],
+	};
+
+	it("defines six chart colours and exposes them to Tailwind", () => {
+		for (const k of keys) {
+			expect(pair(root, k).light, k).toMatch(/^oklch\(/);
+			expect(pair(root, k).dark, k).toMatch(/^oklch\(/);
+			expect(css, k).toContain(`--color-chart-${k.slice(-1)}: var(${k});`);
+		}
+	});
+
+	it("gives each chart colour 3:1 or more on the card and the page in Light, Dark and OLED", () => {
+		expect(decl(oled, "--chart-1")).toBeUndefined();
+		const card = (mode: keyof typeof grounds) => [
+			value(root, "--surface-2", mode),
+			...grounds[mode],
+		];
+		function value(body: string, k: string, mode: keyof typeof grounds) {
+			return pair(body, k)[mode === "light" ? "light" : "dark"];
+		}
+		for (const mode of ["light", "dark", "oled"] as const) {
+			const bgs = card(mode);
+			expect(bgs[0], `surface-2 in ${mode}`).toBe(grounds[mode][0]);
+			for (const k of keys)
+				for (const bg of bgs)
+					expect(
+						contrast(value(root, k, mode), bg as string),
+						`${k} on ${bg} in ${mode}`,
+					).toBeGreaterThanOrEqual(3);
+		}
+	});
+
+	it("keeps the six hues apart", () => {
+		const hue = (c: string) => Number(/oklch\([^)]*\s(\d+)\)/.exec(c)?.[1]);
+		const hues = keys.map((k) => hue(pair(root, k).light));
+		for (const [i, a] of hues.entries())
+			for (const b of hues.slice(i + 1)) {
+				const d = Math.abs(a - b);
+				expect(Math.min(d, 360 - d)).toBeGreaterThanOrEqual(40);
+			}
+	});
+});

@@ -187,3 +187,5 @@ State: the code of `main` is at `3cb8949f`, CI green on five jobs, the build of 
 
 - Fixed: a failed preference write reverts and shows a notice; Reset look; tile Move up and Move down; No tiles state; line chart text and hidden value list; Retry and a named failure on projects-page and the spend panel.
 - Left for later: chart colour ramp and legend, a Not needed state for onboarding steps, top-N and sort on tiles, shortcut rebinding, delete a dashboard (needs a backend command), Reset look for theme and density.
+
+- Pass 5: chart colour ramp and legend in the spend chart; one notice on the project page. Left for later: onboarding Not needed (needs a Rust prefs field, waiting for the owner), top-N and sort on tiles, shortcut rebinding, delete a dashboard (backend command).

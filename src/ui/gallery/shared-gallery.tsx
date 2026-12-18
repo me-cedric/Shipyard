@@ -348,6 +348,21 @@ export function SharedOrganisms() {
 					/>
 				</div>
 			</Row>
+			<Row name="TileChart, spend and line">
+				<div className="flex flex-wrap gap-4">
+					{(["spend", "line"] as const).map((chart) => (
+						<div key={chart} className="w-80">
+							<TileChart
+								chart={chart}
+								title="Work"
+								rows={TILE_ROWS}
+								names={CHART_NAMES}
+								barsName="Work by status"
+							/>
+						</div>
+					))}
+				</div>
+			</Row>
 			<Row name="RunGraph">
 				<RunGraph
 					label="Run steps"
