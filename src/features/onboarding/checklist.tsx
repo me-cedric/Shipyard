@@ -127,7 +127,7 @@ const loginFor = (logins: CliLogin[], remote: string | null) =>
  */
 export function useChecklist() {
 	const project = useActiveProject().data;
-	const { defaultAgent, loaded } = usePrefs();
+	const { defaultAgent, loaded, startSkipped } = usePrefs();
 	const settings = useQuery({
 		queryKey: projectKeys.settings,
 		queryFn: () => unwrap(commands.projectSettings()),
@@ -178,8 +178,12 @@ export function useChecklist() {
 		assign: items?.some((i) => i.assignee),
 		run: runs && runs.length > 0,
 	};
+	// A step that the person marked Not needed counts as done. The project and the AI tool are always needed.
+	const skipped = startSkipped.filter((id) => id !== "project" && id !== "ai");
+	for (const id of skipped) if (id in done) done[id as ItemId] = true;
 	return {
 		done,
+		skipped,
 		tool,
 		file: settings?.file,
 		missing: runners?.find((r) => r.state === "missing"),

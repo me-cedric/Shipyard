@@ -70,6 +70,7 @@ export type Prefs = Pick<
 	| "terminalDock"
 	| "panelSizes"
 	| "todaySeen"
+	| "startSkipped"
 	| "uiScale"
 	| "tray"
 	| "motion"
@@ -121,6 +122,7 @@ export const PREF_DEFAULTS: Prefs = {
 	terminalDock: "bottom",
 	panelSizes: {},
 	todaySeen: 0,
+	startSkipped: [],
 	uiScale: 16,
 	tray: true,
 	motion: "system",

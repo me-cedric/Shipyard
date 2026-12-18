@@ -99,6 +99,8 @@ export const onboardingEn = {
 			run: "Which ticket does an agent take first?",
 		},
 		skip: "Skip",
+		notNeeded: "Not needed",
+		reopen: "Reopen",
 		scope: {
 			project: "This project",
 			computer: "This computer",
@@ -238,6 +240,8 @@ export const onboardingFr: typeof onboardingEn = {
 			run: "Quel ticket un agent prend-il en premier ?",
 		},
 		skip: "Passer",
+		notNeeded: "Pas nécessaire",
+		reopen: "Rouvrir",
 		scope: {
 			project: "Ce projet",
 			computer: "Cet ordinateur",

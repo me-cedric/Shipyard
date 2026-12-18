@@ -313,6 +313,7 @@ const fresh = (): State => ({
 		terminalDock: "bottom",
 		panelSizes: {},
 		todaySeen: 0,
+		startSkipped: [],
 		uiScale: 16,
 		tray: true,
 		motion: "system",

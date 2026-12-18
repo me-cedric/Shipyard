@@ -9,6 +9,7 @@
 - El gráfico de líneas de un mosaico muestra su primera y su última etiqueta y su rango, y da a los lectores de pantalla la lista de valores.
 - Paneles: un mosaico mantiene palabras enteras en las etiquetas de su gráfico, y los botones de un mosaico estrecho en edición pasan a otra línea en vez de cortarse.
 - El gráfico de gasto de un mosaico da a cada parte su propio color, con un punto igual junto a su nombre.
+- Configuración / Inicio: un paso que no te corresponde se puede marcar como No hace falta, y Reabrir lo trae de vuelta.
 
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.

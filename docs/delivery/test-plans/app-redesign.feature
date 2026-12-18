@@ -168,6 +168,12 @@ Feature: app-redesign
     When the person opens Setup
     Then the guided start shows the issue tracker step, and the connection lives under This project only
 
+  @spec:app-redesign#REQ-024
+  Scenario: Setup scopes: A step that is not needed
+    Given a step of the guided start that does not apply to the person
+    When the person marks it Not needed
+    Then the step counts as done and shows Not needed, and Reopen needs it again
+
   @spec:app-redesign#REQ-025
   Scenario: Two colours with a meaning: Attention only for an action
     Given a page with no thing that needs the person

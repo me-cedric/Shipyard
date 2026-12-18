@@ -113,7 +113,7 @@ export function SetupStart() {
 	const { t, lang } = useI18n();
 	const s = t.onboarding.setup;
 	const state = useChecklist();
-	const { role, defaultAgent, setPrefs } = usePrefs();
+	const { role, defaultAgent, setPrefs, startSkipped } = usePrefs();
 	const { level } = useRights();
 	const avatar = usePicture("avatar").data;
 	const handle = useRightsView().data?.person.member;
@@ -167,7 +167,11 @@ export function SetupStart() {
 										{done ? <CheckIcon size={14} /> : i + 1}
 									</span>
 									{s.item[id]}
-									{done ? <span className="sr-only">{s.done}</span> : null}
+									{state.skipped.includes(id) ? (
+										<span className="ml-auto text-13 font-normal text-n-11">{s.notNeeded}</span>
+									) : done ? (
+										<span className="sr-only">{s.done}</span>
+									) : null}
 								</button>
 							</li>
 						);
@@ -197,6 +201,24 @@ export function SetupStart() {
 					) : null}
 					{/* The actions sit under the choices, not at the foot: a short window still shows them. */}
 					<div className="flex flex-wrap items-start justify-end gap-2.5">
+						{state.skipped.includes(open) ? (
+							<Button
+								className="min-h-control"
+								onClick={() => setPrefs({ startSkipped: startSkipped.filter((id) => id !== open) })}
+							>
+								{s.reopen}
+							</Button>
+						) : state.done[open] === false && open !== "project" && open !== "ai" ? (
+							<Button
+								className="min-h-control"
+								onClick={() => {
+									setPrefs({ startSkipped: [...startSkipped, open] });
+									setChosen(next ?? null);
+								}}
+							>
+								{s.notNeeded}
+							</Button>
+						) : null}
 						{next ? (
 							<Button className="min-h-control" onClick={() => setChosen(next)}>
 								{s.skip}

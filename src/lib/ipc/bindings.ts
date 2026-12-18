@@ -4342,6 +4342,8 @@ export type PrefsPatch_Deserialize = {
 	/**  Replaces the whole map, so a missing key goes back to its default size. */
 	panelSizes?: { [key in string]: number } | null,
 	todaySeen?: number | null,
+	/**  Replaces the whole list, so a missing id is a step that is needed again. */
+	startSkipped?: string[] | null,
 	uiScale?: number | null,
 	tray?: boolean | null,
 	motion?: Motion | null,
@@ -4390,6 +4392,8 @@ export type PrefsPatch_Serialize = {
 	/**  Replaces the whole map, so a missing key goes back to its default size. */
 	panelSizes: { [key in string]: number } | null,
 	todaySeen: number | null,
+	/**  Replaces the whole list, so a missing id is a step that is needed again. */
+	startSkipped: string[] | null,
 	uiScale: number | null,
 	tray: boolean | null,
 	motion: Motion | null,
@@ -4476,6 +4480,8 @@ export type Prefs_Deserialize = {
 	panelSizes?: { [key in string]: number },
 	/**  The last visit of Home / Today, in seconds since 1970. 0: never. */
 	todaySeen?: number,
+	/**  The ids of the Setup / Start steps that the person marked Not needed. */
+	startSkipped?: string[],
 	/**  The font size of the interface in pixels. It scales the text and the spacing. */
 	uiScale?: number,
 	/**  The menu bar item (the system tray) is on. */
@@ -4572,6 +4578,8 @@ export type Prefs_Serialize = {
 	panelSizes: { [key in string]: number },
 	/**  The last visit of Home / Today, in seconds since 1970. 0: never. */
 	todaySeen: number,
+	/**  The ids of the Setup / Start steps that the person marked Not needed. */
+	startSkipped: string[],
 	/**  The font size of the interface in pixels. It scales the text and the spacing. */
 	uiScale: number,
 	/**  The menu bar item (the system tray) is on. */

@@ -266,6 +266,9 @@ pub struct Prefs {
     /// The last visit of Home / Today, in seconds since 1970. 0: never.
     #[serde(default)]
     pub today_seen: u32,
+    /// The ids of the Setup / Start steps that the person marked Not needed.
+    #[serde(default)]
+    pub start_skipped: Vec<String>,
     /// The font size of the interface in pixels. It scales the text and the spacing.
     #[serde(default = "default_ui_scale")]
     pub ui_scale: u8,
@@ -373,6 +376,7 @@ impl Default for Prefs {
             terminal_dock: TerminalDock::Bottom,
             panel_sizes: BTreeMap::new(),
             today_seen: 0,
+            start_skipped: Vec::new(),
             ui_scale: default_ui_scale(),
             tray: true,
             motion: Motion::System,
@@ -426,6 +430,8 @@ pub struct PrefsPatch {
     /// Replaces the whole map, so a missing key goes back to its default size.
     pub panel_sizes: Option<BTreeMap<String, u32>>,
     pub today_seen: Option<u32>,
+    /// Replaces the whole list, so a missing id is a step that is needed again.
+    pub start_skipped: Option<Vec<String>>,
     pub ui_scale: Option<u8>,
     pub tray: Option<bool>,
     pub motion: Option<Motion>,
@@ -593,6 +599,15 @@ impl Prefs {
         }
         if let Some(t) = p.today_seen {
             self.today_seen = t;
+        }
+        if let Some(ids) = p.start_skipped {
+            let mut kept: Vec<String> = Vec::new();
+            for id in ids {
+                if !id.is_empty() && id.len() <= 40 && !kept.contains(&id) && kept.len() < 20 {
+                    kept.push(id);
+                }
+            }
+            self.start_skipped = kept;
         }
         if let Some(url) = p.release_url {
             // An empty value goes back to the default.
@@ -829,6 +844,33 @@ mod tests {
             ..Default::default()
         });
         assert!(p.panel_sizes.is_empty());
+    }
+
+    #[test]
+    fn the_steps_marked_not_needed_persist_and_stay_clean() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut p = Prefs::default();
+        assert!(p.start_skipped.is_empty());
+        p.apply(PrefsPatch {
+            start_skipped: Some(vec![
+                "codeHost".to_string(),
+                String::new(),
+                "codeHost".to_string(),
+                "team".to_string(),
+            ]),
+            ..Default::default()
+        });
+        p.save(dir.path()).unwrap();
+        assert_eq!(
+            Prefs::load(dir.path()).start_skipped,
+            vec!["codeHost".to_string(), "team".to_string()]
+        );
+        // An empty list needs every step again.
+        p.apply(PrefsPatch {
+            start_skipped: Some(Vec::new()),
+            ..Default::default()
+        });
+        assert!(p.start_skipped.is_empty());
     }
 
     #[test]

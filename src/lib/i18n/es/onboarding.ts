@@ -100,6 +100,8 @@ export const onboardingEs: typeof onboardingEn = {
 			run: "¿Qué ticket toma primero un agente?",
 		},
 		skip: "Omitir",
+		notNeeded: "No hace falta",
+		reopen: "Reabrir",
 		scope: {
 			project: "Este proyecto",
 			computer: "Este ordenador",

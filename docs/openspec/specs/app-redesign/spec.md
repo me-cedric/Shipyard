@@ -448,6 +448,12 @@ Screen: SCR-061
 - WHEN the person opens Setup
 - THEN the guided start shows the issue tracker step, and the connection lives under This project only
 
+#### Scenario: A step that is not needed
+
+- GIVEN a step of the guided start that does not apply to the person
+- WHEN the person marks it Not needed
+- THEN the step counts as done and shows Not needed, and Reopen needs it again
+
 #### Scenario: Pages from pills and rows
 
 - GIVEN the scope This project

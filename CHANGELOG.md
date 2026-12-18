@@ -9,6 +9,7 @@
 - The line chart of a tile shows its first and last label and its range, and gives screen readers the list of values.
 - Dashboards: a tile keeps whole words in its chart labels, and the buttons of a narrow tile in edit mode wrap instead of being cut off.
 - The spend chart of a tile gives each part its own colour, with a matching dot beside its name.
+- Setup / Start: a step that does not apply to you can be marked Not needed, and Reopen brings it back.
 
 ## [0.3.7]
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.

@@ -35,6 +35,43 @@ describe("Setup / Start", () => {
 		expect(list.getByRole("button", { name: s.item.forge })).toHaveTextContent(`5${s.item.forge}`);
 	});
 
+	it("marks a step Not needed, moves on, and Reopen brings it back", async () => {
+		const user = userEvent.setup();
+		await noTracker();
+		mountApp("/setup/start");
+		await screen.findByRole("heading", { level: 2, name: s.question.tracker });
+		await user.click(screen.getByRole("button", { name: s.notNeeded }));
+		// The step shows Not needed and counts as done: the page opens on the next step to do.
+		await waitFor(() => expect(mockState().prefs.startSkipped).toEqual(["tracker"]));
+		const list = await steps();
+		await waitFor(() =>
+			expect(list.getByRole("button", { name: new RegExp(s.item.tracker) })).toHaveTextContent(
+				s.notNeeded,
+			),
+		);
+		expect(screen.queryByRole("heading", { level: 2, name: s.question.tracker })).toBeNull();
+		// The skipped step opens on Reopen, and Reopen needs the step again.
+		await user.click(list.getByRole("button", { name: new RegExp(s.item.tracker) }));
+		await user.click(await screen.findByRole("button", { name: s.reopen }));
+		await waitFor(() => expect(mockState().prefs.startSkipped).toEqual([]));
+		await waitFor(() =>
+			expect(
+				within(screen.getByRole("list", { name: s.title })).getByRole("button", {
+					name: new RegExp(s.item.tracker),
+				}),
+			).not.toHaveTextContent(s.notNeeded),
+		);
+	});
+
+	it("never offers Not needed on the project or the AI tool", async () => {
+		const user = userEvent.setup();
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		mountApp("/setup/start");
+		const list = await steps();
+		await user.click(list.getByRole("button", { name: new RegExp(`^1?${s.item.ai}`) }));
+		expect(screen.queryByRole("button", { name: s.notNeeded })).toBeNull();
+	});
+
 	it("shows the issue tracker step of a project with no issue tracker, and opens the form of This project", async () => {
 		const user = userEvent.setup();
 		await noTracker();
