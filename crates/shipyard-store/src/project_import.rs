@@ -353,6 +353,7 @@ pub fn dashboard(v: &Value, fallback: &str) -> (knowledge::Dashboard, Vec<String
             h: n("h", 3).max(1),
             title: String::new(),
             chart: String::new(),
+            limit: 0,
         });
     }
     let title = Some(text(v, "name"))

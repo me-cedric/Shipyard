@@ -154,7 +154,7 @@ A deck that is written in Markdown has Edit, Export PDF and Speaker notes. A spe
 
 Dashboards shows one dashboard at a time; the switch at the top of the page picks it. Its tiles are read only. Edit opens the edit page of the dashboard, Export the report opens Reports, and Build a dashboard for me hands a prepared request to the assistant. New dashboard is in the More menu. More numbers links to Crew / Spend, Flow / Health and Plan. The tiles that you pin show at the top of Dashboards. A tile whose source is off says so.
 
-The edit page has the address `/library/dashboards/<name>/edit`, the link Dashboards back, Rename and Done. Add a tile shows one chip for each kind of tile. Each tile has a drag handle, Settings and Remove; Move left, Move right and the size are in Settings. Show as table gives the numbers behind a chart.
+The edit page has the address `/library/dashboards/<name>/edit`, the link Dashboards back, Rename, Delete dashboard and Done. Delete dashboard asks once, removes the file and makes no commit; a file that changed since you opened it stays. Add a tile shows one chip for each kind of tile. Each tile has a drag handle, Settings and Remove; Move left, Move right, Move up, Move down, the size and Rows shown (3, 5, 10, 20 or All) are in Settings. Show as table gives the numbers behind a chart.
 
 Build a tile for me asks an agent to propose a tile from your words. You do not need to know the kinds of tiles.
 

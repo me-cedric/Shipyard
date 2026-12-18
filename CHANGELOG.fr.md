@@ -11,6 +11,7 @@
 - Le graphique de dépenses d'une tuile donne à chaque part sa propre couleur, avec un point assorti à côté de son nom.
 - Configuration / Démarrage : une étape qui ne vous concerne pas peut être marquée Pas nécessaire, et Rouvrir la ramène.
 - Tableaux de bord : Supprimer le tableau de bord, sur la page de modification, retire le fichier après une question. Un fichier modifié depuis votre ouverture reste en place.
+- Tableaux de bord : une tuile a Lignes affichées dans ses réglages (3, 5, 10, 20 ou Toutes). Le graphique garde les plus grandes lignes et indique que des lignes sont tronquées.
 
 ## [0.3.7]
 - L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.

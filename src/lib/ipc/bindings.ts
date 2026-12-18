@@ -7021,6 +7021,8 @@ export type Tile_Deserialize = {
 	title?: string,
 	/**  The chart kind of the tile (`shipyard_core::tile::CHARTS`). Empty: the default chart of its kind. */
 	chart?: string,
+	/**  The most rows that a chart shows (REQ-023). Zero: all of them. */
+	limit?: number,
 };
 
 export type Tile_Serialize = {
@@ -7034,6 +7036,8 @@ export type Tile_Serialize = {
 	title?: string,
 	/**  The chart kind of the tile (`shipyard_core::tile::CHARTS`). Empty: the default chart of its kind. */
 	chart?: string,
+	/**  The most rows that a chart shows (REQ-023). Zero: all of them. */
+	limit?: number,
 };
 
 /**  A time entry that a person wrote (REQ-020, REQ-021). */

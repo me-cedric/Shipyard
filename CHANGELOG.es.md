@@ -11,6 +11,7 @@
 - El gráfico de gasto de un mosaico da a cada parte su propio color, con un punto igual junto a su nombre.
 - Configuración / Inicio: un paso que no te corresponde se puede marcar como No hace falta, y Reabrir lo trae de vuelta.
 - Paneles: Eliminar el panel, en la página de edición, quita el archivo tras una pregunta. Un archivo que cambió desde que lo abriste se queda.
+- Paneles: un mosaico tiene Filas mostradas en sus ajustes (3, 5, 10, 20 o Todas). El gráfico conserva las filas más grandes e indica que se cortaron filas.
 
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.

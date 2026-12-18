@@ -61,6 +61,40 @@ describe("Knowledge / Dashboards", () => {
 		expect(rows).toHaveLength(work.rows.length + 1);
 	});
 
+	it("keeps only the top rows of a chart when the tile has a limit, and says that rows are cut", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		const all = await unwrap(commands.dashboardTile("questions"));
+		expect(all.rows.length).toBeGreaterThan(1);
+		const d = await unwrap(commands.dashboardGetOne("team"));
+		const tiles = d.value.tiles.map((x) => (x.kind === "questions" ? { ...x, limit: 1 } : x));
+		await unwrap(commands.dashboardSaveOne("team", { ...d.value, tiles }, d.stamp));
+		await mountKnowledge("dashboards");
+		const t = await tile("Questions");
+		const bars = await t.findByRole("list", { name: /chart/ });
+		expect(within(bars).getAllByRole("listitem")).toHaveLength(1);
+		expect(t.getByText("Cut")).toBeInTheDocument();
+	});
+
+	it("sets the rows shown of a tile in its settings and keeps no limit for All", async () => {
+		const user = userEvent.setup();
+		await mountEdit();
+		const saved = async () => (await unwrap(commands.dashboardGetOne("team"))).value.tiles;
+		await user.click(await screen.findByRole("button", { name: "Tile settings Questions" }));
+		const panel = within(await screen.findByRole("complementary", { name: "Tile settings" }));
+		await user.click(panel.getByRole("combobox", { name: "Rows shown" }));
+		await user.click(await screen.findByRole("option", { name: "5" }));
+		await user.click(panel.getByRole("button", { name: "Save" }));
+		await waitFor(async () =>
+			expect((await saved()).find((x) => x.kind === "questions")?.limit).toBe(5),
+		);
+		await user.click(panel.getByRole("combobox", { name: "Rows shown" }));
+		await user.click(await screen.findByRole("option", { name: "All" }));
+		await user.click(panel.getByRole("button", { name: "Save" }));
+		await waitFor(async () =>
+			expect((await saved()).find((x) => x.kind === "questions")?.limit ?? 0).toBe(0),
+		);
+	});
+
 	it("keeps a tile whose source is off visible, greyed, with the name of its source", async () => {
 		await mountKnowledge("dashboards");
 		const quality = await screen.findByRole("region", { name: "Quality" });

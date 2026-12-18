@@ -81,8 +81,11 @@ export function Tile({
 	lead,
 	edit,
 	chart,
+	limit,
 }: {
 	kind: string;
+	/** The most rows that the chart shows. Zero or none: all of them. */
+	limit?: number;
 	/** The chart kind that the tile names. Empty: the default chart of its data kind. */
 	chart?: string;
 	/** A name that a person gave the tile. */
@@ -106,10 +109,15 @@ export function Tile({
 			: kind === "questions"
 				? (t.specs.page.state as Record<string, string>)
 				: null;
-	const data =
+	const named =
 		raw && words
 			? { ...raw, rows: raw.rows.map(([state = "", ...rest]) => [words[state] ?? state, ...rest]) }
 			: raw;
+	// The rows come largest first: a limit keeps the top of them and says that rows are cut.
+	const data =
+		named && limit && named.rows.length > limit
+			? { ...named, rows: named.rows.slice(0, limit), cut: true }
+			: named;
 	const { pinned, toggle } = usePins();
 	const name = useTileName(kind);
 	const p = pin ? { ...pin, kind, ...(person ? { person } : {}) } : null;
@@ -197,6 +205,7 @@ function TileSettings({ slug, id }: { slug: string; id: string }) {
 	const [w, setW] = useState(String(tile?.w ?? 4));
 	const [h, setH] = useState(String(tile?.h ?? 3));
 	const [chart, setChart] = useState(tile?.chart || (tile ? defaultChart(tile.kind) : "bars"));
+	const [limit, setLimit] = useState(String(tile?.limit ?? 0));
 	const [failure, setFailure] = useState<unknown>(null);
 	const f = useI18n().t.library.fn;
 	if (!view || !tile) return null;
@@ -230,6 +239,7 @@ function TileSettings({ slug, id }: { slug: string; id: string }) {
 										x: Math.min(x.x, COLUMNS - width),
 										// The default chart of the kind is kept as no chart: it follows the kind.
 										chart: chart === defaultChart(x.kind) ? "" : chart,
+										limit: Number(limit),
 									}
 								: x,
 						),
@@ -254,6 +264,16 @@ function TileSettings({ slug, id }: { slug: string; id: string }) {
 				value={chart}
 				onValueChange={setChart}
 				items={CHARTS.map((c) => ({ value: c, label: f.charts[c] }))}
+			/>
+			<Select
+				caption
+				label={f.dashboards.rows}
+				value={limit}
+				onValueChange={setLimit}
+				items={[
+					{ value: "0", label: f.dashboards.rowsAll },
+					...[3, 5, 10, 20].map((n) => ({ value: String(n), label: String(n) })),
+				]}
 			/>
 			<ErrorNotice error={failure} />
 			<div className="flex flex-wrap gap-2">
@@ -469,6 +489,7 @@ function DashboardView({ slug }: { slug: string }) {
 							kind={x.kind}
 							title={x.title}
 							chart={x.chart}
+							limit={x.limit}
 							person={isTrackerTile(x.kind) ? who : null}
 							keys={keys}
 							pin={{ slug, id: x.id }}
@@ -802,6 +823,7 @@ export function DashboardEdit() {
 								kind={x.kind}
 								title={x.title}
 								chart={x.chart}
+								limit={x.limit}
 								pin={{ slug, id: x.id }}
 								edit={!locked}
 								lead={locked ? null : GRIP}

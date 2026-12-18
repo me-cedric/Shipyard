@@ -633,6 +633,7 @@ export function dashboardSave(
 	for (const t of tiles) {
 		if (!TILES.includes(t.kind)) throw `unknown tile: ${t.kind}`;
 		if (t.chart && !CHARTS.includes(t.chart)) throw `unknown chart: ${t.chart}`;
+		if ((t.limit ?? 0) > 50) throw "a tile shows at most 50 rows";
 		if (ids.has(t.id)) throw `tile id used twice: ${t.id}`;
 		ids.add(t.id);
 	}

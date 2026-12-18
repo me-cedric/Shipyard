@@ -333,7 +333,17 @@ pub struct Tile {
     /// The chart kind of the tile (`shipyard_core::tile::CHARTS`). Empty: the default chart of its kind.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub chart: String,
+    /// The most rows that a chart shows (REQ-023). Zero: all of them.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub limit: u32,
 }
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// The most rows that a tile can be cut to.
+const MAX_LIMIT: u32 = 50;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(default)]
@@ -365,6 +375,9 @@ pub fn dashboard_text(d: &Dashboard) -> Result<String> {
             return Err(format!("unknown tile: {}", t.kind).into());
         }
         shipyard_core::tile::check_chart(&t.chart)?;
+        if t.limit > MAX_LIMIT {
+            return Err(format!("a tile shows at most {MAX_LIMIT} rows").into());
+        }
         if seen.insert(&t.id, ()).is_some() {
             return Err(format!("tile id used twice: {}", t.id).into());
         }

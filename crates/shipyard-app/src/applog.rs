@@ -81,8 +81,12 @@ pub async fn debug_log(app: tauri::AppHandle) -> Api<Vec<LogLine>> {
 mod tests {
     use super::*;
 
+    /// The log is one list for the whole process: a test that reads its last line runs alone.
+    static ONE_AT_A_TIME: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     #[test]
     fn the_log_is_capped_and_hides_a_secret() {
+        let _alone = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
         for i in 0..CAP + 10 {
             record("info", &format!("line {i}"));
         }
@@ -97,6 +101,7 @@ mod tests {
 
     #[test]
     fn the_log_hides_each_github_token_prefix_and_a_long_installation_token() {
+        let _alone = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
         // GitHub moves its installation tokens to a longer format (about 520 characters).
         let long = format!("ghs_{}", "a1B2c3D4e5".repeat(52));
         for p in ["gho_", "ghu_", "ghr_"] {

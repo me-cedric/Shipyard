@@ -170,6 +170,12 @@ Feature: knowledge
     Then the file stays and the page says that the file changed
 
   @spec:knowledge#REQ-023
+  Scenario: Tiles: Top rows
+    Given a chart tile with five rows
+    When a person sets the rows shown to 3
+    Then the chart shows the three largest rows and the tile says that rows are cut
+
+  @spec:knowledge#REQ-023
   Scenario: Tiles: Table view
     Given a chart tile
     When a person chooses Show as table

@@ -12,6 +12,8 @@ export const libraryFnEn = {
 	},
 	dashboards: {
 		chart: "Chart",
+		rows: "Rows shown",
+		rowsAll: "All",
 		pinToday: "Pin to Today",
 		unpinToday: "Unpin from Today",
 		release: "Release",
@@ -71,6 +73,8 @@ export const libraryFnFr: typeof libraryFnEn = {
 	},
 	dashboards: {
 		chart: "Graphique",
+		rows: "Lignes affichées",
+		rowsAll: "Toutes",
 		pinToday: "Épingler à Aujourd'hui",
 		unpinToday: "Retirer d'Aujourd'hui",
 		release: "Version",

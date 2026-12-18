@@ -11,6 +11,7 @@
 - Das Ausgabendiagramm einer Kachel gibt jedem Teil eine eigene Farbe, mit einem passenden Punkt neben seinem Namen.
 - Einrichtung / Start: Ein Schritt, der nicht auf Sie zutrifft, lässt sich als Nicht nötig markieren, und Wieder öffnen holt ihn zurück.
 - Dashboards: Dashboard löschen auf der Bearbeitungsseite entfernt die Datei nach einer Rückfrage. Eine Datei, die sich seit dem Öffnen geändert hat, bleibt erhalten.
+- Dashboards: Eine Kachel hat in ihren Einstellungen Angezeigte Zeilen (3, 5, 10, 20 oder Alle). Das Diagramm behält die größten Zeilen und sagt, dass Zeilen abgeschnitten sind.
 
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.

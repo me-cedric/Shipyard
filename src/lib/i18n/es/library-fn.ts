@@ -13,6 +13,8 @@ export const libraryFnEs: typeof libraryFnEn = {
 	},
 	dashboards: {
 		chart: "Gráfico",
+		rows: "Filas mostradas",
+		rowsAll: "Todas",
 		pinToday: "Fijar en Hoy",
 		unpinToday: "Quitar de Hoy",
 		release: "Versión",

@@ -11,6 +11,7 @@
 - The spend chart of a tile gives each part its own colour, with a matching dot beside its name.
 - Setup / Start: a step that does not apply to you can be marked Not needed, and Reopen brings it back.
 - Dashboards: Delete dashboard on the edit page removes the file after one question. A file that changed since you opened it stays.
+- Dashboards: a tile has Rows shown in its settings (3, 5, 10, 20 or All). The chart keeps the largest rows and says that rows are cut.
 
 ## [0.3.7]
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.

@@ -130,6 +130,7 @@ fn a_dashboard_round_trips_and_checks_its_tiles() {
         h: 3,
         title: String::new(),
         chart: String::new(),
+        limit: 0,
     };
     let d = Dashboard {
         title: "Team".into(),
@@ -146,6 +147,15 @@ fn a_dashboard_round_trips_and_checks_its_tiles() {
     assert_eq!(parse_dashboard(&text).unwrap().value, lined);
     lined.tiles[1].chart = "pie".into();
     assert!(dashboard_text(&lined).is_err());
+    // A limit of rows is kept in the file when it is set, and a limit over 50 is refused.
+    assert!(!dashboard_text(&d).unwrap().contains("limit"));
+    let mut cut = d.clone();
+    cut.tiles[0].limit = 5;
+    let text = dashboard_text(&cut).unwrap();
+    assert!(text.contains("limit: 5"));
+    assert_eq!(parse_dashboard(&text).unwrap().value, cut);
+    cut.tiles[0].limit = 51;
+    assert!(dashboard_text(&cut).is_err());
     assert!(
         dashboard_text(&Dashboard {
             tiles: vec![tile("a", "nope")],

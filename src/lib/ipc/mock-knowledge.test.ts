@@ -120,6 +120,10 @@ describe("mock knowledge", () => {
 		await expect(unwrap(commands.dashboardGetOne("../x"))).rejects.toMatchObject({
 			details: expect.stringMatching(/not a dashboard name/),
 		});
+		const cut = { ...moved, tiles: moved.tiles.map((t) => ({ ...t, limit: 51 })) };
+		await expect(unwrap(commands.dashboardSaveOne("team", cut, null))).rejects.toMatchObject({
+			details: expect.stringContaining("at most 50 rows"),
+		});
 	});
 
 	it("deletes a dashboard with its stamp and keeps a file that changed or is newer", async () => {

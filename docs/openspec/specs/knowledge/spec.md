@@ -347,7 +347,12 @@ Knowledge / Dashboards SHALL show a dashboard as a grid of tiles. A dashboard SH
 
 ### Requirement: REQ-023 Tiles
 
-A tile SHALL read data that the project already holds and draw it. The sources SHALL include work items, runs, questions, specs, quality reports, impact reports and estimates. Show as table SHALL give the numbers behind any chart. A tile with a cut answer SHALL say so.
+A tile SHALL read data that the project already holds and draw it. The sources SHALL include work items, runs, questions, specs, quality reports, impact reports and estimates. Show as table SHALL give the numbers behind any chart. A tile with a cut answer SHALL say so. A person SHALL set the most rows that a chart shows, from 3 to 20 or all, and the tile SHALL keep the rows with the largest counts and say that rows are cut.
+
+#### Scenario: Top rows
+- GIVEN a chart tile with five rows
+- WHEN a person sets the rows shown to 3
+- THEN the chart shows the three largest rows and the tile says that rows are cut
 
 #### Scenario: Table view
 - GIVEN a chart tile

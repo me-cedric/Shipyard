@@ -1942,6 +1942,7 @@ mod tests {
             h: 3,
             title: String::new(),
             chart: "line".into(),
+            limit: 0,
         });
         dashboard_save(&s, "lined", &lined, None).unwrap();
         assert_eq!(
@@ -1949,6 +1950,16 @@ mod tests {
             "line"
         );
         lined.tiles[0].chart = "pie".into();
+        assert!(dashboard_save(&s, "lined", &lined, None).is_err());
+        // The limit of rows is kept in the file; a limit over 50 is refused.
+        lined.tiles[0].chart = "line".into();
+        lined.tiles[0].limit = 5;
+        dashboard_save(&s, "lined", &lined, None).unwrap();
+        assert_eq!(
+            dashboard_get(&s, "lined").unwrap().loaded.value.tiles[0].limit,
+            5
+        );
+        lined.tiles[0].limit = 51;
         assert!(dashboard_save(&s, "lined", &lined, None).is_err());
         let log = Command::new("git")
             .arg("-C")
