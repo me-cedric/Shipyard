@@ -6,15 +6,6 @@
         "--tool-profile=analysis"
       ]
     },
-    "chrome-devtools": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@1.11.0",
-        "--no-usage-statistics",
-        "--no-performance-crux"
-      ]
-    },
     "playwright": {
       "command": "npx",
       "args": [

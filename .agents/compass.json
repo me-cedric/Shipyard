@@ -29,5 +29,10 @@
     "interface-polish",
     "vercel-web"
   ],
-  "schema": "shipyard-delivery"
+  "schema": "shipyard-delivery",
+  "providers": [
+    "claude",
+    "codex",
+    "copilot"
+  ]
 }
