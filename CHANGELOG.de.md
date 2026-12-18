@@ -15,6 +15,7 @@
 - Das Etikett Geänderte Dateien oben ist blau, nicht orange. Orange steht für das, was auf Sie wartet.
 - Eine vorgeschlagene Entscheidung ohne Entscheider zeigt keinen Autor, keine verirrte Klammer mehr. Die Sammelbearbeitung der Schätzungen zeigt Ausgewählte Aufgaben: 1.
 - Die Zeile Was das schreibt, im Codex-Vertrauenshinweis, zeigt einen Pfeil und wirkt so als aufklappbare Zeile.
+- Einrichtung / Ich hat die Schaltfläche Aussehen zurücksetzen. Sie stellt Thema, Dichte, Kontrast, Textgröße und Akzentfarbe wieder her. Sie erscheint nur, wenn einer davon abweicht.
 
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.

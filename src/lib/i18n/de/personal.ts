@@ -106,6 +106,7 @@ export const personalDe: typeof personalEn = {
 		look: "Aussehen",
 		density: "Dichte",
 		comfortable: "Komfortabel",
+		resetLook: "Aussehen zurücksetzen",
 		picture: "Mein Bild",
 		updates: "Updates",
 		tools: "Werkzeuge",

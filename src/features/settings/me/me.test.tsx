@@ -148,3 +148,22 @@ describe("language switch (shell REQ-011)", () => {
 		expect(nav.getAllByRole("link")).toHaveLength(7);
 	});
 });
+
+describe("Settings / Me reset look", () => {
+	it("shows no Reset look while the look is the default", async () => {
+		mountApp("/setup/me");
+		await screen.findByRole("combobox", { name: "My role view" });
+		expect(screen.queryByRole("button", { name: "Reset look" })).toBeNull();
+	});
+
+	it("puts the defaults back when the look differs", async () => {
+		const user = userEvent.setup();
+		mockState().prefs.density = "compact";
+		mockState().prefs.uiScale = 18;
+		mountApp("/setup/me");
+		await user.click(await screen.findByRole("button", { name: "Reset look" }));
+		await waitFor(() => expect(mockState().prefs.density).toBe("default"));
+		expect(mockState().prefs.uiScale).toBe(16);
+		await waitFor(() => expect(screen.queryByRole("button", { name: "Reset look" })).toBeNull());
+	});
+});

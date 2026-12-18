@@ -112,7 +112,7 @@ Attach a file shows the file in the file manager, beside the text of your feedba
 Me holds your own settings. They apply in every project.
 
 - Theme: Light, Dark, OLED, System, "System, OLED when dark" or a theme that you imported. Theme files imports a theme with a preview, and exports the current theme; see the Theming page.
-- Density, contrast, text size and role.
+- Density, contrast, text size and role. Reset look puts back the theme, the density, the contrast, the text size and the accent.
 - Language: English, French, German, Spanish or a language that you imported. Language files imports a language file: Shipyard lists each fault, or shows how many texts it translates before Add. Export English writes every text in English, as the start of a new language: change the code, the name and the texts. A text that a language file does not translate shows in English, and Mark untranslated text shows each one with a mark.
 - Motion: As the system or Reduce. The system setting or Reduce stops every animation.
 - Focus ring: With the keyboard or Always, 2 or 3 px wide. A preview beside them shows the choice at once.

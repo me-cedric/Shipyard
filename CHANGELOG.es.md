@@ -15,6 +15,7 @@
 - La etiqueta Archivos modificados, arriba, es azul y no naranja. El naranja es para lo que te espera.
 - Una decisión propuesta sin responsable no muestra autor, ya no un corchete suelto. La edición en bloque de Estimaciones dice Tareas seleccionadas: 1.
 - La línea Qué escribe, en el aviso de confianza de Codex, muestra una flecha: se lee como una línea que se abre.
+- Configuración / Yo tiene un botón Restablecer el aspecto. Devuelve el tema, la densidad, el contraste, el tamaño del texto y el acento. Solo aparece cuando uno de ellos es distinto.
 
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.

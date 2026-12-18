@@ -15,6 +15,7 @@
 - Le tag Fichiers modifiés, en haut, est bleu et non orange. L'orange est pour ce qui vous attend.
 - Une décision proposée sans décideur n'affiche pas d'auteur, plus de crochet perdu. La modification groupée des Estimations indique Tâches sélectionnées : 1.
 - La ligne Ce que cela écrit, sur l'avis de confiance Codex, affiche un chevron : elle se lit comme une ligne qui s'ouvre.
+- Configuration / Moi a un bouton Réinitialiser l'apparence. Il remet le thème, la densité, le contraste, la taille du texte et la couleur d'accent. Il n'apparaît que si l'un d'eux diffère.
 
 ## [0.3.7]
 - L'assistant demande de se connecter, avec un bouton Se connecter, quand son outil IA est déconnecté. Avant, le message échouait après l'envoi.

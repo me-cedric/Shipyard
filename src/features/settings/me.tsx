@@ -5,7 +5,7 @@ import { useSignOut } from "@/features/shell/sign-out";
 import { format, LANGS, useI18n } from "@/lib/i18n";
 import { commands, type EventSource, unwrap } from "@/lib/ipc";
 import { logError } from "@/lib/log";
-import { type Overridable, ROLES, type Role, usePrefs } from "@/lib/prefs";
+import { type Overridable, PREF_DEFAULTS, ROLES, type Role, usePrefs } from "@/lib/prefs";
 import { useRightsView } from "@/lib/rights";
 import { useShell } from "@/lib/shell";
 import { useTeam } from "@/lib/work";
@@ -29,6 +29,16 @@ import { ValueSelect } from "./me/value-select";
 import { ThemeCard, ThemeFiles } from "./themes";
 
 /** Where the update check reads the latest release. It saves when the field loses focus. */
+/** What Reset look puts back: the theme, the density, the contrast, the text size and the accent. */
+const LOOK_DEFAULTS = {
+	theme: PREF_DEFAULTS.theme,
+	customTheme: PREF_DEFAULTS.customTheme,
+	density: PREF_DEFAULTS.density,
+	contrast: PREF_DEFAULTS.contrast,
+	uiScale: PREF_DEFAULTS.uiScale,
+	accent: PREF_DEFAULTS.accent,
+};
+
 function ReleaseUrl() {
 	const { t } = useI18n();
 	const [url, setUrl] = useState("");
@@ -187,6 +197,9 @@ export function Me({ permissions = false }: { permissions?: boolean }) {
 	const { density, contrast, role, overridden, setPrefs, promptLang, diagramFormat, uiScale } =
 		prefs;
 	const roles: Role[] = ["none", ...ROLES];
+	const looksChanged = (Object.keys(LOOK_DEFAULTS) as (keyof typeof LOOK_DEFAULTS)[]).some(
+		(k) => prefs[k] !== LOOK_DEFAULTS[k],
+	);
 	const avatar = usePicture("avatar").data;
 	const me = useRightsView().data?.person;
 	const handle = me?.member;
@@ -297,6 +310,11 @@ export function Me({ permissions = false }: { permissions?: boolean }) {
 								onValueChange={(v) => setPrefs({ uiScale: v })}
 							/>
 						</SetupRow>
+						{looksChanged ? (
+							<SetupRow label={s.resetLook}>
+								<Button onClick={() => setPrefs(LOOK_DEFAULTS)}>{s.resetLook}</Button>
+							</SetupRow>
+						) : null}
 						<SetupRow id="avatar" label={s.picture}>
 							<PictureField which="avatar" label={t.extras.picture.avatar} person={name} />
 						</SetupRow>
