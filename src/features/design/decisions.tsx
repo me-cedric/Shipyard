@@ -80,8 +80,8 @@ function Answer({
 }
 
 /** The first name of `decision-makers` in the front matter, or null. */
-function proposer(text: string): string | null {
-	const m = /^decision-makers:\s*\[?\s*([^,\]\n]+)/m.exec(text);
+export function proposer(text: string): string | null {
+	const m = /^decision-makers:\s*\[?\s*([^,[\]\n]+)/m.exec(text);
 	const name = m?.[1]?.trim().replace(/^["']|["']$/g, "");
 	return name ? name.charAt(0).toUpperCase() + name.slice(1) : null;
 }

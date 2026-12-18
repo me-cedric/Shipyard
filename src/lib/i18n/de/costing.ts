@@ -90,7 +90,7 @@ export const costingDe: typeof costingEn = {
 		removeAssumption: "Entfernen: {text}",
 		bothEnds: "Best Case und Worst Case setzen, oder keines von beiden",
 		many: "Viele Aufgaben auf einmal",
-		manySelected: "{count} Aufgaben ausgewählt",
+		manySelected: "Ausgewählte Aufgaben: {count}",
 		thisSheet: "Diese Tabelle",
 		sheetCopy: "Kopie der Tabelle",
 		sheetFreeze: "Änderungen vorerst stoppen",

@@ -12,6 +12,8 @@
 - Configuración / Inicio: un paso que no te corresponde se puede marcar como No hace falta, y Reabrir lo trae de vuelta.
 - Paneles: Eliminar el panel, en la página de edición, quita el archivo tras una pregunta. Un archivo que cambió desde que lo abriste se queda.
 - Paneles: un mosaico tiene Filas mostradas en sus ajustes (3, 5, 10, 20 o Todas). El gráfico conserva las filas más grandes e indica que se cortaron filas.
+- La etiqueta Archivos modificados, arriba, es azul y no naranja. El naranja es para lo que te espera.
+- Una decisión propuesta sin responsable no muestra autor, ya no un corchete suelto. La edición en bloque de Estimaciones dice Tareas seleccionadas: 1.
 
 ## [0.3.7]
 - El asistente pide iniciar sesión, con un botón Iniciar sesión, cuando su herramienta de IA está desconectada. Antes el mensaje fallaba después de enviarlo.

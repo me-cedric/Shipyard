@@ -444,7 +444,7 @@ describe("Plan / Estimates", () => {
 
 		await user.click(await screen.findByRole("checkbox", { name: "Select Token API" }));
 		await user.click(screen.getByRole("checkbox", { name: "Select Login form" }));
-		const bulk = within(screen.getByRole("region", { name: "2 tasks selected" }));
+		const bulk = within(screen.getByRole("region", { name: "Tasks selected: 2" }));
 		expect(bulk.getByRole("heading", { name: "Many tasks at once" })).toBeInTheDocument();
 		await user.type(bulk.getByRole("textbox", { name: "Set role" }), "backend");
 		await user.click(bulk.getByRole("button", { name: "Apply" }));
@@ -468,7 +468,7 @@ describe("Plan / Estimates", () => {
 		);
 		// The selection shows on the page of one task too.
 		await user.click(await button("Export endpoint"));
-		expect(await screen.findByRole("region", { name: "2 tasks selected" })).toBeInTheDocument();
+		expect(await screen.findByRole("region", { name: "Tasks selected: 2" })).toBeInTheDocument();
 		await idle(router);
 	});
 
@@ -574,7 +574,7 @@ describe("Plan / Estimates", () => {
 		await more(user, "Search and select");
 		tall(await screen.findByRole("textbox", { name: "Search" }));
 		await user.click(await screen.findByRole("checkbox", { name: "Select Token API" }));
-		const bulk = within(screen.getByRole("region", { name: "1 tasks selected" }));
+		const bulk = within(screen.getByRole("region", { name: "Tasks selected: 1" }));
 		tall(bulk.getByRole("textbox", { name: "Set role" }));
 		for (const name of ["Apply", "Delete", "Clear selection"])
 			tall(bulk.getByRole("button", { name }));

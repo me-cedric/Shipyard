@@ -90,7 +90,7 @@ export const costingEs: typeof costingEn = {
 		removeAssumption: "Quitar: {text}",
 		bothEnds: "Indica Mejor y Peor, o ninguno de los dos",
 		many: "Muchas tareas a la vez",
-		manySelected: "{count} tareas seleccionadas",
+		manySelected: "Tareas seleccionadas: {count}",
 		thisSheet: "Esta hoja",
 		sheetCopy: "Copia de la hoja",
 		sheetFreeze: "Detener los cambios por ahora",

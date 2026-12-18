@@ -4,7 +4,7 @@ import { vi } from "vitest";
 import { parseFlows } from "@/lib/design";
 import { mockState } from "@/lib/ipc/mock";
 import { Api } from "./api";
-import { Decisions } from "./decisions";
+import { Decisions, proposer } from "./decisions";
 import { FlowMatrixPage, Flows } from "./flows";
 import { mountDesign } from "./harness";
 
@@ -350,5 +350,14 @@ describe("Design in French", () => {
 		expect(await screen.findByRole("button", { name: "Nouvelle décision" })).toBeInTheDocument();
 		expect(await row(/Ship a browser mock/)).toHaveTextContent("Vous attend");
 		expect(screen.getByRole("list", { name: "Décisions" })).toBeInTheDocument();
+	});
+
+	it("reads the proposer of a decision from the front matter, and none from an empty list", () => {
+		const doc = (line: string) => `---\nstatus: proposed\n${line}\n---\n# Use queues\n`;
+		expect(proposer(doc("decision-makers: [ada, bo]"))).toBe("Ada");
+		expect(proposer(doc('decision-makers: ["grace"]'))).toBe("Grace");
+		expect(proposer(doc("decision-makers: []"))).toBeNull();
+		expect(proposer(doc("decision-makers: [ ]"))).toBeNull();
+		expect(proposer(doc("date: 2026-10-30"))).toBeNull();
 	});
 });

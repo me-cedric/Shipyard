@@ -32,7 +32,8 @@ export function syncState(
 	if (changed)
 		return {
 			text: format(t.count, { name: t.shell.changedFiles, count: changed }),
-			tone: "warning",
+			// Work that waits is not a call to act: the attention colour is for a person who must answer.
+			tone: "info",
 		};
 	if (!changes.upstream) return { text: t.forge.mark.noRemote, tone: "neutral" };
 	if (changes.behind)
@@ -103,9 +104,7 @@ export function SyncMark({
 						className="flex w-88 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-lg border border-n-6 bg-surface-3 p-4 text-ui shadow-3"
 					>
 						{/* The link below says the same words when the state is the changed files. */}
-						{state && !(seesCode && state.tone === "warning") ? (
-							<p className="font-semibold">{state.text}</p>
-						) : null}
+						{state && !(seesCode && changed) ? <p className="font-semibold">{state.text}</p> : null}
 						{seesCode && changed ? (
 							// The count of changed files. A click opens the changes.
 							<Link to="/code/now" className={linkClass} onClick={() => setOpen(false)}>
