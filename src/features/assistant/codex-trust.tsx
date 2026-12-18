@@ -3,8 +3,28 @@ import { type ReactNode, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { commands, unwrap } from "@/lib/ipc";
 import { Button } from "@/ui/atoms/button";
+import { ChevronDownIcon } from "@/ui/icons";
 import { AttentionCard } from "@/ui/molecules/attention-card";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
+
+/** Names what the click writes. The chevron shows that the line opens. */
+function Writes(): ReactNode {
+	const { t } = useI18n();
+	return (
+		<details className="group text-13 text-n-11">
+			<summary className="flex min-h-control cursor-pointer items-center gap-1.5 font-semibold">
+				{t.assistant.codexTrust.writes}
+				<span
+					aria-hidden
+					className="transition-transform duration-(--duration-fast) group-open:rotate-180"
+				>
+					<ChevronDownIcon size={14} />
+				</span>
+			</summary>
+			<p>{t.assistant.codexTrust.body}</p>
+		</details>
+	);
+}
 
 /**
  * The Codex trust step. Codex treats a folder that is not in its
@@ -37,12 +57,7 @@ export function CodexTrust({ card }: { card?: boolean } = {}): ReactNode {
 		return (
 			<AttentionCard title={t.assistant.codexTrust.title}>
 				{/* The card names what the click writes, behind a disclosure: nothing is written before it. */}
-				<details className="text-13 text-n-11">
-					<summary className="flex min-h-control cursor-pointer items-center font-semibold">
-						{t.assistant.codexTrust.writes}
-					</summary>
-					<p>{t.assistant.codexTrust.body}</p>
-				</details>
+				<Writes />
 				<div className="flex flex-wrap gap-2.5">
 					<Button className="flex-[1_1_auto] px-5" onClick={() => setLater(true)}>
 						{t.assistant.codexTrust.notNow}
@@ -57,12 +72,7 @@ export function CodexTrust({ card }: { card?: boolean } = {}): ReactNode {
 	return (
 		<div className="flex flex-col gap-1 rounded-md border border-warning bg-warning-subtle p-2 text-ui text-n-12">
 			<p>{t.assistant.codexTrust.title}</p>
-			<details className="text-13 text-n-11">
-				<summary className="flex min-h-control cursor-pointer items-center font-semibold">
-					{t.assistant.codexTrust.writes}
-				</summary>
-				<p>{t.assistant.codexTrust.body}</p>
-			</details>
+			<Writes />
 			<Button className="self-start" onClick={() => void trust()}>
 				{t.assistant.codexTrust.button}
 			</Button>

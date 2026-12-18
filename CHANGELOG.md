@@ -14,6 +14,7 @@
 - Dashboards: a tile has Rows shown in its settings (3, 5, 10, 20 or All). The chart keeps the largest rows and says that rows are cut.
 - The Changed files tag at the top is blue, not amber. Amber is for what needs you.
 - A proposed decision with no decision-maker shows no author, not a stray bracket. The bulk edit of Estimates reads Tasks selected: 1, not 1 tasks selected.
+- The line What this writes, on the Codex trust notice, shows a chevron, so it reads as a line that opens.
 
 ## [0.3.7]
 - The assistant asks you to sign in, with a Sign in button, when its AI tool is signed out. Before, the message failed after you sent it.

@@ -97,6 +97,11 @@ export class Walk {
 			for (const scheme of ["dark", "light"] as const) {
 				await this.page.emulateMedia({ colorScheme: scheme });
 				await this.page.waitForTimeout(500);
+				// The app follows its own theme setting (Light by default), not the system scheme: set the theme last, so the app cannot reset it before the shot.
+				await this.page.evaluate((v) => {
+					document.documentElement.dataset.theme = v;
+				}, scheme);
+				await this.page.waitForTimeout(150);
 				await this.page.screenshot({ path: `${dir}/${slug}-${scheme}.png` });
 			}
 		} else {
