@@ -738,6 +738,34 @@ pub fn dashboard_save(
     )
 }
 
+/// Delete a dashboard file and make no commit (REQ-022). A file that changed since `stamp` stays,
+/// and so does a file of a newer version.
+pub fn dashboard_delete(s: &AppState, slug: &str, stamp: &str) -> Res<Written> {
+    let p = project(s)?;
+    let rel = dash_path(&p, slug)?;
+    let full = resolve_in(&p.root, &p.file, &rel, &["dashboards"])?;
+    crate::rights::require(
+        s,
+        crate::rights::Right::KnowledgeEdit,
+        "design_write",
+        &full.to_string_lossy(),
+    )?;
+    let text = read_text(&full, &rel)?;
+    kn::check_writable(Some(&text.text)).map_err(err)?;
+    let _g = s.guard();
+    if text.stamp != stamp {
+        return Ok(Written {
+            conflict: true,
+            stamp: Some(text.stamp),
+        });
+    }
+    std::fs::remove_file(&full).map_err(|e| format!("{rel}: {e}"))?;
+    Ok(Written {
+        conflict: false,
+        stamp: None,
+    })
+}
+
 #[derive(Debug, Clone, Serialize, Type)]
 pub struct TileData {
     pub kind: String,
@@ -1574,6 +1602,12 @@ pub async fn dashboard_save_one(
 
 #[tauri::command]
 #[specta::specta]
+pub async fn dashboard_delete_one(app: AppHandle, slug: String, stamp: String) -> Api<Written> {
+    blocking(app, move |s| dashboard_delete(s, &slug, &stamp)).await
+}
+
+#[tauri::command]
+#[specta::specta]
 pub async fn dashboard_tile(app: AppHandle, kind: String) -> Api<TileData> {
     blocking(app, move |s| tile_data(s, &kind)).await
 }
@@ -1855,6 +1889,31 @@ mod tests {
             title: title.into(),
             ..Dashboard::default()
         }
+    }
+
+    #[test]
+    fn a_dashboard_deletes_with_its_stamp_and_a_changed_file_stays() {
+        let (repo, _d, s) = setup();
+        dashboard_save(&s, "team", &dash("Team"), None).unwrap();
+        let v = dashboard_get(&s, "team").unwrap();
+        // The file changed since the stamp: nothing is deleted.
+        dashboard_save(&s, "team", &dash("Team 2"), Some(&v.stamp)).unwrap();
+        let held = dashboard_delete(&s, "team", &v.stamp).unwrap();
+        assert!(held.conflict);
+        assert_eq!(dashboard_list(&s).unwrap().len(), 1);
+        let now = dashboard_get(&s, "team").unwrap();
+        assert!(!dashboard_delete(&s, "team", &now.stamp).unwrap().conflict);
+        assert!(dashboard_list(&s).unwrap().is_empty());
+        assert!(dashboard_delete(&s, "team", &now.stamp).is_err());
+        assert!(dashboard_delete(&s, "../x", "1").is_err());
+        write(
+            repo.path(),
+            "docs/dashboards/future.yaml",
+            "version: 9\ntitle: Future\ntiles: []\n",
+        );
+        let f = dashboard_get(&s, "future").unwrap();
+        assert!(dashboard_delete(&s, "future", &f.stamp).is_err());
+        assert_eq!(dashboard_list(&s).unwrap().len(), 1);
     }
 
     #[test]

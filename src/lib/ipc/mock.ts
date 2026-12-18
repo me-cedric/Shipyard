@@ -2453,6 +2453,7 @@ const handlers: Handlers = {
 	dashboardGetOne: (slug) => kw.dashboardGet(need(state.knowledge), slug),
 	dashboardSaveOne: (slug, dashboard, stamp) =>
 		kw.dashboardSave(need(state.knowledge), slug, dashboard, stamp),
+	dashboardDeleteOne: (slug, stamp) => kw.dashboardDelete(need(state.knowledge), slug, stamp),
 	dashboardTile: (kind) => kw.dashboardTile(knowledgeEnv(), kind),
 	dashboardTileBuild: (slug, text, budgetUsd) =>
 		tb.tileBuild(

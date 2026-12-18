@@ -328,12 +328,22 @@ Knowledge / Learn SHALL show a glossary of the terms that the specs define. Each
 
 ### Requirement: REQ-022 Dashboards
 
-Knowledge / Dashboards SHALL show a dashboard as a grid of tiles. A dashboard SHALL be a repository file that the team shares. A change SHALL save to the file and MUST NOT make a commit. The system SHALL show a file that a newer version wrote. The system MUST NOT overwrite it.
+Knowledge / Dashboards SHALL show a dashboard as a grid of tiles. A dashboard SHALL be a repository file that the team shares. A change SHALL save to the file and MUST NOT make a commit. A person SHALL delete a dashboard after one question, and the delete MUST NOT make a commit. The system SHALL NOT delete a file that changed after the person read it, and SHALL NOT delete a file that a newer version wrote. The system SHALL show a file that a newer version wrote. The system MUST NOT overwrite it.
 
 #### Scenario: Move a tile
 - GIVEN a dashboard
 - WHEN a person moves a tile
 - THEN the file holds the new place and no commit exists
+
+#### Scenario: Delete a dashboard
+- GIVEN a dashboard on its edit page
+- WHEN a person chooses Delete dashboard and confirms the question
+- THEN the file is gone, no commit exists, and the list of dashboards opens
+
+#### Scenario: Delete a file that changed
+- GIVEN a dashboard that another writer saved after the page read it
+- WHEN a person confirms Delete dashboard
+- THEN the file stays and the page says that the file changed
 
 ### Requirement: REQ-023 Tiles
 

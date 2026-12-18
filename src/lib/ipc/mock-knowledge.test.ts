@@ -122,6 +122,26 @@ describe("mock knowledge", () => {
 		});
 	});
 
+	it("deletes a dashboard with its stamp and keeps a file that changed or is newer", async () => {
+		const d = await unwrap(commands.dashboardGetOne("team"));
+		await unwrap(commands.dashboardSaveOne("team", d.value, d.stamp));
+		expect(await unwrap(commands.dashboardDeleteOne("team", d.stamp))).toMatchObject({
+			conflict: true,
+		});
+		const now = await unwrap(commands.dashboardGetOne("team"));
+		expect(await unwrap(commands.dashboardDeleteOne("team", now.stamp))).toEqual({
+			conflict: false,
+			stamp: null,
+		});
+		expect((await unwrap(commands.dashboardListGet())).map((x) => x.slug)).not.toContain("team");
+		await expect(unwrap(commands.dashboardDeleteOne("team", now.stamp))).rejects.toMatchObject({
+			details: expect.stringContaining("no such file"),
+		});
+		await expect(unwrap(commands.dashboardDeleteOne("../x", "1"))).rejects.toMatchObject({
+			details: expect.stringMatching(/not a dashboard name/),
+		});
+	});
+
 	it("gives a tile its numbers as a table and names a source that is off", async () => {
 		const t = await unwrap(commands.dashboardTile("questions"));
 		expect(t.columns).toEqual(["status", "count"]);

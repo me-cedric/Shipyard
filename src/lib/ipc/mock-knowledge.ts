@@ -640,6 +640,15 @@ export function dashboardSave(
 	return putText(k.files, path, text, stamp, !old);
 }
 
+export function dashboardDelete(k: MockKnowledge, name: string, stamp: string): Written_Serialize {
+	const path = dashPath(name);
+	const t = readText(k.files, path);
+	if (loadDash(t.text).readOnly) throw "the file was written by a newer version";
+	if (t.stamp !== stamp) return { conflict: true, stamp: t.stamp };
+	delete k.files[path];
+	return { conflict: false, stamp: null };
+}
+
 export function dashboardTile(env: Env, kind: string): TileData_Serialize {
 	if (!TILES.includes(kind)) throw `unknown tile: ${kind}`;
 	const statuses = env.tiles[kind];

@@ -194,6 +194,48 @@ describe("Knowledge / Dashboards", () => {
 		expect((await unwrap(commands.dashboardGetOne("team"))).value.title).toBe("Delivery");
 	});
 
+	it("deletes a dashboard after one question, and goes back to the list", async () => {
+		const user = userEvent.setup();
+		await mountEdit();
+		const page = within(await screen.findByRole("main"));
+		await user.click(await page.findByRole("button", { name: "Delete dashboard" }));
+		// The first click only asks: the file is still there.
+		expect(await unwrap(commands.dashboardListGet())).toHaveLength(4);
+		await user.click(await screen.findByRole("button", { name: /^Delete .* and its file$/ }));
+		await waitFor(async () =>
+			expect((await unwrap(commands.dashboardListGet())).map((d) => d.slug)).not.toContain("team"),
+		);
+		await waitFor(() => expect(screen.queryByRole("button", { name: "Done" })).toBeNull());
+	});
+
+	it("keeps a dashboard that changed on disk after it was read, and says so", async () => {
+		const user = userEvent.setup();
+		await mountEdit();
+		const page = within(await screen.findByRole("main"));
+		await page.findByRole("button", { name: "Delete dashboard" });
+		// Another writer saves the file after the page read it.
+		const d = await unwrap(commands.dashboardGetOne("team"));
+		await unwrap(commands.dashboardSaveOne("team", d.value, d.stamp));
+		await user.click(await page.findByRole("button", { name: "Delete dashboard" }));
+		await user.click(await screen.findByRole("button", { name: /^Delete .* and its file$/ }));
+		expect(await screen.findByText(/changed on disk|changed since/i)).toBeInTheDocument();
+		expect((await unwrap(commands.dashboardListGet())).map((d) => d.slug)).toContain("team");
+	});
+
+	it("turns Delete dashboard off for a person without the right knowledge.edit", async () => {
+		await unwrap(commands.projectsOpen("/mock/alpha", false));
+		mockState().person = {
+			member: "bo",
+			found: "email",
+			role: "viewer",
+			admin: false,
+			readOnly: false,
+			rights: [],
+		};
+		mountApp("/library/dashboards/team/edit");
+		expect(await screen.findByRole("button", { name: "Delete dashboard" })).toBeDisabled();
+	});
+
 	it("links to the pages that hold more numbers", async () => {
 		await mountKnowledge("dashboards");
 		const more = within(await screen.findByRole("region", { name: "More numbers" }));

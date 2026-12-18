@@ -157,6 +157,18 @@ Feature: knowledge
     When a person moves a tile
     Then the file holds the new place and no commit exists
 
+  @spec:knowledge#REQ-022
+  Scenario: Dashboards: Delete a dashboard
+    Given a dashboard on its edit page
+    When a person chooses Delete dashboard and confirms the question
+    Then the file is gone, no commit exists, and the list of dashboards opens
+
+  @spec:knowledge#REQ-022
+  Scenario: Dashboards: Delete a file that changed
+    Given a dashboard that another writer saved after the page read it
+    When a person confirms Delete dashboard
+    Then the file stays and the page says that the file changed
+
   @spec:knowledge#REQ-023
   Scenario: Tiles: Table view
     Given a chart tile

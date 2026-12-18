@@ -1,4 +1,4 @@
-import { Link, useParams } from "@tanstack/react-router";
+import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { DEFAULT_BUDGET } from "@/features/flow/stop-action";
 import { NoProject } from "@/features/shell/no-project";
@@ -18,7 +18,7 @@ import { usePinnedDashboards } from "@/lib/knowledge/pinned-dashboards";
 import { useReleases } from "@/lib/knowledge/releases";
 import { useNotifications } from "@/lib/notifications";
 import { useActiveProject } from "@/lib/projects";
-import { RightButton } from "@/lib/rights";
+import { RightButton, useRights } from "@/lib/rights";
 import { useShell } from "@/lib/shell";
 import { useWorkItems } from "@/lib/sync";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,7 @@ import { Select } from "@/ui/atoms/select";
 import { PlusIcon, Squares2X2Icon } from "@/ui/icons";
 import { BackLink } from "@/ui/molecules/back-link";
 import { Card } from "@/ui/molecules/card";
+import { ConfirmButton } from "@/ui/molecules/confirm-button";
 import { EmptyState } from "@/ui/molecules/empty-state";
 import { ErrorNotice } from "@/ui/molecules/error-notice";
 import { Loading } from "@/ui/molecules/loading";
@@ -584,7 +585,9 @@ export function DashboardEdit() {
 	const { slug } = useParams({ strict: false }) as { slug: string };
 	last = slug;
 	const active = useActiveProject().data;
-	const { view, failure: readFailure, save } = useDashboard(slug);
+	const { view, failure: readFailure, save, remove: deleteFile } = useDashboard(slug);
+	const navigate = useNavigate();
+	const edit = useRights().gate("knowledge.edit");
 	const { openDetail } = useShell();
 	const { push } = useNotifications();
 	const kindName = k.kind as Record<string, string>;
@@ -635,6 +638,19 @@ export function DashboardEdit() {
 			action: { label: k.tileUndo, run: () => void latest.current(before) },
 		});
 	};
+	const deleteDash = async () => {
+		try {
+			setFailure(null);
+			if (!(await deleteFile())) {
+				setFailure(t.knowledge.editor.conflict);
+				return;
+			}
+			if (onToday.pinned(slug)) onToday.toggle(slug);
+			await navigate({ to: "/library/dashboards" });
+		} catch (e) {
+			setFailure(e);
+		}
+	};
 	const add = (kind: string, size: { w: number; h: number; title?: string } = { w: 4, h: 3 }) => {
 		let id = kind;
 		for (let n = 2; dash.tiles.some((x) => x.id === id); n++) id = `${kind}-${n}`;
@@ -670,6 +686,17 @@ export function DashboardEdit() {
 					>
 						{onToday.pinned(slug) ? f.dashboards.unpinToday : f.dashboards.pinToday}
 					</Button>
+					{locked ? null : (
+						<ConfirmButton
+							className="min-h-control"
+							confirm={format(k.deleteConfirm, { name: dash.title })}
+							disabled={edit.disabled}
+							reason={edit.reason}
+							onConfirm={() => void deleteDash()}
+						>
+							{k.delete}
+						</ConfirmButton>
+					)}
 					<Link
 						to="/library/dashboards"
 						className={cn(buttonVariants({ variant: "primary" }), "min-h-control")}

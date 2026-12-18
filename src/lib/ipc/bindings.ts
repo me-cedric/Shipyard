@@ -534,6 +534,7 @@ export const commands = {
 	dashboardListGet: () => typedError<DashEntry[], AppError_Serialize>(__TAURI_INVOKE("dashboard_list_get")),
 	dashboardGetOne: (slug: string) => typedError<DashView_Serialize, AppError_Serialize>(__TAURI_INVOKE("dashboard_get_one", { slug })),
 	dashboardSaveOne: (slug: string, dashboard: Dashboard_Deserialize, stamp: string | null) => typedError<Written_Serialize, AppError_Serialize>(__TAURI_INVOKE("dashboard_save_one", { slug, dashboard, stamp })),
+	dashboardDeleteOne: (slug: string, stamp: string) => typedError<Written_Serialize, AppError_Serialize>(__TAURI_INVOKE("dashboard_delete_one", { slug, stamp })),
 	dashboardTile: (kind: string) => typedError<TileData_Serialize, AppError_Serialize>(__TAURI_INVOKE("dashboard_tile", { kind })),
 	learnGet: () => typedError<Learn, AppError_Serialize>(__TAURI_INVOKE("learn_get")),
 	/**  Adds a word to the glossary file, after the click of a person. */

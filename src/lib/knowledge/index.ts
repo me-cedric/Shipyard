@@ -196,11 +196,23 @@ export function useDashboard(slugName: string) {
 		await qc.invalidateQueries({ queryKey: key("dashboard", slugName) });
 		return !w.conflict;
 	};
+	/** Delete the file. A file that changed since it was read stays, and this gives false. */
+	const remove = async () => {
+		const w = await unwrap(commands.dashboardDeleteOne(slugName, q.data?.stamp ?? ""));
+		if (w.conflict) {
+			await qc.invalidateQueries({ queryKey: key("dashboard", slugName) });
+			return false;
+		}
+		qc.removeQueries({ queryKey: key("dashboard", slugName) });
+		await qc.invalidateQueries({ queryKey: key("dashboards") });
+		return true;
+	};
 	return {
 		view: q.data,
 		error: q.isError ? message(q.error) : null,
 		failure: q.isError ? q.error : null,
 		save,
+		remove,
 	};
 }
 

@@ -528,6 +528,7 @@ fn specta_builder() -> Builder<tauri::Wry> {
             kw::dashboard_list_get,
             kw::dashboard_get_one,
             kw::dashboard_save_one,
+            kw::dashboard_delete_one,
             kw::dashboard_tile,
             kw::learn_get,
             kw::glossary_add_word,

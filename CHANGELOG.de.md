@@ -10,6 +10,7 @@
 - Dashboards: Eine Kachel behält in den Beschriftungen ihres Diagramms ganze Wörter, und die Schaltflächen einer schmalen Kachel im Bearbeitungsmodus brechen um, statt abgeschnitten zu werden.
 - Das Ausgabendiagramm einer Kachel gibt jedem Teil eine eigene Farbe, mit einem passenden Punkt neben seinem Namen.
 - Einrichtung / Start: Ein Schritt, der nicht auf Sie zutrifft, lässt sich als Nicht nötig markieren, und Wieder öffnen holt ihn zurück.
+- Dashboards: Dashboard löschen auf der Bearbeitungsseite entfernt die Datei nach einer Rückfrage. Eine Datei, die sich seit dem Öffnen geändert hat, bleibt erhalten.
 
 ## [0.3.7]
 - Der Assistent bittet um die Anmeldung, mit einer Schaltfläche Anmelden, wenn sein KI-Tool abgemeldet ist. Vorher schlug die Nachricht erst nach dem Senden fehl.

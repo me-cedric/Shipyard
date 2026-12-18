@@ -229,6 +229,8 @@ export const knowledgeEs: typeof knowledgeEn = {
 		tileRemove: "Quitar",
 		tileRemoved: "Mosaico quitado: {name}",
 		tileUndo: "Deshacer",
+		delete: "Eliminar el panel",
+		deleteConfirm: "Eliminar {name} y su archivo",
 		more: "Más cifras",
 		spend: "Gasto de los agentes",
 		gates: "Controles de calidad",

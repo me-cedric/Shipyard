@@ -223,6 +223,8 @@ export const knowledgeDe: typeof knowledgeEn = {
 		tileRemove: "Entfernen",
 		tileRemoved: "Kachel entfernt: {name}",
 		tileUndo: "Rückgängig",
+		delete: "Dashboard löschen",
+		deleteConfirm: "{name} und die Datei löschen",
 		more: "Mehr Zahlen",
 		spend: "Ausgaben der Agenten",
 		gates: "Qualitätsprüfungen",
